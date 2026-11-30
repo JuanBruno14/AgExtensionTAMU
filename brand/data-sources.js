@@ -65,8 +65,6 @@
   if (refresh && newest) {
     refresh.textContent = newest.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
-  var gaps = document.getElementById('statGaps');
-  if (gaps) gaps.textContent = String(document.querySelectorAll('#gaps .disclosure').length);
 
   var input = document.getElementById('q');
   var chips = document.querySelectorAll('.chip');
