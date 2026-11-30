@@ -126,6 +126,8 @@
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.aging{color:var(--wheat-500);}}
   :root[data-theme="dark"] .tag.aging{color:var(--wheat-500);}
   table.ref td{max-width:60ch;line-height:1.5;}
+  table.ref td.value .vname{display:block;font-family:"Open Sans",sans-serif;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:2px;}
+  table.ref td.value .vnum{display:block;}
   @media (max-width:760px){
     .stats{grid-template-columns:minmax(0,1fr);}
     ol.steps{grid-template-columns:minmax(0,1fr);}
@@ -136,6 +138,7 @@
     table.ref tr:last-child{border-bottom:none;}
     table.ref td{display:block;padding:0;border:0;max-width:none;margin-top:6px;}
     table.ref td:first-child{margin-top:0;font-size:20px;}
+    table.ref td.value .vname{font-size:13px;}
     table.usda-table tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;}
     table.usda-table td{grid-column:1 / -1;}
     table.usda-table td:first-child{grid-column:1;grid-row:1;}
@@ -243,7 +246,7 @@
       <details class="more"><summary>How each price is calculated</summary><p class="card-note">Pulled directly from USDA's Agricultural Marketing Service weekly livestock auction and slaughter-cattle reports &mdash; the most direct, citable source used on this site. These rows update themselves: every Monday an automatic job on the site's GitHub repository asks USDA's MyMarketNews service for newer editions of the same reports and, when the same class of cattle has a new price, changes it here and as the default in every tool that uses it. Steer, heifer, stocker and cull prices count only plain lots (lines USDA marks Fancy, Full, Fleshy, Thin Fleshed, Unweaned or Value Added, or Light Weight, High or Low dressing, are left out). Auction prices are the head-weighted average of every matching line in the last four weekly reports, so one thin week does not swing a price; with fewer than 10 head in that window the last price stays. The fed cattle price is already a national weekly weighted average and uses the newest week. The bred cow price comes from the Texas summary (young 2&ndash;4&nbsp;yr cows, Medium &amp; Large 1 and 1&ndash;2, 2nd&ndash;3rd stage); until November 2026 it came from the Dalhart auction alone, which rarely had a matching line. A move of more than 25% in one week is never applied automatically; it is flagged for a person to check. Values a producer has typed and saved in their own browser are never changed.</p></details>
       <div class="table-scroll">
       <table class="ref usda-table">
-        <thead><tr><th>Value</th><th>Used in</th><th>Source report</th><th>As of</th></tr></thead>
+        <thead><tr><th>What and value</th><th>Used in</th><th>Source report</th><th>As of</th></tr></thead>
         <tbody>
           <!-- price:bred_cow:start -->
           <tr>
