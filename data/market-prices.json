@@ -1,6 +1,6 @@
 {
   "_about": "Prices on this site that come from public USDA AMS Market News reports. Updated weekly by .github/workflows/update-prices.yml (tools/update_prices.py). Edit by hand only if you also run `python3 tools/update_prices.py apply`.",
-  "updated": "2026-11-24",
+  "updated": "2026-11-30",
   "prices": {
     "bred_cow": {
       "label": "Bred cow purchase price",
@@ -103,14 +103,14 @@
     },
     "bull": {
       "label": "Herd bull purchase price",
-      "value": 4500,
+      "value": 3885.81,
       "unit": "$/hd",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "BULLS, Medium & Large 1 and 1-2, replacement cattle, per head, no lot notes; head-weighted average of matching lines over the last 4 weekly reports (at least 10 head)",
-      "report_date": "2000-01-01",
-      "as_of_label": "not yet read",
-      "detail_html": "waiting for the first USDA read"
+      "report_date": "2026-11-20",
+      "as_of_label": "Nov 20, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"BULLS, Medium &amp; Large 1 and 1&ndash;2\" (replacement/breeding bulls sold at auction, all ages; 6 lines, head-weighted average): 12&nbsp;hd, 1,080&ndash;1,695&nbsp;lb, $2,400&ndash;$6,200/hd, average $3,885.81/hd &mdash; 3 weekly reports, Nov 6, 2026 to Nov 20, 2026"
     }
   },
   "history": [
@@ -347,6 +347,12 @@
       "value": 3364.04,
       "report_date": "2026-11-20",
       "applied": "2026-11-24"
+    },
+    {
+      "key": "bull",
+      "value": 3885.81,
+      "report_date": "2026-11-20",
+      "applied": "2026-11-30"
     }
   ]
 }
