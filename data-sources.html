@@ -93,6 +93,55 @@
   table.ref td.used a{color:var(--accent);font-weight:700;text-decoration:none;}
   .table-scroll{overflow-x:auto;}
 
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .page-hero{position:relative;overflow:hidden;background:var(--maroon-900);color:#fff;}
+  .page-hero-inner{max-width:980px;margin:0 auto;padding:36px clamp(16px,4vw,40px) 40px;}
+  .page-hero .eyebrow{margin:0 0 8px;font-family:"Oswald",sans-serif;font-size:12px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:#d6d3c4;}
+  .page-hero h1{margin:0 0 10px;font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:0.02em;text-transform:uppercase;color:#fff;}
+  .page-hero .lede{margin:0;max-width:52ch;font-size:16px;line-height:1.55;color:#f3ece5;}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow-card);}
+  .stat-label{font-family:"Oswald",sans-serif;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-muted);}
+  .stat-value{font-family:"Oswald",sans-serif;font-size:28px;font-weight:600;color:var(--accent);margin:4px 0 2px;}
+  .stat-sub{font-size:13px;color:var(--ink-secondary);}
+  ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+  ol.steps li{border:0;padding:0;margin:0;display:flex;gap:14px;align-items:flex-start;}
+  .step-icon{flex:none;width:44px;height:44px;border-radius:50%;background:var(--maroon-100);color:var(--accent);display:flex;align-items:center;justify-content:center;}
+  .step-icon svg{width:22px;height:22px;}
+  ol.steps h3{border:0;padding:0;margin:0 0 4px;font-family:"Work Sans","Open Sans",sans-serif;font-size:17px;font-weight:600;letter-spacing:0;}
+  ol.steps p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-secondary);}
+  details.more{margin-top:16px;}
+  details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14.5px;color:var(--accent);}
+  details.more summary:focus-visible,.chip:focus-visible,#q:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  details.more .card-note{margin:4px 0 0;max-width:75ch;}
+  .controls{display:flex;flex-direction:column;gap:12px;}
+  #q{width:100%;height:44px;padding:0 14px;border:1px solid var(--ink-muted);border-radius:8px;background:var(--surface);color:var(--ink);font:400 16px "Open Sans",sans-serif;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ink-muted);background:var(--surface);color:var(--ink);font:600 14px "Open Sans",sans-serif;cursor:pointer;}
+  .chip[aria-pressed="true"]{background:var(--maroon-800);border-color:var(--maroon-800);color:#fff;}
+  .no-match{margin:0;font-size:14px;color:var(--ink-secondary);}
+  .is-hidden{display:none !important;}
+  .tag .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:currentColor;vertical-align:1px;}
+  .tag.aging{background:var(--wheat-100);color:#6b3f0b;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.aging{color:var(--wheat-500);}}
+  :root[data-theme="dark"] .tag.aging{color:var(--wheat-500);}
+  table.ref td{max-width:60ch;line-height:1.5;}
+  @media (max-width:760px){
+    .stats{grid-template-columns:minmax(0,1fr);}
+    ol.steps{grid-template-columns:minmax(0,1fr);}
+    .card-body{padding:16px;}
+    table.ref thead{position:absolute;left:-9999px;}
+    table.ref,table.ref tbody{display:block;}
+    table.ref tr{display:block;padding:14px 0;border-bottom:1px solid var(--border);}
+    table.ref tr:last-child{border-bottom:none;}
+    table.ref td{display:block;padding:0;border:0;max-width:none;margin-top:6px;}
+    table.ref td:first-child{margin-top:0;font-size:20px;}
+    table.usda-table tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;}
+    table.usda-table td{grid-column:1 / -1;}
+    table.usda-table td:first-child{grid-column:1;grid-row:1;}
+    table.usda-table td:last-child{grid-column:2;grid-row:1;text-align:right;margin-top:0;}
+  }
+
   .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:0.02em;padding:2px 8px;border-radius:100px;margin:1px 3px 1px 0;}
   .tag.fresh{background:var(--good-100);color:var(--good-700);}
   .tag.stale{background:var(--critical-100);color:var(--critical-700);}
@@ -129,42 +178,71 @@
     </a>
   </div>
   <nav class="b40-nav" aria-label="Sections"><a href="cow-decisions/index.html">Beef Cattle Decisions</a><a href="herd-tools/index.html">Calculators</a><a href="my-ranch/index.html">My Ranch</a><a href="new-technologies/index.html">New Technologies</a><a href="retail-beef-sales/index.html">Retail Beef Sales</a><a href="about/index.html">About</a></nav>
-  <p class="tool-title">Where the prices on this site come from</p>
   <div class="header-right">
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
   </div>
 </header>
 <main id="main">
 
-<section class="intro">
-  <div class="intro-inner">
-    <h1>One place for every sourced price on the site</h1>
-    <p>Each live tool starts with the original spreadsheet's own default numbers, updated where a current market price was available &mdash; never guessed or invented. This page lists every one of those updates in one place: what it's for, the current value, where it came from, and how current it is &mdash; so it's easy to see at a glance what's fresh, what's still an open gap, and where to look when it's time to refresh everything at once.</p>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow">Data sources</p>
+    <h1>Where the prices come from</h1>
+    <p class="lede">Every sourced price on the site, where it came from, and how fresh it is.</p>
   </div>
   <div class="fence-line"></div>
 </section>
 
 <div class="layout">
 
-  <div class="card">
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><div class="stat-label">Last refresh</div><div class="stat-value" id="statRefresh">&mdash;</div><div class="stat-sub">Newest USDA report on the site</div></div>
+    <div class="stat"><div class="stat-label">Updates itself</div><div class="stat-value">Every Monday</div><div class="stat-sub">From USDA MyMarketNews</div></div>
+    <div class="stat"><div class="stat-label">Open gaps</div><div class="stat-value" id="statGaps">&mdash;</div><div class="stat-sub">Numbers still waiting for a source</div></div>
+  </section>
+
+  <div class="card" id="how">
     <div class="card-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9m3-3l3 3-3 3M4 17h9m-3-3l-3 3 3 3"/></svg>
-      <h2>One shared "Market Prices &amp; Factors" store</h2>
+      <h2>How a price reaches every tool</h2>
     </div>
     <div class="card-body">
-      <p class="card-note" style="margin-bottom:0;">Starting 2026-09-21, every price and bull-economics figure on this page is entered <strong>once</strong>, in the <a href="cow-decisions/index.html#market-prices-calculator">"Market Prices &amp; Factors" calculator on the home page</a>, and saved only in this browser. Every tool below (Cow Bid Price, Calf Price for Target ROA, Sell or Keep to Upgrade, Stockers, Replacement Heifer Budget, and the home page's own "Cow Operating Cost (BCU)" calculator) reads that same value instead of keeping its own separate copy &mdash; each field stays freely editable per-page as a local override, but the <em>default</em> everywhere now comes from one place. This replaces the old pattern of pasting the same number into every tool by hand, and closes the drift it caused: building this store surfaced a herd-bull cost that had silently diverged into <strong>three different numbers</strong> across the site ($4,500/hd on the home page's BCU calculator, $4,000/hd on Replacement Heifer Budget, $4,000/hd on Calf Price for Target ROA) &mdash; all now unified at $4,500/hd, 4-yr life, 2% death loss, 1,650.7&nbsp;lb salvage weight (see "Herd bull economics" in the table below). Weight-based prices (steer, heifer, cull cow) still interpolate off their own weight/price curves &mdash; see the curves card below &mdash; but those curves are now rescaled live to whatever flat price is entered in the shared store, not fixed at build time.</p>
+      <ol class="steps">
+        <li><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><h3>1. USDA publishes</h3><p>Every Monday, USDA releases its weekly auction and slaughter-cattle reports.</p></div></li>
+        <li><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></span><div><h3>2. Back40 pulls it in</h3><p>The site reads the new report on its own. Any weekly move over 25% waits for a person to check it.</p></div></li>
+        <li><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div><h3>3. Every tool starts from it</h3><p>Cow Bid Price, Calf Price for Target ROA, Sell or Keep to Upgrade, Stockers, Replacement Heifer Budget and Cow Operating Cost. You can still change any number in your own tool.</p></div></li>
+      </ol>
+      <details class="more">
+        <summary>What changed in September 2026</summary>
+        <p class="card-note">Starting 2026-09-21, every price and bull-economics figure on this page lives in <strong>one</strong> shared store, the <a href="cow-decisions/index.html#market-prices-calculator">"Market Prices &amp; Factors" calculator on the home page</a>, saved only in this browser. The USDA prices fill it in on their own (see below); the rest are typed in once. Every tool below (Cow Bid Price, Calf Price for Target ROA, Sell or Keep to Upgrade, Stockers, Replacement Heifer Budget, and the home page's own "Cow Operating Cost (BCU)" calculator) reads that same value instead of keeping its own separate copy &mdash; each field stays freely editable per-page as a local override, but the <em>default</em> everywhere now comes from one place. This replaces the old pattern of pasting the same number into every tool by hand, and closes the drift it caused: building this store surfaced a herd-bull cost that had silently diverged into <strong>three different numbers</strong> across the site ($4,500/hd on the home page's BCU calculator, $4,000/hd on Replacement Heifer Budget, $4,000/hd on Calf Price for Target ROA) &mdash; all now unified at $4,500/hd, 4-yr life, 2% death loss, 1,650.7&nbsp;lb salvage weight (see "Herd bull economics" in the table below). Weight-based prices (steer, heifer, cull cow) still interpolate off their own weight/price curves &mdash; see the curves card below &mdash; but those curves are now rescaled live to whatever flat price is entered in the shared store, not fixed at build time.</p>
+      </details>
     </div>
   </div>
 
-  <div class="card">
+  <div class="controls" role="search">
+    <label class="sr-only" for="q">Search prices</label>
+    <input id="q" type="search" placeholder="Search prices or tools" autocomplete="off">
+    <div class="chips" role="group" aria-label="Filter by source">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All sources</button>
+      <button type="button" class="chip" data-filter="usda" aria-pressed="false">USDA weekly</button>
+      <button type="button" class="chip" data-filter="d03" aria-pressed="false">D03 workbook</button>
+      <button type="button" class="chip" data-filter="curves" aria-pressed="false">Weight curves</button>
+      <button type="button" class="chip" data-filter="collars" aria-pressed="false">Collars</button>
+      <button type="button" class="chip" data-filter="gaps" aria-pressed="false">Open gaps</button>
+    </div>
+    <p class="no-match" id="noMatch" role="status" hidden>No prices match that search.</p>
+  </div>
+
+  <div class="card" id="usda" data-group="usda">
     <div class="card-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <h2>USDA AMS market reports</h2>
     </div>
     <div class="card-body">
-      <p class="card-note">Pulled directly from USDA's Agricultural Marketing Service weekly livestock auction and slaughter-cattle reports &mdash; the most direct, citable source used on this site. These rows update themselves: every Monday an automatic job on the site's GitHub repository asks USDA's MyMarketNews service for newer editions of the same reports and, when the same class of cattle has a new price, changes it here and as the default in every tool that uses it. Steer, heifer, stocker and cull prices count only plain lots (lines USDA marks Fancy, Full, Fleshy, Thin Fleshed, Unweaned or Value Added, or Light Weight, High or Low dressing, are left out). Auction prices are the head-weighted average of every matching line in the last four weekly reports, so one thin week does not swing a price; with fewer than 10 head in that window the last price stays. The fed cattle price is already a national weekly weighted average and uses the newest week. The bred cow price comes from the Texas summary (young 2&ndash;4&nbsp;yr cows, Medium &amp; Large 1 and 1&ndash;2, 2nd&ndash;3rd stage); until November 2026 it came from the Dalhart auction alone, which rarely had a matching line. A move of more than 25% in one week is never applied automatically; it is flagged for a person to check. Values a producer has typed and saved in their own browser are never changed.</p>
+      <p class="card-note">Pulled straight from USDA's weekly auction and slaughter-cattle reports. These rows update themselves every Monday, and a move of more than 25% in one week is held for a person to check. Prices you type in your own browser are never changed.</p>
+      <details class="more"><summary>How each price is calculated</summary><p class="card-note">Pulled directly from USDA's Agricultural Marketing Service weekly livestock auction and slaughter-cattle reports &mdash; the most direct, citable source used on this site. These rows update themselves: every Monday an automatic job on the site's GitHub repository asks USDA's MyMarketNews service for newer editions of the same reports and, when the same class of cattle has a new price, changes it here and as the default in every tool that uses it. Steer, heifer, stocker and cull prices count only plain lots (lines USDA marks Fancy, Full, Fleshy, Thin Fleshed, Unweaned or Value Added, or Light Weight, High or Low dressing, are left out). Auction prices are the head-weighted average of every matching line in the last four weekly reports, so one thin week does not swing a price; with fewer than 10 head in that window the last price stays. The fed cattle price is already a national weekly weighted average and uses the newest week. The bred cow price comes from the Texas summary (young 2&ndash;4&nbsp;yr cows, Medium &amp; Large 1 and 1&ndash;2, 2nd&ndash;3rd stage); until November 2026 it came from the Dalhart auction alone, which rarely had a matching line. A move of more than 25% in one week is never applied automatically; it is flagged for a person to check. Values a producer has typed and saved in their own browser are never changed.</p></details>
       <div class="table-scroll">
-      <table class="ref">
+      <table class="ref usda-table">
         <thead><tr><th>Value</th><th>Used in</th><th>Source report</th><th>As of</th></tr></thead>
         <tbody>
           <!-- price:bred_cow:start -->
@@ -245,7 +323,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="d03" data-group="d03">
     <div class="card-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg>
       <h2>"2026 D03 Budgets" reference workbook</h2>
@@ -266,7 +344,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="curves" data-group="curves">
     <div class="card-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 19V9m5 10V5m5 14v-7"/></svg>
       <h2>Weight/price curves (Sept 4, 2026 local Texas auction data)</h2>
@@ -287,7 +365,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="collars" data-group="collars">
     <div class="card-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-6 8-12a8 8 0 1 0-16 0c0 6 8 12 8 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
       <h2>Virtual fence collars (Beef_Cattle_Collars_Texas workbook)</h2>
@@ -309,7 +387,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="gaps" data-group="gaps">
     <div class="card-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86l-8.18 14.14A2 2 0 0 0 3.82 21h16.36a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
       <h2>Not yet sourced &mdash; still the original workbook's numbers</h2>
@@ -370,6 +448,7 @@
   });
 })();
 </script>
+<script src="brand/data-sources.js" defer></script>
 <script src="jim/jim.js" defer></script>
 </body>
 </html>
