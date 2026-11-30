@@ -100,6 +100,17 @@
       "report_date": "2026-11-06",
       "as_of_label": "Nov 6, 2026",
       "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"SLAUGHTER BULLS, 1&ndash;2, average dressing\", plain lots only (3 lines, head-weighted average): 52&nbsp;hd, 1,045&ndash;2,265&nbsp;lb, $145.00&ndash;$176.00/cwt, average $162.90/cwt &mdash; 3 weekly reports, Oct 23, 2026 to Nov 6, 2026"
+    },
+    "bull": {
+      "label": "Herd bull purchase price",
+      "value": 4500,
+      "unit": "$/hd",
+      "report_slug": "1955",
+      "report_name": "Texas Weekly Cattle Auction Summary",
+      "rule": "BULLS, Medium & Large 1 and 1-2, replacement cattle, per head, no lot notes; head-weighted average of matching lines over the last 4 weekly reports (at least 10 head)",
+      "report_date": "2000-01-01",
+      "as_of_label": "not yet read",
+      "detail_html": "waiting for the first USDA read"
     }
   },
   "history": [

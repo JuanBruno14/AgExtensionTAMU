@@ -925,7 +925,7 @@
   // bull depreciation per bull a year, the same way the home page's BCU sheet does it (cost minus salvage after death loss, over its life)
   function bullDeprPerBull(){
     var mp = mpStore(), g = function(k, d){ return +mp[k] > 0 || mp[k] === 0 ? +mp[k] : d; };
-    var cost = g('mp_bullCost', 4500), life = Math.max(1, g('mp_bullLife', 4)), lb = g('mp_bullSalvageWeight', 1650.7), pr = g('mp_cullBullPrice', MP_DEFAULT.mp_cullBullPrice), dl = g('mp_bullDeathLoss', 2);
+    var cost = g('mp_bullCost', 4500.00), life = Math.max(1, g('mp_bullLife', 4)), lb = g('mp_bullSalvageWeight', 1650.7), pr = g('mp_cullBullPrice', MP_DEFAULT.mp_cullBullPrice), dl = g('mp_bullDeathLoss', 2);
     return (cost - lb*pr/100*(100 - dl)/100)/life;
   }
   function otherCosts(){

@@ -54,7 +54,7 @@ MIN_HEAD = 10              # fewer head than this in the window: keep the old pr
 MAX_CHANGE = 0.25          # 25% week-to-week move is treated as "check by hand"
 SANE = {'bred_cow': (800, 8000), 'bred_heifer': (800, 9000), 'fed_cattle': (100, 400),
         'steer': (100, 1000), 'heifer': (100, 1000), 'stocker_700': (100, 800), 'stocker_800': (100, 800),
-        'cull_cow': (40, 400), 'cull_bull': (40, 400)}
+        'cull_cow': (40, 400), 'cull_bull': (40, 400), 'bull': (1000, 15000)}
 
 # ---------------------------------------------------------------------------------------------
 # Reading API rows. MyMarketNews field names differ between reports, so rows are read
@@ -225,7 +225,7 @@ def match_cull_bull(row):
             and average_dressing(row))
 
 HINT = {'bred_cow': 'bred cow', 'bred_heifer': 'bred heifer', 'cull_bull': 'bull', 'cull_cow': 'boner',
-        'steer': 'steer', 'heifer': 'heifer', 'stocker_700': 'steer', 'stocker_800': 'steer', 'fed_cattle': 'live'}
+        'steer': 'steer', 'heifer': 'heifer', 'stocker_700': 'steer', 'stocker_800': 'steer', 'fed_cattle': 'live', 'bull': 'bull'}
 
 PRICE = ('avg_price', 'weighted_avg_price', 'wtd_avg_price', 'weighted_average_price', 'weighted_average', 'avg')
 HEAD = ('head_count', 'heads', 'head', 'number_of_head')
@@ -235,7 +235,15 @@ HIGH = ('avg_price_max', 'price_high', 'price_range_high', 'high_price', 'price_
 WLOW = ('avg_weight_min', 'weight_min', 'weight_range_low')
 WHIGH = ('avg_weight_max', 'weight_max', 'weight_range_high')
 
-RULES = {'bred_cow': match_bred_cow, 'bred_heifer': match_bred_heifer, 'fed_cattle': match_fed_cattle,
+def match_bull(row):
+    """Replacement (breeding) bulls, Medium & Large 1-2, priced per head."""
+    c = field(row, 'commodity', 'commodity_desc', 'market_type_category')
+    repl = c is None or 'replacement' in str(c).lower()
+    lot = str(field(row, 'lot_desc') or 'none').strip().lower()   # not text(row): the narrative mentions "unweaned"
+    return ('bull' in klass(row) and repl and (grade_is_12(row) or grade_is_1(row)) and per_head(row)
+            and lot in ('none', ''))
+
+RULES = {'bull': match_bull, 'bred_cow': match_bred_cow, 'bred_heifer': match_bred_heifer, 'fed_cattle': match_fed_cattle,
          'steer': match_steer, 'heifer': match_heifer, 'stocker_700': match_stocker_700,
          'stocker_800': match_stocker_800, 'cull_cow': match_cull_cow, 'cull_bull': match_cull_bull}
 
@@ -316,6 +324,9 @@ def detail_for(key, lines, value, heads):
     if key == 'bred_cow':
         return ('USDA AMS "Texas Weekly Cattle Auction Summary" (<code>ams_1955.pdf</code>) &mdash; "BRED COWS, Medium &amp; Large 1 and 1&ndash;2", '
                 'young (2&ndash;4&nbsp;yr), 2nd&ndash;3rd stage (%s): %s, average %s/hd' % (linewords, ', '.join(bits), money(value)))
+    if key == 'bull':
+        return ('USDA AMS "Texas Weekly Cattle Auction Summary" (<code>ams_1955.pdf</code>) &mdash; "BULLS, Medium &amp; Large 1 and 1&ndash;2" '
+                '(replacement/breeding bulls sold at auction, all ages; %s): %s, average %s/hd' % (linewords, ', '.join(bits), money(value)))
     return ('USDA AMS "Texas Weekly Cattle Auction Summary" (<code>ams_1955.pdf</code>) &mdash; "BRED HEIFERS, Medium &amp; Large 1" '
             '(%s): %s, average %s/hd' % (linewords, ', '.join(bits), money(value)))
 
@@ -401,19 +412,11 @@ def fetch(data, payloads, today):
     return changed, notes
 
 # ---------------------------------------------------------------------------------------------
-# watch: read-only look at two more series (breeding bulls in 1955, Texas Direct Hay Report 2707).
+# watch: read-only look at the Texas Direct Hay Report (2707).
 # Nothing here changes a page; it only writes what the rule found to the weekly report, so a rule
 # can be checked against real rows before it is allowed to change a default.
 # ---------------------------------------------------------------------------------------------
-WATCH_SLUGS = {'2707'}
-
-def match_bull(row):
-    """Replacement (breeding) bulls, Medium & Large 1-2, priced per head."""
-    c = field(row, 'commodity', 'commodity_desc', 'market_type_category')
-    repl = c is None or 'replacement' in str(c).lower()
-    lot = str(field(row, 'lot_desc') or 'none').strip().lower()   # not text(row): the narrative mentions "unweaned"
-    return ('bull' in klass(row) and repl and (grade_is_12(row) or grade_is_1(row)) and per_head(row)
-            and lot in ('none', ''))
+WATCH_SLUGS = {'2707'}   # hay is only reported, never applied: too few lines, mixed units, no bale weights
 
 SKIP = ('office', 'market_location', 'slug', 'report_title', 'group', 'category', 'market_type')
 
@@ -422,25 +425,6 @@ def slim(r):
 
 def watch(payloads, today):
     notes = []
-    rows = rows_of(payloads['1955']) if '1955' in payloads else []
-    by = {}
-    for r in rows:
-        d = parse_date(field(r, 'published_date', 'report_date', 'report_end_date', 'reportDate'))
-        if d and match_bull(r) and number(r, *PRICE):
-            by.setdefault(d, []).append(r)
-    lines = [r for d in sorted(by) if (by[d] and (max(by) - d).days < WINDOW_DAYS) for r in by[d]]
-    heads = sum(number(r, *HEAD) or 0 for r in lines)
-    if lines and heads:
-        v = sum((number(r, *HEAD) or 0) * number(r, *PRICE) for r in lines) / heads
-        notes.append('- WATCH, not applied. Breeding bulls (report 1955, Replacement Cattle, Medium & Large 1-2, per head): '
-                     '%d lines, %d head over %d weekly reports, head-weighted average %s/hd.' % (len(lines), heads, len(by), money(v)))
-        for r in lines[:4]:
-            notes.append('  - bull line: `%s`' % slim(r))
-    else:
-        like = [r for r in rows if 'bull' in text(r) and 'replacement' in text(r)]
-        notes.append('- WATCH, not applied. Breeding bulls (report 1955): no line fits the rule (%d replacement-bull rows seen).' % len(like))
-        for r in like[:3]:
-            notes.append('  - sample row: `%s`' % slim(r))
     hay = rows_of(payloads['2707']) if '2707' in payloads else []
     if not hay:
         notes.append('- WATCH, not applied. Texas hay (report 2707): could not be read.')
@@ -465,6 +449,9 @@ def fmt_unit(p, v=None):
 # The weight-curve anchors (STEER_ANCHOR p:530 etc.) are the curves' own points: never edited here.
 FEEDUI = 'src/my-ranch/feedui.js'
 TARGETS = {
+    'bull': [('cow-decisions/index.html', ['mp_bullCost'], ['mp_bullCost']),
+             ('cow-calf/index.html', ['mp_bullCost'], []),
+             ('replacement-heifer/index.html', ['mp_bullCost'], [])],
     'bred_cow': [('cow-decisions/index.html', ['mp_bredCowPrice'], ['mp_bredCowPrice']),
                  ('cow-calf/index.html', ['mp_bredCowPrice', 'bidPrice', 'a2_cowCost'], ['bidPrice', 'a2_cowCost'])],
     'bred_heifer': [('cow-decisions/index.html', ['mp_bredHeiferPrice'], ['mp_bredHeiferPrice']),
@@ -505,6 +492,8 @@ USED = {
     'cull_cow': 'Cull cow price (1,279.4&nbsp;lb Boner reference) &mdash; shared store\'s <code>mp_cullCowPrice</code>, read by <a href="cow-calf/index.html">Cow Bid Price and Calf Price for Target ROA</a>, <a href="retained-ownership/index.html">Sell or Keep to Upgrade</a> and <a href="my-ranch/index.html">My Ranch</a>; rescales <code>CULL_COW_PRICE_SLIDE</code>',
     'cull_bull': 'Cull bull price &mdash; shared store\'s <code>mp_cullBullPrice</code>, read by <a href="cow-calf/index.html">Calf Price for Target ROA</a>, <a href="replacement-heifer/index.html">Replacement Heifer Budget</a> and <a href="my-ranch/index.html">My Ranch</a> (bull salvage)',
 }
+USED['bull'] = ('Herd bull purchase price &mdash; shared store\'s <code>mp_bullCost</code>, read by the home page\'s <a href="cow-decisions/index.html#bcu-calculator">'
+                '"Cow Operating Cost (BCU)"</a>, <a href="cow-calf/index.html">Calf Price for Target ROA</a>, <a href="replacement-heifer/index.html">Replacement Heifer Budget</a> and <a href="my-ranch/index.html">My Ranch</a> (bull cost)')
 CENTRAL = {'bred_cow': 'Bred cow purchase price', 'fed_cattle': 'Fed/finished cattle sale price'}
 
 def js_num(v):
@@ -522,7 +511,7 @@ def row_html(key, p):
 KB = 'jim/kb.json'      # Jim's knowledge base, read live by the Worker from the published site
 KB_ID = 'market-prices'
 KB_ORDER = ['steer', 'heifer', 'stocker_700', 'stocker_800', 'cull_cow', 'cull_bull', 'bred_cow', 'bred_heifer',
-            'fed_cattle']
+            'fed_cattle', 'bull']
 
 def kb_chunk(data):
     """One knowledge-base passage with today's prices, so Jim can answer "what are calves worth now"."""
@@ -537,6 +526,9 @@ def kb_chunk(data):
             '$530/cwt, heifer calves $460/cwt, cull cows $180/cwt). Those are budget assumptions, not today\'s market. '
             'When someone asks what cattle are worth now, or which prices the tools use, give the prices above with their date.']
     return {'t': 'Current cattle market prices used on this website today (USDA weekly)', 'x': '\n'.join(out), 'i': KB_ID}
+
+# Spots that hold a price as a code fallback, not as a default key or input value.
+FALLBACK = {'bull': [(FEEDUI, r"(g\('mp_bullCost',\s*)[0-9]+(?:\.[0-9]+)?")]}
 
 CHIP_PAGES = ['cow-calf/index.html', 'replacement-heifer/index.html', 'retained-ownership/index.html']
 
@@ -568,6 +560,13 @@ def apply(data, repo=REPO):
                                   lambda m: m.group(1) + input_num(v) + m.group(2), html)
                 if n != 1:
                     raise SystemExit('apply: %s: expected one input #%s, found %d' % (f, i, n))
+            edits[f] = html
+    for key, spots in FALLBACK.items():
+        v = data['prices'][key]['value']
+        for f, pat in spots:
+            html, n = re.subn(pat, lambda m: m.group(1) + js_num(v), load(f))
+            if n != 1:
+                raise SystemExit('apply: %s: expected one fallback for %s, found %d' % (f, key, n))
             edits[f] = html
     ds = load('data-sources.html')
     for key, p in data['prices'].items():

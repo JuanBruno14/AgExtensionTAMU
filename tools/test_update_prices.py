@@ -167,6 +167,26 @@ data['prices']['steer']['report_date'] = '2026-10-01'
 changed, notes = up.fetch(data, {'1955': section([cwt(report_date='10/16/2026', head_count=6, avg_price=500)])}, TODAY)
 check('under 10 head in the window keeps the price', 'steer' not in changed)
 
+
+# --- breeding bulls (rows shaped like the real 1955 report) ---------------------------------
+bull_row = lambda **kw: auction(**dict({'class': 'Bulls', 'muscle_grade': '1-2', 'price_unit': 'Per Unit', 'lot_desc': 'None', 'head_count': 5,
+                                         'avg_price': 3473.55, 'report_narrative': 'Unweaned calves were discounted; slaughter cows steady.'}, **kw))
+check('breeding bull M&L 1-2 matches (narrative text ignored)', up.match_bull(bull_row()))
+check('breeding bull M&L 1 matches', up.match_bull(bull_row(muscle_grade='1')))
+check('feeder bull calf rejected', not up.match_bull(bull_row(commodity='Feeder Cattle', price_unit='Per Cwt')))
+check('slaughter bull rejected', not up.match_bull(bull_row(commodity='Slaughter Cattle', price_unit='Per Cwt')))
+check('bull lot with a note rejected', not up.match_bull(bull_row(lot_desc='Fancy')))
+bd = copy.deepcopy(BASE)
+bd['prices']['bull'].update(value=4500.0, report_date='2026-09-01')
+bl = [bull_row(report_date='10/09/2026', head_count=2, avg_price=3411.86), bull_row(report_date='10/16/2026', head_count=5, avg_price=3473.55),
+      bull_row(report_date='10/16/2026', head_count=5, avg_price=4300.0, muscle_grade='1')]
+changed, notes = up.fetch(bd, {'1955': section(bl)}, TODAY)
+check('bull price is the head-weighted average', 'bull' in changed and abs(bd['prices']['bull']['value'] - 3807.62) < 0.01)
+bd2 = copy.deepcopy(BASE)
+bd2['prices']['bull'].update(value=4500.0, report_date='2026-09-01')
+up.fetch(bd2, {'1955': section([bull_row(head_count=4)])}, TODAY)
+check('bull under 10 head keeps the price', bd2['prices']['bull']['value'] == 4500.0)
+
 # --- apply on a copy of the site ------------------------------------------------------------
 tmp = tempfile.mkdtemp()
 try:
