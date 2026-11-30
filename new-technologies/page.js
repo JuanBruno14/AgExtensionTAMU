@@ -5,7 +5,7 @@ var v=loadState();
 // key: [label, unit, assumption?, hint]
 var F={
  cows:["Cows","head"],bulls:["Bulls","head"],acres:["Acres","acres"],weaned:["Calves weaned","% of cows"],
- price:["Calf price","$/cwt",0,"Tulia, TX auction, Oct. 2026: steers $430, heifers $376."],
+ price:["Calf price","$/cwt",0,"Starts at the USDA Texas feeder steer calf price (Data Sources); edit it for your own calves."],
  labor:["Cost of labor","$/hour",1,"Texas ranch hand $15.67/hour (US Dept. of Labor, 2026) plus payroll costs."],
  collarPrice:["Collar price","$/collar"],fee:["Yearly fee","$/collar per year"],
  towers:["Towers","towers",1,"Auto: about 1 per 1,500 acres. Type a number to change it."],towerPrice:["Price per tower","$/tower"],
