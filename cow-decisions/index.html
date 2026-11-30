@@ -5,7 +5,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Wwj7eAQtEWzlEu+rxCSV0ITbM7WYh2E37sm9SUxovg4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org; connect-src 'self' https://jim.j-bautista-bruno.workers.dev https://sdmdataaccess.sc.egov.usda.gov https://elevation.nationalmap.gov https://services9.arcgis.com https://nominatim.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0KVRb1qJBoNdwdZgYIWBBH9sY1HtVhSmJ7s3KGsPYFU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org; connect-src 'self' https://jim.j-bautista-bruno.workers.dev https://sdmdataaccess.sc.egov.usda.gov https://elevation.nationalmap.gov https://services9.arcgis.com https://nominatim.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beef Cattle Decisions · Back40</title>
@@ -461,9 +461,8 @@
           <legend>Feed</legend>
           <div class="field-grid cols-3">
             <div class="field"><label for="mp_hayPrice">Hay Price</label><div class="input-wrap has-prefix has-suffix"><span class="prefix">$</span><input type="number" id="mp_hayPrice" value="210" min="0" step="5"><span class="suffix">/ton</span></div></div>
-            <div class="field"><label for="mp_hayRollLb">Round Bale Weight</label><div class="input-wrap has-suffix"><input type="number" id="mp_hayRollLb" value="1000" min="100" step="50"><span class="suffix">lb</span></div></div>
           </div>
-          <p class="card-note" style="margin:10px 0 0;">One hay price for the whole site: My Ranch starts its feed plan with it (per ton). The 2026 District 3 (Rolling Plains) budgets use $200/ton.</p>
+          <p class="card-note" style="margin:10px 0 0;">One hay price for the whole site: My Ranch starts its feed plan with it and the Ration Mix calculator starts its hay price with it (per ton). The 2026 District 3 (Rolling Plains) budgets use $200/ton.</p>
         </fieldset>
 
         <div class="btn-row" style="padding:18px 0 0;">
@@ -540,7 +539,7 @@
     mp_bredCowPrice:3334.76, mp_bredHeiferPrice:3364.04, mp_fedCattlePrice:218.49,
     mp_stocker700Price:332.75, mp_stocker800Price:338.56,
     mp_bullCost:3885.81, mp_bullLife:4, mp_bullSalvageWeight:1650.7, mp_bullDeathLoss:2, mp_perBull:25,
-    mp_hayPrice:210, mp_hayRollLb:1000
+    mp_hayPrice:210
   };
   function readMarketPrices(){
     try {

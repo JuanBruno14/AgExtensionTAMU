@@ -193,7 +193,8 @@ try:
     for f in ['index.html', 'cow-decisions/index.html', 'cow-calf/index.html', 'replacement-heifer/index.html', 'retained-ownership/index.html',
               'data-sources.html', 'tools/secure_pages.py', 'jim/jim.js', 'jim/kb.json', 'my-ranch/index.html', 'herd-tools/index.html',
               'src/my-ranch/build.py', 'src/my-ranch/body.html', 'src/my-ranch/extra.css', 'src/my-ranch/app.js',
-              'src/my-ranch/feed.js', 'src/my-ranch/feedui.js']:
+              'src/my-ranch/feed.js', 'src/my-ranch/feedui.js', 'new-technologies/collars.js',
+              'src/herd-tools/build.py', 'src/herd-tools/body.html', 'src/herd-tools/extra.css', 'src/herd-tools/app.js']:
         os.makedirs(os.path.join(tmp, os.path.dirname(f)), exist_ok=True)
         shutil.copy(os.path.join(REPO, f), os.path.join(tmp, f))
     check('apply with current JSON changes nothing', up.apply(copy.deepcopy(BASE), repo=tmp) == [])

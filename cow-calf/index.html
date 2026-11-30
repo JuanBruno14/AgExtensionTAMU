@@ -4,7 +4,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FEA+Gsl31ERpCDt+ZbkT4qF6uOhx6EB5f0WcgfP6Xgw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org; connect-src 'self' https://jim.j-bautista-bruno.workers.dev https://sdmdataaccess.sc.egov.usda.gov https://elevation.nationalmap.gov https://services9.arcgis.com https://nominatim.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vTgtJSE1HMLXOeOdzwxdh7EY2iAJnDue5LluXENUBnI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org; connect-src 'self' https://jim.j-bautista-bruno.workers.dev https://sdmdataaccess.sc.egov.usda.gov https://elevation.nationalmap.gov https://services9.arcgis.com https://nominatim.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cow Bid Price · Back40</title>
@@ -1471,7 +1471,7 @@
   var MP_STORAGE_KEY = 'tamuDecisionAidsMarketPrices';
   var MP_FALLBACK = {
     mp_steerPrice:401.22, mp_heiferPrice:365.76, mp_cullCowPrice:125.06, mp_cullBullPrice:162.90,
-    mp_bredCowPrice:3334.76, mp_bullCost:3885.81, mp_bullLife:4, mp_bullDeathLoss:2, mp_perBull:25
+    mp_bredCowPrice:3334.76, mp_bullCost:3885.81, mp_bullLife:4, mp_bullSalvageWeight:1650.7, mp_bullDeathLoss:2, mp_perBull:25
   };
   function getMarketPrices(){
     try {
@@ -2104,6 +2104,8 @@
   };
   A2_DEFAULTS.a2_cowCost = getMarketPrices().mp_bredCowPrice; // sourced bred-cow price, kept in sync with DEFAULTS.bidPrice above
   if($('a2_cowCost')) $('a2_cowCost').value = A2_DEFAULTS.a2_cowCost; // pre-fill from the shared store at load; still freely editable
+  A2_DEFAULTS.a2_cullBullWt = getMarketPrices().mp_bullSalvageWeight; // the shared store's bull salvage weight
+  if($('a2_cullBullWt')) $('a2_cullBullWt').value = A2_DEFAULTS.a2_cullBullWt;
   // Effective capital-asset rates, derived from the original Excel's 5-item equipment
   // schedule (Pickups $80k/5yr/10% salvage, Trailers $10k/10yr, Tractor $40k/10yr/10%
   // salvage, Feeders $8k/7yr, Cattle equipment $20k/10yr — all 5% repair, 100% alloc.,

@@ -126,12 +126,18 @@
   }
 
   /* ================================================================ STATE */
+  /* Shared "Market Prices & Factors" store (home page): a price typed there wins, otherwise the built-in
+     default, which the weekly USDA job keeps current (tools/update_prices.py). */
+  function mpGet(key, fallback){
+    try{ var d = JSON.parse(localStorage.getItem('tamuDecisionAidsMarketPrices') || 'null'); if(d && isFinite(d[key]) && +d[key] > 0) return +d[key]; }catch(e){}
+    return fallback;
+  }
   var DEF = {
     tool:'water',
     w_class:'lactating', w_lb:1200, w_head:100, w_temp:95, w_tank:3000, w_tds:'', w_no3:'', w_so4:'', w_hard:'', w_as:'', w_f:'', w_ph:'', w_h2s:'', w_coli:'', w_al:'', w_b:'', w_cd:'', w_cr:'', w_co:'', w_cu:'', w_pb:'', w_mn:'', w_hg:'', w_ni:'', w_se:'', w_v:'', w_zn:'', 
-    r_nut:'cp', r_target:10, r_aName:'Grass hay', r_aCp:7, r_aTdn:52, r_aDm:90, r_aPrice:120,
+    r_nut:'cp', r_target:10, r_aName:'Grass hay', r_aCp:7, r_aTdn:52, r_aDm:90, r_aPrice:mpGet('mp_hayPrice', 210),
     r_bName:'Range cubes (22% CP)', r_bCp:22, r_bTdn:78, r_bDm:90, r_bPrice:392, r_dmi:26, r_bw:1200, r_head:100, r_days:90,
-    g_start:450, g_now:540, g_days:60, g_target:1.75, g_sale:750, g_shrink:3, g_head:100, g_price:300,
+    g_start:450, g_now:540, g_days:60, g_target:1.75, g_sale:750, g_shrink:3, g_head:100, g_price:mpGet('mp_stocker700Price', 332.75),
     h_exposed:100, h_heifers:18, h_tested:98, h_preg:90, h_weaned:84, h_wwt:540,
     h_begin:210, h_born:88, h_bought:4, h_sold:95, h_died:3, h_count:204
   };

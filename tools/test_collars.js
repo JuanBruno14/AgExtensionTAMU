@@ -11,7 +11,8 @@ function check(name, got, want, tol) {
 }
 
 // Workbook as saved: savings row empty. C8 = 264, C21 = 26,685, C22 = 42,885, C63 = -26,685, C64 = -88.95, C67 = 25.2699, C68 = -5.714
-const empty = Object.assign({}, DEFAULTS, { hours: 0, trips: 0, buildMiles: 0, maintMiles: 0 });
+const WB = Object.assign({}, WB, { price: 400 }); // the workbook's $400/cwt; the page default now follows the USDA steer price
+const empty = Object.assign({}, WB, { hours: 0, trips: 0, buildMiles: 0, maintMiles: 0 });
 let r = calc(empty);
 check('calves sold (C8)', r.calves, 264);
 check('collars needed (315)', r.collars, 315);
@@ -25,7 +26,7 @@ check('extra weaning weight to break even (C67)', r.beWeight, 25.269886363636363
 check('highest fee that breaks even (C68)', r.beFee, -5.714285714285708, 1e-6);
 
 // Workbook inputs and notes: 240 h x $18, 80 trips x $17.50, 8 mi upkeep at 2% of $15,600, 4 mi x $15,600 / 30 yr.
-r = calc(DEFAULTS);
+r = calc(WB);
 check('labor saved', r.sav.labor, 4320);
 check('trips saved', r.sav.trips, 1400);
 check('fence upkeep saved (8 x 15,600 x 2%)', r.sav.maint, 2496);
@@ -51,7 +52,7 @@ check('Halter satellite: yearly cost', r.cost.total, 315 * 96);
 check('Halter satellite: cash in year 1', r.cash1, 315 * 96);
 
 // Inputs that cannot divide by zero.
-r = calc(Object.assign({}, DEFAULTS, { cows: 0, bulls: 0, acres: 0, price: 0, collarLife: 0, towerLife: 0, fenceLife: 0 }));
+r = calc(Object.assign({}, WB, { cows: 0, bulls: 0, acres: 0, price: 0, collarLife: 0, towerLife: 0, fenceLife: 0 }));
 check('zero herd does not break the numbers', Number.isFinite(r.net) && Number.isFinite(r.perCow) && Number.isFinite(r.beWeight), true);
 check('every vendor is listed once', new Set(VENDORS.map(v => v.id)).size, VENDORS.length);
 

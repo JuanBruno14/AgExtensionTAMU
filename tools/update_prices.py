@@ -448,6 +448,7 @@ def fmt_unit(p, v=None):
 # (file, js object keys, input ids[, year-grid arrays]) per price. Only these files.
 # The weight-curve anchors (STEER_ANCHOR p:530 etc.) are the curves' own points: never edited here.
 FEEDUI = 'src/my-ranch/feedui.js'
+HERDAPP = 'src/herd-tools/app.js'
 TARGETS = {
     'bull': [('cow-decisions/index.html', ['mp_bullCost'], ['mp_bullCost']),
              ('cow-calf/index.html', ['mp_bullCost'], []),
@@ -485,9 +486,9 @@ USED = {
     'bred_cow': 'Bred cow purchase price &mdash; <a href="cow-calf/index.html">Cow Bid Price</a> "Bid price", <a href="cow-calf/index.html">Calf Price for Target ROA</a> "Cost/head"',
     'fed_cattle': 'Fed/finished cattle sale price &mdash; <a href="retained-ownership/index.html">Stockers</a> "Feedyard" paths (both sub-paths)',
     'bred_heifer': 'Bred heifer sale price &mdash; shared store\'s <code>mp_bredHeiferPrice</code>, read by <a href="replacement-heifer/index.html">Replacement Heifer Budget</a> "Bred heifer sale price"',
-    'steer': 'Steer price (516.4&nbsp;lb reference) &mdash; shared store\'s <code>mp_steerPrice</code>, read by <a href="cow-calf/index.html">Cow Bid Price and Calf Price for Target ROA</a>, <a href="retained-ownership/index.html">Stockers</a>\' calf purchase price and <a href="my-ranch/index.html">My Ranch</a>; rescales <code>STEER_PRICE_SLIDE</code>',
+    'steer': 'Steer price (516.4&nbsp;lb reference) &mdash; shared store\'s <code>mp_steerPrice</code>, read by <a href="new-technologies/index.html">Virtual Fence Collars</a> (calf price), <a href="cow-calf/index.html">Cow Bid Price and Calf Price for Target ROA</a>, <a href="retained-ownership/index.html">Stockers</a>\' calf purchase price and <a href="my-ranch/index.html">My Ranch</a>; rescales <code>STEER_PRICE_SLIDE</code>',
     'heifer': 'Heifer price (531.3&nbsp;lb reference) &mdash; shared store\'s <code>mp_heiferPrice</code>, read by <a href="cow-calf/index.html">Cow Bid Price and Calf Price for Target ROA</a>, <a href="replacement-heifer/index.html">Replacement Heifer Budget</a> and <a href="my-ranch/index.html">My Ranch</a>; rescales <code>HEIFER_PRICE_SLIDE</code>',
-    'stocker_700': '700&nbsp;lb path sale price &mdash; shared store\'s <code>mp_stocker700Price</code>, read by <a href="retained-ownership/index.html">Stockers</a>',
+    'stocker_700': '700&nbsp;lb path sale price &mdash; shared store\'s <code>mp_stocker700Price</code>, read by <a href="retained-ownership/index.html">Stockers</a> and the <a href="herd-tools/index.html">Herd Calculators</a> Weight Gain tool (expected price)',
     'stocker_800': '800&nbsp;lb path sale price &mdash; shared store\'s <code>mp_stocker800Price</code>, read by <a href="retained-ownership/index.html">Stockers</a>',
     'cull_cow': 'Cull cow price (1,279.4&nbsp;lb Boner reference) &mdash; shared store\'s <code>mp_cullCowPrice</code>, read by <a href="cow-calf/index.html">Cow Bid Price and Calf Price for Target ROA</a>, <a href="retained-ownership/index.html">Sell or Keep to Upgrade</a> and <a href="my-ranch/index.html">My Ranch</a>; rescales <code>CULL_COW_PRICE_SLIDE</code>',
     'cull_bull': 'Cull bull price &mdash; shared store\'s <code>mp_cullBullPrice</code>, read by <a href="cow-calf/index.html">Calf Price for Target ROA</a>, <a href="replacement-heifer/index.html">Replacement Heifer Budget</a> and <a href="my-ranch/index.html">My Ranch</a> (bull salvage)',
@@ -528,7 +529,9 @@ def kb_chunk(data):
     return {'t': 'Current cattle market prices used on this website today (USDA weekly)', 'x': '\n'.join(out), 'i': KB_ID}
 
 # Spots that hold a price as a code fallback, not as a default key or input value.
-FALLBACK = {'bull': [(FEEDUI, r"(g\('mp_bullCost',\s*)[0-9]+(?:\.[0-9]+)?")]}
+FALLBACK = {'bull': [(FEEDUI, r"(g\('mp_bullCost',\s*)[0-9]+(?:\.[0-9]+)?")],
+            'steer': [('new-technologies/collars.js', r'(mpGet\("mp_steerPrice",\s*)[0-9]+(?:\.[0-9]+)?')],
+            'stocker_700': [(HERDAPP, r"(mpGet\('mp_stocker700Price',\s*)[0-9]+(?:\.[0-9]+)?")]}
 
 CHIP_PAGES = ['cow-calf/index.html', 'replacement-heifer/index.html', 'retained-ownership/index.html']
 
@@ -604,6 +607,10 @@ def apply(data, repo=REPO):
         subprocess.run([sys.executable, os.path.join(repo, 'src', 'my-ranch', 'build.py')], check=True,
                        stdout=subprocess.DEVNULL)
         changed.append('my-ranch/index.html')
+    if HERDAPP in changed:   # Herd Calculators is built from src/herd-tools
+        subprocess.run([sys.executable, os.path.join(repo, 'src', 'herd-tools', 'build.py')], check=True,
+                       stdout=subprocess.DEVNULL)
+        changed.append('herd-tools/index.html')
     if changed:   # inline-script hashes in the CSP must follow the edit
         subprocess.run([sys.executable, os.path.join(repo, 'tools', 'secure_pages.py')], check=True,
                        stdout=subprocess.DEVNULL)

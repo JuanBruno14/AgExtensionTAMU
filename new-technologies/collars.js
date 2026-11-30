@@ -2,7 +2,10 @@
    The model follows the Beef_Cattle_Collars_Texas spreadsheet: cost per year uses the "average cost per year"
    line (towers spread over their life), savings are labor, trips and fence, and the result is savings plus any
    extra weaning income minus cost. Nothing here looks ahead more than one year. */
-var DEFAULTS={cows:300,bulls:0,acres:5000,weaned:88,price:400,labor:18,
+/* Calf price: the shared "Market Prices & Factors" store (steer calf, $/cwt) when the visitor typed one there,
+   otherwise the built-in default, which the weekly USDA job keeps current (tools/update_prices.py). */
+function mpGet(key,fallback){try{var d=JSON.parse(localStorage.getItem("tamuDecisionAidsMarketPrices")||"null");if(d&&isFinite(d[key])&&+d[key]>0)return+d[key]}catch(e){}return fallback}
+var DEFAULTS={cows:300,bulls:0,acres:5000,weaned:88,price:mpGet("mp_steerPrice",401.22),labor:18,
   vendor:"halter",collarPrice:0,fee:79,towerPrice:4500,towers:null,spare:5,collarLife:7,towerLife:10,
   hours:240,trips:80,tripCost:17.5,buildMiles:4,fenceCost:15600,fenceLife:30,maintMiles:8,maintPct:2,
   gain:0,hayDays:0,hayCost:1.5};
