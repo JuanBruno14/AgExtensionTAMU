@@ -45,29 +45,29 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0E0E0E; --surface:#1A1A1A; --surface-sunken:#232323; --border:#3A3A3A;
-    --ink:#F5F5F5; --ink-secondary:#D8D2D2; --ink-muted:#ABA3A3;
+    --ink:#F5F5F5; --ink-secondary:#D8D2D2; --ink-muted:#BDB5B5;
     --maroon-800:#4A0D12; --maroon-900:#33090C; --maroon-700:#6A2228; --maroon-100:#2E1A1C;
-    --accent:#EBB0B0; --on-accent:#1A0A0A;
-    --good-100:#1C2B1E; --good-700:#9CC8A2;
-    --critical-100:#3A1E1E; --critical-700:#F0A6A6;
-    --wheat-100:#2E2818; --wheat-500:#D9BD7A;
+    --accent:#FFFFFF; --on-accent:#111111;
+    --good-100:#14301F; --good-700:#3DDC84;
+    --critical-100:#3F1A1A; --critical-700:#FF6B6B;
+    --wheat-100:#2E2610; --wheat-500:#FFC857;
     --focus:#FFFFFF;
     --shadow-card:0 1px 2px rgba(0,0,0,0.4);
-    --s1:#EBB0B0; --s2:#F5F5F5; --s3:#D2A98F; --s4:#A9C8AC; --s5:#B0B0B0;
+    --s1:#FFFFFF; --s2:#FFC857; --s3:#3DDC84; --s4:#5AA9FF; --s5:#FF6B6B;
     --w-header:#4A0D12; --w-line:#4A4343; --w-band:#000000;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E0E0E; --surface:#1A1A1A; --surface-sunken:#232323; --border:#3A3A3A;
-  --ink:#F5F5F5; --ink-secondary:#D8D2D2; --ink-muted:#ABA3A3;
+  --ink:#F5F5F5; --ink-secondary:#D8D2D2; --ink-muted:#BDB5B5;
   --maroon-800:#4A0D12; --maroon-900:#33090C; --maroon-700:#6A2228; --maroon-100:#2E1A1C;
-  --accent:#EBB0B0; --on-accent:#1A0A0A;
-  --good-100:#1C2B1E; --good-700:#9CC8A2;
-  --critical-100:#3A1E1E; --critical-700:#F0A6A6;
-  --wheat-100:#2E2818; --wheat-500:#D9BD7A;
+  --accent:#FFFFFF; --on-accent:#111111;
+  --good-100:#14301F; --good-700:#3DDC84;
+  --critical-100:#3F1A1A; --critical-700:#FF6B6B;
+  --wheat-100:#2E2610; --wheat-500:#FFC857;
   --focus:#FFFFFF;
   --shadow-card:0 1px 2px rgba(0,0,0,0.4);
-  --s1:#EBB0B0; --s2:#F5F5F5; --s3:#D2A98F; --s4:#A9C8AC; --s5:#B0B0B0;
+  --s1:#FFFFFF; --s2:#FFC857; --s3:#3DDC84; --s4:#5AA9FF; --s5:#FF6B6B;
   --w-header:#4A0D12; --w-line:#4A4343; --w-band:#000000;
 }
 
@@ -402,3 +402,27 @@ main:focus{outline:none;}
 .intro-inner{max-width:1180px;margin:0 auto;padding:clamp(32px,5vw,56px) clamp(16px,4vw,40px);}
 .intro h1{font-size:clamp(26px,3.4vw,38px);margin:0 0 10px;}
 .intro p{max-width:64ch;font-size:16px;}
+
+/* ---------- Dark mode: text on filled "accent" surfaces (accent is white in dark) ---------- */
+:root[data-theme="dark"] button.btn:not(.secondary),
+:root[data-theme="dark"] .segmented button.active:not(.seg-btn),
+:root[data-theme="dark"] .tool-btn.primary,
+:root[data-theme="dark"] .dec-keep-link .btn-link,
+:root[data-theme="dark"] .mr-step-btn.on .n{color:var(--on-accent) !important;}
+:root[data-theme="dark"] .mr-step-btn.done .n, :root[data-theme="dark"] .mixbar span{color:#111111 !important;}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) button.btn:not(.secondary),
+  :root:not([data-theme="light"]) .segmented button.active:not(.seg-btn),
+  :root:not([data-theme="light"]) .tool-btn.primary,
+  :root:not([data-theme="light"]) .dec-keep-link .btn-link,
+  :root:not([data-theme="light"]) .mr-step-btn.on .n{color:var(--on-accent) !important;}
+  :root:not([data-theme="light"]) .mr-step-btn.done .n, :root:not([data-theme="light"]) .mixbar span{color:#111111 !important;}
+}
+
+/* ---------- Dark mode: "Where the money goes" bars (revenue / cost) were black and dark maroon on a dark card ---------- */
+:root[data-theme="dark"] .rbs .bl>div>i.rev, :root[data-theme="dark"] .vf .bl>div>i.rev{background:var(--s1);}
+:root[data-theme="dark"] .rbs .bl>div>i.cost, :root[data-theme="dark"] .vf .bl>div>i.cost{background:var(--s5);}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .rbs .bl>div>i.rev, :root:not([data-theme="light"]) .vf .bl>div>i.rev{background:var(--s1);}
+  :root:not([data-theme="light"]) .rbs .bl>div>i.cost, :root:not([data-theme="light"]) .vf .bl>div>i.cost{background:var(--s5);}
+}
