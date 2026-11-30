@@ -400,6 +400,52 @@ def fetch(data, payloads, today):
         data['updated'] = today.isoformat()
     return changed, notes
 
+# ---------------------------------------------------------------------------------------------
+# watch: read-only look at two more series (breeding bulls in 1955, Texas Direct Hay Report 2707).
+# Nothing here changes a page; it only writes what the rule found to the weekly report, so a rule
+# can be checked against real rows before it is allowed to change a default.
+# ---------------------------------------------------------------------------------------------
+WATCH_SLUGS = {'2707'}
+
+def match_bull(row):
+    """Replacement (breeding) bulls, Medium & Large 1-2, priced per head."""
+    c = field(row, 'commodity', 'commodity_desc', 'market_type_category')
+    repl = c is None or 'replacement' in str(c).lower()
+    t = text(row)
+    return ('bull' in klass(row) and repl and (grade_is_12(row) or grade_is_1(row)) and per_head(row)
+            and 'slaughter' not in t and 'feeder' not in t and plain(row))
+
+def watch(payloads, today):
+    notes = []
+    rows = rows_of(payloads['1955']) if '1955' in payloads else []
+    by = {}
+    for r in rows:
+        d = parse_date(field(r, 'published_date', 'report_date', 'report_end_date', 'reportDate'))
+        if d and match_bull(r) and number(r, *PRICE):
+            by.setdefault(d, []).append(r)
+    lines = [r for d in sorted(by) if (by[d] and (max(by) - d).days < WINDOW_DAYS) for r in by[d]]
+    heads = sum(number(r, *HEAD) or 0 for r in lines)
+    if lines and heads:
+        v = sum((number(r, *HEAD) or 0) * number(r, *PRICE) for r in lines) / heads
+        notes.append('- WATCH, not applied. Breeding bulls (report 1955, Replacement Cattle, Medium & Large 1-2, per head): '
+                     '%d lines, %d head over %d weekly reports, head-weighted average %s/hd.' % (len(lines), heads, len(by), money(v)))
+        for r in lines[:4]:
+            notes.append('  - bull line: `%s`' % json.dumps(r, default=str)[:700])
+    else:
+        like = [r for r in rows if 'bull' in text(r) and 'replacement' in text(r)]
+        notes.append('- WATCH, not applied. Breeding bulls (report 1955): no line fits the rule (%d replacement-bull rows seen).' % len(like))
+        for r in like[:3]:
+            notes.append('  - sample row: `%s`' % json.dumps(r, default=str)[:700])
+    hay = rows_of(payloads['2707']) if '2707' in payloads else []
+    if not hay:
+        notes.append('- WATCH, not applied. Texas hay (report 2707): could not be read.')
+    else:
+        cand = [r for r in hay if 'bermuda' in text(r) and 'round' in text(r)]
+        notes.append('- WATCH, not applied. Texas hay (report 2707): %d rows read, %d Bermuda round-bale rows.' % (len(hay), len(cand)))
+        for r in (cand or hay)[:6]:
+            notes.append('  - hay row: `%s`' % json.dumps(r, default=str)[:700])
+    return notes
+
 def fmt_unit(p, v=None):
     v = p['value'] if v is None else v
     return money(v) + ('/hd' if p['unit'] == '$/hd' else '/cwt')
@@ -570,7 +616,7 @@ def main(argv):
         dump = os.environ.get('AMS_DUMP_DIR')
         payloads = {}
         errors = []
-        for slug in sorted({p['report_slug'] for p in data['prices'].values()}):
+        for slug in sorted({p['report_slug'] for p in data['prices'].values()} | WATCH_SLUGS):
             try:
                 payloads[slug] = api_get(slug, key, today)
                 if dump:
@@ -579,6 +625,10 @@ def main(argv):
             except (urllib.error.URLError, ValueError, TimeoutError) as e:
                 errors.append('- report %s: %s' % (slug, e))
         changed, notes = fetch(data, payloads, today)
+        try:
+            notes += watch(payloads, today)
+        except Exception as e:   # the look-ahead must never stop the real update
+            notes.append('- WATCH failed: %s' % e)
         if changed:
             with open(DATA, 'w', encoding='utf-8') as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
