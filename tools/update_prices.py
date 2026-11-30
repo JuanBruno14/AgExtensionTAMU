@@ -415,6 +415,11 @@ def match_bull(row):
     return ('bull' in klass(row) and repl and (grade_is_12(row) or grade_is_1(row)) and per_head(row)
             and 'slaughter' not in t and 'feeder' not in t and plain(row))
 
+SKIP = ('office', 'market_location', 'slug', 'report_title', 'group', 'category', 'market_type')
+
+def slim(r):
+    return json.dumps({k: v for k, v in r.items() if v is not None and not str(k).startswith(SKIP)}, default=str)[:900]
+
 def watch(payloads, today):
     notes = []
     rows = rows_of(payloads['1955']) if '1955' in payloads else []
@@ -430,20 +435,21 @@ def watch(payloads, today):
         notes.append('- WATCH, not applied. Breeding bulls (report 1955, Replacement Cattle, Medium & Large 1-2, per head): '
                      '%d lines, %d head over %d weekly reports, head-weighted average %s/hd.' % (len(lines), heads, len(by), money(v)))
         for r in lines[:4]:
-            notes.append('  - bull line: `%s`' % json.dumps(r, default=str)[:700])
+            notes.append('  - bull line: `%s`' % slim(r))
     else:
         like = [r for r in rows if 'bull' in text(r) and 'replacement' in text(r)]
         notes.append('- WATCH, not applied. Breeding bulls (report 1955): no line fits the rule (%d replacement-bull rows seen).' % len(like))
         for r in like[:3]:
-            notes.append('  - sample row: `%s`' % json.dumps(r, default=str)[:700])
+            notes.append('  - sample row: `%s`' % slim(r))
     hay = rows_of(payloads['2707']) if '2707' in payloads else []
     if not hay:
         notes.append('- WATCH, not applied. Texas hay (report 2707): could not be read.')
     else:
         cand = [r for r in hay if 'bermuda' in text(r) and 'round' in text(r)]
+        cand = sorted(cand, key=lambda r: 'ton' not in text(r))
         notes.append('- WATCH, not applied. Texas hay (report 2707): %d rows read, %d Bermuda round-bale rows.' % (len(hay), len(cand)))
         for r in (cand or hay)[:6]:
-            notes.append('  - hay row: `%s`' % json.dumps(r, default=str)[:700])
+            notes.append('  - hay row: `%s`' % slim(r))
     return notes
 
 def fmt_unit(p, v=None):
