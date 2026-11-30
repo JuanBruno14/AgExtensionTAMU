@@ -11,7 +11,7 @@ function check(name, got, want, tol) {
 }
 
 // Workbook as saved: savings row empty. C8 = 264, C21 = 26,685, C22 = 42,885, C63 = -26,685, C64 = -88.95, C67 = 25.2699, C68 = -5.714
-const WB = Object.assign({}, WB, { price: 400 }); // the workbook's $400/cwt; the page default now follows the USDA steer price
+const WB = Object.assign({}, DEFAULTS, { price: 400 }); // the workbook's $400/cwt; the page default now follows the USDA steer price
 const empty = Object.assign({}, WB, { hours: 0, trips: 0, buildMiles: 0, maintMiles: 0 });
 let r = calc(empty);
 check('calves sold (C8)', r.calves, 264);
