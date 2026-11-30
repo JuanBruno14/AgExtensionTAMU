@@ -10,8 +10,10 @@ copy in Cloudflare should always match it. It contains no secrets.
 2. Select everything in the editor, delete it, paste the full contents of `jim-worker.js`.
 3. **Deploy**.
 4. Settings → Variables and Secrets: `ANTHROPIC_API_KEY` (Secret) must exist. `ALLOWED_ORIGINS`
-   is optional; if set it must be exactly `https://juanbruno14.github.io` (no trailing slash),
-   or the production domain once the site moves.
+   is optional; if set it must list every origin the site is served from, comma-separated, no trailing
+   slashes: `https://back40agtools.com,https://www.back40agtools.com,https://juanbruno14.github.io`.
+   If the site's domain changes and this variable is not updated, Jim answers "I couldn't reach my server"
+   because the browser blocks the reply (CORS).
 5. Check: open a page of the site and ask Jim a question.
 
 ## Security settings outside the code

@@ -6,7 +6,7 @@
  *
  * Settings (Cloudflare dashboard → Worker → Settings → Variables and Secrets):
  *   ANTHROPIC_API_KEY  (Secret, required)
- *   ALLOWED_ORIGINS    optional, comma-separated. Default: https://juanbruno14.github.io
+ *   ALLOWED_ORIGINS    optional, comma-separated. Default: https://back40agtools.com, https://www.back40agtools.com, https://juanbruno14.github.io
  *   KB_URL             optional. Default: the kb.json published with the site
  *   MODEL              optional. Default: claude-sonnet-5
  *   RATE_LIMITER       optional Workers Rate Limiting binding (only via wrangler; see worker/README.md).
@@ -19,7 +19,7 @@
  */
 
 const DEFAULTS = {
-  ALLOWED_ORIGINS: "https://juanbruno14.github.io",
+  ALLOWED_ORIGINS: "https://back40agtools.com,https://www.back40agtools.com,https://juanbruno14.github.io",
   KB_URL: "https://juanbruno14.github.io/AgExtensionTAMU/jim/kb.json",
   MODEL: "claude-sonnet-5",
 };
