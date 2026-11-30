@@ -426,3 +426,13 @@ main:focus{outline:none;}
   :root:not([data-theme="light"]) .rbs .bl>div>i.rev, :root:not([data-theme="light"]) .vf .bl>div>i.rev{background:var(--s1);}
   :root:not([data-theme="light"]) .rbs .bl>div>i.cost, :root:not([data-theme="light"]) .vf .bl>div>i.cost{background:var(--s5);}
 }
+
+/* ---------- About link: top right, next to the theme toggle ---------- */
+.b40-about{
+  color:#fff;text-decoration:none;font-family:var(--font-head);font-weight:500;font-size:15px;letter-spacing:0.14em;text-transform:uppercase;
+  padding:10px 14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;border-bottom:2px solid transparent;margin-left:auto;
+}
+.b40-nav{margin-right:0;}
+.b40-about:hover,.b40-about[aria-current="page"]{border-bottom-color:#fff;}
+.b40-about:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+@media (max-width:560px){ .b40-about{margin-left:auto;font-size:13px;letter-spacing:0.1em;padding:10px 8px;order:2;} .theme-toggle{order:3;} .b40-nav{order:5;} }
