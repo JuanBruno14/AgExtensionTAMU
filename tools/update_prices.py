@@ -411,9 +411,9 @@ def match_bull(row):
     """Replacement (breeding) bulls, Medium & Large 1-2, priced per head."""
     c = field(row, 'commodity', 'commodity_desc', 'market_type_category')
     repl = c is None or 'replacement' in str(c).lower()
-    t = text(row)
+    lot = str(field(row, 'lot_desc') or 'none').strip().lower()   # not text(row): the narrative mentions "unweaned"
     return ('bull' in klass(row) and repl and (grade_is_12(row) or grade_is_1(row)) and per_head(row)
-            and 'slaughter' not in t and 'feeder' not in t and plain(row))
+            and lot in ('none', ''))
 
 SKIP = ('office', 'market_location', 'slug', 'report_title', 'group', 'category', 'market_type')
 
@@ -448,8 +448,9 @@ def watch(payloads, today):
         cand = [r for r in hay if 'bermuda' in text(r) and 'round' in text(r)]
         cand = sorted(cand, key=lambda r: 'ton' not in text(r))
         notes.append('- WATCH, not applied. Texas hay (report 2707): %d rows read, %d Bermuda round-bale rows.' % (len(hay), len(cand)))
-        for r in (cand or hay)[:6]:
-            notes.append('  - hay row: `%s`' % slim(r))
+        for r in sorted(cand, key=lambda r: (str(field(r, 'region')), str(field(r, 'quality')), str(field(r, 'price_unit')), str(field(r, 'report_end_date')))):
+            notes.append('  - hay: %s | %s | %s | %s | %s | %s-%s | use=%s' % (field(r, 'report_end_date'), field(r, 'region'), field(r, 'quality'),
+                         field(r, 'price_unit'), field(r, 'freight'), field(r, 'price_min'), field(r, 'price_max'), field(r, 'use')))
     return notes
 
 def fmt_unit(p, v=None):
