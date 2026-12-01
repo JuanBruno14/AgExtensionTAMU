@@ -1,6 +1,6 @@
 {
   "_about": "Prices on this site that come from public USDA AMS Market News reports. Updated weekly by .github/workflows/update-prices.yml (tools/update_prices.py). Edit by hand only if you also run `python3 tools/update_prices.py apply`.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "prices": {
     "bred_cow": {
       "label": "Bred cow purchase price",
@@ -15,14 +15,14 @@
     },
     "fed_cattle": {
       "label": "Fed/finished cattle sale price",
-      "value": 218.49,
+      "value": 221.31,
       "unit": "$/cwt",
       "report_slug": "2477",
       "report_name": "5 Area Weekly Weighted Average Direct Slaughter Cattle (LM_CT150)",
       "rule": "Live FOB steers, Over 80% Choice, weighted average",
-      "report_date": "2026-11-23",
-      "as_of_label": "report dated Nov 23, 2026",
-      "detail_html": "USDA AMS \"5&nbsp;Area Weekly Weighted Average Direct Slaughter Cattle\" (<code>ams_2477.pdf</code>) &mdash; live FOB steers, Over 80% Choice, $212&ndash;$222/cwt, 30,916&nbsp;hd, 1,375&ndash;1,775&nbsp;lb, weighted avg $218.49/cwt"
+      "report_date": "2026-11-30",
+      "as_of_label": "report dated Nov 30, 2026",
+      "detail_html": "USDA AMS \"5&nbsp;Area Weekly Weighted Average Direct Slaughter Cattle\" (<code>ams_2477.pdf</code>) &mdash; live FOB steers, Over 80% Choice, $220&ndash;$224/cwt, 11,755&nbsp;hd, 1,400&ndash;1,750&nbsp;lb, weighted avg $221.31/cwt"
     },
     "bred_heifer": {
       "label": "Bred heifer sale price",
@@ -353,6 +353,12 @@
       "value": 3885.81,
       "report_date": "2026-11-20",
       "applied": "2026-11-30"
+    },
+    {
+      "key": "fed_cattle",
+      "value": 221.31,
+      "report_date": "2026-11-30",
+      "applied": "2026-12-01"
     }
   ]
 }
