@@ -12,7 +12,7 @@ function calc(v,cuts,extras){
   q.labor=v.qHours*v.qLabor; q.freight=v.qFreight;
   q.extra=ex('q',hot,mk); q.op=q.slaughter+q.cutwrap+q.mkt+q.labor+q.freight+q.extra;
   q.items=[['Slaughter, if included',q.slaughter],['Cut, wrap, freeze, if included',q.cutwrap],['Marketing',q.mkt],['Owner labor',q.labor],['Freight',q.freight],['Your own costs',q.extra]];
-  q.total=q.op+value; q.interest=(q.total-q.labor)*r*v.qCredit/12; q.totalI=q.total+q.interest;
+  q.total=q.op+value; q.interest=q.total*r*v.qCredit/12; q.totalI=q.total+q.interest;
   q.net=q.rev-q.totalI; q.roi=q.net/q.totalI; q.be=q.totalI/hot; q.target=q.totalI*(1+t)/hot;
   q.custFees=(1-incl)*v.custFees*hot; q.custValue=(q.rev+q.custFees)/mk;
   var sh=0,sp=0; cuts.forEach(function(c){sh+=c.share;sp+=c.price*c.share;});
@@ -23,7 +23,7 @@ function calc(v,cuts,extras){
   c.freezer=v.freezer; c.lic=v.lic; c.labor=v.cHours*v.cLabor;
   c.extra=ex('c',hot,mk); c.op=c.dispatch+c.proc+c.further+c.pack+c.mkt+c.storage+c.freight+c.store+c.ship+c.over+c.other+c.freezer+c.lic+c.labor+c.extra;
   c.items=[['Dispatch fee',c.dispatch],['Processing fee',c.proc],['Further processing',c.further],['Packaging and labeling',c.pack],['Marketing and promotion',c.mkt],['Storage',c.storage],['Freight',c.freight],['Store front and distribution',c.store],['Shipping',c.ship],['Operational overhead',c.over],['Other',c.other],['Freezer depreciation',c.freezer],['Licenses, permits, insurance',c.lic],['Labor',c.labor],['Your own costs',c.extra]];
-  c.total=c.op+value; c.interest=(c.total-c.labor-c.freezer)*r*v.cCredit/12; c.totalI=c.total+c.interest;
+  c.total=c.op+value; c.interest=(c.total-c.freezer)*r*v.cCredit/12; c.totalI=c.total+c.interest;
   c.net=c.rev-c.totalI; c.roi=c.net/c.totalI; c.be=c.totalI/mk; c.target=c.totalI*(1+t)/mk;
   c.rows=cuts.map(function(x){
     var lb=mk*x.share/ (sh>0?sh:1), rev=lb*x.price;

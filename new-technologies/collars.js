@@ -1,14 +1,16 @@
 /* New Technologies: Virtual Fence Collars (one-year view).
    The model follows the Beef_Cattle_Collars_Texas spreadsheet: cost per year uses the "average cost per year"
-   line (towers spread over their life), savings are labor, trips and fence, and the result is savings plus any
-   extra weaning income minus cost. Nothing here looks ahead more than one year. */
+   line (collars, fees, towers spread over their life, replacement collars and upkeep), savings are labor, trips and
+   fence, and the result is savings plus the extra income (heavier calves, better grazing) minus cost.
+   Nothing here looks ahead more than one year. */
 /* Calf price: the shared "Market Prices & Factors" store (steer calf, $/cwt) when the visitor typed one there,
    otherwise the built-in default, which the weekly USDA job keeps current (tools/update_prices.py). */
 function mpGet(key,fallback){try{var d=JSON.parse(localStorage.getItem("tamuDecisionAidsMarketPrices")||"null");if(d&&isFinite(d[key])&&+d[key]>0)return+d[key]}catch(e){}return fallback}
-var DEFAULTS={cows:300,bulls:0,acres:5000,weaned:88,price:mpGet("mp_steerPrice",401.22),labor:18,
-  vendor:"halter",collarPrice:0,fee:79,towerPrice:4500,towers:null,spare:5,collarLife:7,towerLife:10,
-  hours:240,trips:80,tripCost:17.5,buildMiles:4,fenceCost:15600,fenceLife:30,maintMiles:8,maintPct:2,
-  gain:0,hayDays:0,hayCost:1.5};
+var DEFAULTS={cows:300,bulls:0,acres:5000,weaned:88,price:mpGet("mp_steerPrice",401.22),labor:15,
+  vendor:"halter",collarPrice:0,fee:79,towerPrice:4500,towers:null,spare:5,collarLife:7,towerLife:7,
+  replN:2,replPrice:10,upkeep:1,
+  hours:240,trips:104,tripCost:17.5,buildMiles:15,fenceCost:15600,fenceLife:25,maintMiles:8,maintCost:500,
+  gain:30,hayDays:0,hayCost:1.5,utilNow:75,utilNew:85,margin:300};
 var ACRES_PER_TOWER=1500;
 var VENDORS=[
   {id:"halter",name:"Halter, with towers",collarPrice:0,fee:79,towerPrice:4500,towers:true,yr1:false,
@@ -34,21 +36,25 @@ function calc(v){
   cost.collars=v.collarLife>0?collars*v.collarPrice/v.collarLife:0;
   cost.fees=collars*v.fee;
   cost.towers=v.towerLife>0?towers*v.towerPrice/v.towerLife:0;
-  cost.total=cost.collars+cost.fees+cost.towers;
+  cost.repl=v.collarLife>0?v.replN*v.replPrice/v.collarLife:0;
+  cost.upkeep=collars*v.upkeep;
+  cost.total=cost.collars+cost.fees+cost.towers+cost.repl+cost.upkeep;
   var cash1=collars*v.collarPrice+towers*v.towerPrice+(ven.yr1?0:collars*v.fee);
   var sav={};
   sav.labor=v.hours*v.labor;
   sav.trips=v.trips*v.tripCost;
-  sav.maint=v.maintMiles*v.fenceCost*v.maintPct/100;
+  sav.maint=v.maintMiles*v.maintCost;
   sav.build=v.fenceLife>0?v.buildMiles*v.fenceCost/v.fenceLife:0;
   sav.total=sav.labor+sav.trips+sav.maint+sav.build;
   var unit=calves*v.price/100;                 // $ for each extra pound on every calf
   var wean=v.gain*unit;
   var hay=v.hayDays*v.cows*v.hayCost;
-  var benefit=sav.total+wean+hay;
+  var extraCows=v.utilNow>0?v.cows*(v.utilNew/v.utilNow-1):0;   // same forage, used better, carries more cows
+  var pasture=extraCows*v.margin;
+  var benefit=sav.total+wean+hay+pasture;
   var net=benefit-cost.total;
   var pays=net>=0;
-  return {collars:collars,calves:calves,towers:towers,towersAuto:towersAuto,cost:cost,cash1:cash1,sav:sav,wean:wean,hay:hay,
+  return {collars:collars,calves:calves,towers:towers,towersAuto:towersAuto,cost:cost,cash1:cash1,sav:sav,wean:wean,hay:hay,extraCows:extraCows,pasture:pasture,
     benefit:benefit,net:net,perCow:v.cows>0?net/v.cows:0,pays:pays,
     beFee:collars>0?v.fee+net/collars:0,
     beWeight:pays?0:(unit>0?v.gain-net/unit:0)};
@@ -56,7 +62,7 @@ function calc(v){
 if(typeof module!=="undefined")module.exports={calc:calc,DEFAULTS:DEFAULTS,VENDORS:VENDORS,vendorById:vendorById};
 
 // Shared by both pages: the numbers live in this browser and travel from "Your numbers" to "Your results".
-var STORE="back40Collars";
+var STORE="back40Collars2";
 function loadState(){
   var v=JSON.parse(JSON.stringify(DEFAULTS));
   try{var sv=JSON.parse(localStorage.getItem(STORE)||"null");if(sv&&typeof sv==="object"){

@@ -10,45 +10,52 @@ function check(name, got, want, tol) {
   if (!ok) fails++;
 }
 
-// Workbook as saved: savings row empty. C8 = 264, C21 = 26,685, C22 = 42,885, C63 = -26,685, C64 = -88.95, C67 = 25.2699, C68 = -5.714
+// Beef_Cattle_Collars_Texas.xlsx as finished with Pancho (Dec 2026), Halter with towers at $400/cwt:
+// C9 = 264, C21 = 27,774.29, C22 = 42,885, C58 = 34,685.71, C59 = 115.62, C63 = 189.11.
 const WB = Object.assign({}, DEFAULTS, { price: 400 }); // the workbook's $400/cwt; the page default now follows the USDA steer price
-const empty = Object.assign({}, WB, { hours: 0, trips: 0, buildMiles: 0, maintMiles: 0 });
-let r = calc(empty);
-check('calves sold (C8)', r.calves, 264);
-check('collars needed (315)', r.collars, 315);
-check('towers (4)', r.towers, 4);
-check('average cost per year (C21)', r.cost.total, 26685);
+let r = calc(WB);
+check('calves sold (C9)', r.calves, 264);
+check('collars needed (C15)', r.collars, 315);
+check('towers (C17)', r.towers, 4);
+check('subscription (H16)', r.cost.fees, 24885);
+check('towers per year over 7 years (H17)', r.cost.towers, 4 * 4500 / 7, 1e-6);
+check('replacement collars (H19)', r.cost.repl, 2 * 10 / 7, 1e-6);
+check('upkeep (H20)', r.cost.upkeep, 315);
+check('average cost per year (C21)', r.cost.total, 27774.285714285714, 1e-6);
 check('cash in year 1 (C22)', r.cash1, 42885);
-check('net per year (C63)', r.net, -26685);
-check('per cow (C64)', r.perCow, -88.95);
-check('answer (C65)', r.pays, false);
-check('extra weaning weight to break even (C67)', r.beWeight, 25.269886363636363, 1e-6);
-check('highest fee that breaks even (C68)', r.beFee, -5.714285714285708, 1e-6);
+check('labor saved (G26)', r.sav.labor, 3600);
+check('trips saved (G28)', r.sav.trips, 1820);
+check('fence upkeep saved (G31)', r.sav.maint, 4000);
+check('operating savings (C34)', r.sav.labor + r.sav.trips + r.sav.maint, 9420);
+check('fence not built (H37)', r.sav.build, 9360);
+check('extra weaning income (C47)', r.wean, 31680);
+check('extra cows (C53)', r.extraCows, 40, 1e-9);
+check('better grazing (C55)', r.pasture, 12000, 1e-6);
+check('net per year (C58)', r.net, 34685.71428571429, 1e-6);
+check('per cow (C59)', r.perCow, 115.61904761904763, 1e-6);
+check('answer (C60)', r.pays, true);
+check('extra weaning weight to break even (C62)', r.beWeight, 0);
+check('highest fee that breaks even (C63)', r.beFee, 189.1133786848073, 1e-6);
 
-// Workbook inputs and notes: 240 h x $18, 80 trips x $17.50, 8 mi upkeep at 2% of $15,600, 4 mi x $15,600 / 30 yr.
-r = calc(WB);
-check('labor saved', r.sav.labor, 4320);
-check('trips saved', r.sav.trips, 1400);
-check('fence upkeep saved (8 x 15,600 x 2%)', r.sav.maint, 2496);
-check('fence not built (H37)', r.sav.build, 2080);
-check('total savings', r.benefit, 10296);
-check('net per year', r.net, 10296 - 26685);
-check('highest fee that breaks even', r.beFee, 79 + (10296 - 26685) / 315, 1e-6);
-check('extra weight to break even', r.beWeight, 16389 / (264 * 400 / 100), 1e-6);
-
-// Extra weaning weight: 25.27 lb per calf makes the workbook result zero (C47 = lb x calves x $/cwt / 100).
-r = calc(Object.assign({}, empty, { gain: 25.269886363636363 }));
-check('extra weaning income (C47) offsets the cost', r.net, 0, 1e-6);
+// Cost only (no savings and no extra income): what each extra pound or each dollar of fee has to make up.
+const empty = Object.assign({}, WB, { hours: 0, trips: 0, buildMiles: 0, maintMiles: 0, gain: 0, utilNew: WB.utilNow });
+r = calc(empty);
+check('cost only: net per year', r.net, -27774.285714285714, 1e-6);
+check('cost only: answer', r.pays, false);
+check('cost only: weight to break even', r.beWeight, 27774.285714285714 / (264 * 400 / 100), 1e-6);
+check('cost only: highest fee', r.beFee, 79 - 27774.285714285714 / 315, 1e-6);
+r = calc(Object.assign({}, empty, { gain: 27774.285714285714 / (264 * 400 / 100) }));
+check('extra weaning weight at break-even brings the net to zero', r.net, 0, 1e-6);
 
 // Other vendors: collar bought up front and spread over 7 years; towers only when the vendor needs them.
 const nof = vendorById('nofence');
 r = calc(Object.assign({}, empty, { vendor: 'nofence', collarPrice: nof.collarPrice, fee: nof.fee, towerPrice: 0, towers: null }));
 check('Nofence: no towers', r.towers, 0);
-check('Nofence: yearly cost', r.cost.total, 315 * 319 / 7 + 315 * 40);
+check('Nofence: yearly cost', r.cost.total, 315 * 319 / 7 + 315 * 40 + 2 * 10 / 7 + 315, 1e-6);
 check('Nofence: cash in year 1 (fee included in collar price)', r.cash1, 315 * 319);
 const sat = vendorById('halter-sat');
 r = calc(Object.assign({}, empty, { vendor: 'halter-sat', fee: sat.fee, towerPrice: 0, towers: null }));
-check('Halter satellite: yearly cost', r.cost.total, 315 * 96);
+check('Halter satellite: yearly cost', r.cost.total, 315 * 96 + 2 * 10 / 7 + 315, 1e-6);
 check('Halter satellite: cash in year 1', r.cash1, 315 * 96);
 
 // Inputs that cannot divide by zero.

@@ -53,6 +53,10 @@ jobs:
 
       - name: Virtual fence collars vs. the collars workbook
         run: node tools/test_collars.js
+      - name: Retail Beef Sales matches the workbook
+        run: node tools/test_retail.js
+      - name: Replacement Heifer matches the workbook
+        run: node tools/test_heifer.js
 
       - name: Nutrition engine vs. BCNRM spreadsheet
         run: cd src/my-ranch && node valbc.js
