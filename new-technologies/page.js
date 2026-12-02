@@ -34,32 +34,27 @@ function build(){
   Object.keys(G).forEach(function(g){var h="";G[g].forEach(function(k){var f=F[k];
     h+='<div class="f"><label for="i-'+k+'">'+f[0]+(f[2]?'<span class="a">Assumption</span>':'')+'</label><div class="row"><input id="i-'+k+'" data-k="'+k+'" inputmode="decimal" autocomplete="off"><span class="u">'+f[1]+'</span></div>'+(f[3]?'<div class="hint">'+f[3]+'</div>':'')+'</div>'});
     $(g).innerHTML=h});
-  $("vendor").innerHTML=VENDORS.map(function(o){return'<option value="'+o.id+'">'+o.name+'</option>'}).join("");
 }
 function sync(){
   var r=calc(v);
   Object.keys(F).forEach(function(k){var e=$("i-"+k);if(!e||document.activeElement===e)return;
     e.value=k==="towers"?(v.towers==null?r.towersAuto:v.towers):v[k]});
-  if(document.activeElement!==$("vendor"))$("vendor").value=v.vendor;
-  var o=vendorById(v.vendor);$("vprice").textContent=o.price+" "+o.watch+".";
 }
 function num(s){var n=parseFloat(String(s).replace(/,/g,""));return isFinite(n)&&n>=0?n:0}
 document.addEventListener("input",function(e){var t=e.target;
   if(t.dataset.k){var k=t.dataset.k;if(k==="towers"&&String(t.value).trim()==="")v.towers=null;else v[k]=num(t.value);saveState(v);sync();render()}});
-$("vendor").addEventListener("change",function(){var o=vendorById(this.value);
-  v.vendor=o.id;v.collarPrice=o.collarPrice;v.fee=o.fee;v.towerPrice=o.towerPrice;v.towers=null;saveState(v);sync();render()});
 $("reset").onclick=function(){v=JSON.parse(JSON.stringify(DEFAULTS));clearState();sync();render()};
 
 function render(){
-var r=calc(v),ven=vendorById(v.vendor),c=r.cost,s=r.sav;
+var r=calc(v),c=r.cost,s=r.sav;
 var N=function(x){return x.toLocaleString("en-US")};
-$("summary").innerHTML="<b>"+ven.name+"</b> &middot; "+N(v.cows)+" cows"+(v.bulls?", "+N(v.bulls)+" bulls":"")+" &middot; "+N(v.acres)+" acres &middot; calves at "+fmt(v.price)+"/cwt";
+$("summary").innerHTML=N(v.cows)+" cows"+(v.bulls?", "+N(v.bulls)+" bulls":"")+" &middot; "+N(v.acres)+" acres &middot; calves at "+fmt(v.price)+"/cwt";
 var big=r.pays?"Yes, it pays":"Not yet";
 $("vbig").textContent=big;
 $("vnum").textContent=sgn(r.net);
 $("vsub").textContent="per year, "+sgn(r.perCow,2)+" per cow";
 $("vsmall").textContent="Verdict for "+N(v.cows)+" cows on "+N(v.acres)+" acres";
-var why="With "+ven.name+", collars cost "+fmt(c.total)+" a year and save "+fmt(r.benefit)+".";
+var why="Collars cost "+fmt(c.total)+" a year and save "+fmt(r.benefit)+".";
 if(r.pays){why+=" You could pay up to "+fmt(r.beFee,2)+" per collar per year and still break even."}
 else{why+=" To break even, the yearly fee would have to be "+(r.beFee>0?fmt(r.beFee,2)+" per collar (you entered "+fmt(v.fee,2)+")":"below zero, so no fee would make it pay at these savings")+
   (r.beWeight>0?", or each calf would need to weigh "+lb(r.beWeight)+" lb more at weaning, which is not proven":"")+"."}
@@ -70,7 +65,7 @@ function stat(l,val,sub,cls){return'<div class="stat"><div class="l">'+l+'</div>
 $("opts").innerHTML=
  '<div class="opt"><header><div><h3>What it costs</h3><p>Per year</p></div><span class="tag">Cost</span></header>'+
   stat("Yearly cost",fmt(c.total),"Collars, fees, towers, replacements and upkeep")+
-  stat("Cash out in year 1",fmt(r.cash1),ven.yr1?"Collars and towers; the first-year fee is in the collar price":"Collars, towers and the first yearly fee")+
+  stat("Cash out in year 1",fmt(r.cash1),"Collars, towers and the first yearly fee")+
   '<div class="mini"><span>Collars <b>'+N(r.collars)+'</b></span><span>Towers <b>'+r.towers+'</b></span></div></div>'+
  '<div class="opt"><header><div><h3>What it saves</h3><p>Per year</p></div><span class="tag">Savings</span></header>'+
   stat("Labor, trips and fence",fmt(s.total),"Your own work and miles you stop driving or fixing","pos")+
@@ -105,12 +100,6 @@ t+=row("Total savings",fmt(r.benefit),pc(r.benefit),"base");
 t+=row("Net per year",'<span class="'+cl(r.net)+'">'+sgn(r.net)+'</span>','<span class="'+cl(r.net)+'">'+sgn(r.perCow,2)+'</span>',"tot");
 $("lines").innerHTML=t+"</tbody>";
 
-var vt="<thead><tr><th>Vendor</th><th>Yearly cost</th><th>Net per year</th><th>Per cow</th><th>Cash in year 1</th><th>Published price</th></tr></thead><tbody>";
-VENDORS.forEach(function(o){
-  var w=JSON.parse(JSON.stringify(v));w.vendor=o.id;w.collarPrice=o.collarPrice;w.fee=o.fee;w.towerPrice=o.towerPrice;w.towers=null;
-  var x=calc(w);
-  vt+='<tr'+(o.id===v.vendor?' class="base"':"")+'><td>'+o.name+(o.id===v.vendor?" (selected)":"")+'</td><td>'+fmt(x.cost.total)+'</td><td class="'+cl(x.net)+'">'+sgn(x.net)+'</td><td class="'+cl(x.net)+'">'+sgn(x.perCow,2)+'</td><td>'+fmt(x.cash1)+'</td><td class="pos2">'+o.price+" "+o.watch+".</td></tr>"});
-$("vendors").innerHTML=vt+"</tbody>";
 
 }
 try{if("IntersectionObserver"in window){var vOut=false,fIn=false;function bar2(){$("sumbar").classList.toggle("on",vOut&&!fIn)}

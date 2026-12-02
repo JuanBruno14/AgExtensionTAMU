@@ -2,7 +2,7 @@
 //   node tools/test_collars.js
 // With the savings left empty, as in the workbook, the model must give the workbook's own results.
 const path = require('path');
-const { calc, DEFAULTS, VENDORS, vendorById } = require(path.join(__dirname, '..', 'new-technologies', 'collars.js'));
+const { calc, DEFAULTS } = require(path.join(__dirname, '..', 'new-technologies', 'collars.js'));
 let fails = 0;
 function check(name, got, want, tol) {
   const ok = typeof want === 'number' ? Math.abs(got - want) <= (tol || 0.005) : got === want;
@@ -47,21 +47,15 @@ check('cost only: highest fee', r.beFee, 79 - 27774.285714285714 / 315, 1e-6);
 r = calc(Object.assign({}, empty, { gain: 27774.285714285714 / (264 * 400 / 100) }));
 check('extra weaning weight at break-even brings the net to zero', r.net, 0, 1e-6);
 
-// Other vendors: collar bought up front and spread over 7 years; towers only when the vendor needs them.
-const nof = vendorById('nofence');
-r = calc(Object.assign({}, empty, { vendor: 'nofence', collarPrice: nof.collarPrice, fee: nof.fee, towerPrice: 0, towers: null }));
-check('Nofence: no towers', r.towers, 0);
-check('Nofence: yearly cost', r.cost.total, 315 * 319 / 7 + 315 * 40 + 2 * 10 / 7 + 315, 1e-6);
-check('Nofence: cash in year 1 (fee included in collar price)', r.cash1, 315 * 319);
-const sat = vendorById('halter-sat');
-r = calc(Object.assign({}, empty, { vendor: 'halter-sat', fee: sat.fee, towerPrice: 0, towers: null }));
-check('Halter satellite: yearly cost', r.cost.total, 315 * 96 + 2 * 10 / 7 + 315, 1e-6);
-check('Halter satellite: cash in year 1', r.cash1, 315 * 96);
+// Towers follow the acres (about 1 per 1,500) unless typed; typing 0 means no towers.
+r = calc(Object.assign({}, empty, { acres: 3000 }));
+check('towers for 3,000 acres', r.towers, 2);
+r = calc(Object.assign({}, empty, { towers: 0 }));
+check('no towers when the producer types 0', r.cost.towers, 0);
 
 // Inputs that cannot divide by zero.
 r = calc(Object.assign({}, WB, { cows: 0, bulls: 0, acres: 0, price: 0, collarLife: 0, towerLife: 0, fenceLife: 0 }));
 check('zero herd does not break the numbers', Number.isFinite(r.net) && Number.isFinite(r.perCow) && Number.isFinite(r.beWeight), true);
-check('every vendor is listed once', new Set(VENDORS.map(v => v.id)).size, VENDORS.length);
 
 console.log(fails ? '\n' + fails + ' failure(s)' : '\nAll checks passed');
 process.exit(fails ? 1 : 0);

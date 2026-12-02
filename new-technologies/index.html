@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Virtual Fence Collars &middot; New Technologies &middot; Back40</title>
-<meta name="description" content="Do virtual fence collars pay on your ranch? Enter your herd, acres, vendor and savings, then see the yearly cost, savings and break-even fee.">
+<meta name="description" content="Do virtual fence collars pay on your ranch? Enter your herd, acres and savings, then see the yearly cost, savings and break-even fee.">
 <link rel="stylesheet" href="../brand/fonts/fonts.css">
 <style>
   :root{
@@ -107,12 +107,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Back40">
 <meta property="og:title" content="Virtual Fence Collars &middot; New Technologies &middot; Back40">
-<meta property="og:description" content="Do virtual fence collars pay on your ranch? Enter your herd, acres, vendor and savings, then see the yearly cost, savings and break-even fee.">
+<meta property="og:description" content="Do virtual fence collars pay on your ranch? Enter your herd, acres and savings, then see the yearly cost, savings and break-even fee.">
 <meta property="og:url" content="https://back40agtools.com/new-technologies/">
 <meta property="og:image" content="https://back40agtools.com/brand/photos/hero-herd.jpg">
 <meta property="og:image:alt" content="Black-and-white photo of a mixed herd of cows standing in tall grass">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Virtual Fence Collars","url":"https://back40agtools.com/new-technologies/","description":"Do virtual fence collars pay on your ranch? Enter your herd, acres, vendor and savings, then see the yearly cost, savings and break-even fee.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Back40","url":"https://back40agtools.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Virtual Fence Collars","url":"https://back40agtools.com/new-technologies/","description":"Do virtual fence collars pay on your ranch? Enter your herd, acres and savings, then see the yearly cost, savings and break-even fee.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Back40","url":"https://back40agtools.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <!-- seo:end -->
 </head>
 <body>
@@ -129,7 +129,7 @@
   <div class="intro-inner">
     <div>
       <h1>Do virtual fence collars pay on your ranch?</h1>
-      <p>Enter your herd and acres, pick a vendor, and tell us what collars would save you. The results tab shows what they cost and save in a year, and the yearly fee and calf weight you would need to break even.</p>
+      <p>Enter your herd and acres, and tell us what collars would save you. The results tab shows what they cost and save in a year, and the yearly fee and calf weight you would need to break even.</p>
     </div>
     <div class="intro-meta">
       <div><strong>One Year</strong>cost and savings per year</div>
@@ -142,7 +142,7 @@
 <div class="vf">
 <section aria-labelledby="t1" class="sec">
 <div><h2 id="t1">Virtual Fence Collars</h2><p class="sub">GPS collars keep cattle inside a boundary you draw on a phone, with no wire. They save labor and fence, but they charge a yearly fee for every collar.</p>
-<ul class="how"><li><b>Step 1:</b> pick a vendor and fill in your numbers. <b>Step 2:</b> open the results tab to see the answer.</li><li><b>Net per year</b> is what collars save minus what they cost. <b>Break-even</b> is the highest yearly fee, or the extra calf weight, that ties it.</li><li>Items marked <b>Assumption</b> are placeholders: replace them with your own numbers.</li></ul></div>
+<ul class="how"><li><b>Step 1:</b> fill in your numbers. <b>Step 2:</b> open the results tab to see the answer.</li><li><b>Net per year</b> is what collars save minus what they cost. <b>Break-even</b> is the highest yearly fee, or the extra calf weight, that ties it.</li><li>Items marked <b>Assumption</b> are placeholders: replace them with your own numbers.</li></ul></div>
 <div class="tabs" role="tablist" aria-label="Virtual fence collars steps"><button type="button" role="tab" id="tab1" aria-selected="true" aria-controls="p1"><span class="tn">1</span> Your numbers</button><button type="button" role="tab" id="tab2" aria-selected="false" aria-controls="p2" tabindex="-1"><span class="tn">2</span> Results</button></div>
 <div role="tabpanel" id="p1" aria-labelledby="tab1">
 <form class="panel" id="form" onsubmit="return false" aria-label="Your numbers">
@@ -151,7 +151,6 @@
 <div class="lab">Your ranch</div>
 <div id="g-ranch" class="fgrid"></div>
 <div class="lab">The collars</div>
-<div class="f"><label for="vendor">Vendor</label><select id="vendor"></select><div class="vprice" id="vprice"></div></div>
 <div id="g-tech" class="fgrid"></div>
 <div class="lab">What you save in a year</div>
 <div id="g-sav" class="fgrid"></div>
@@ -172,16 +171,13 @@
 <div class="opts" id="opts"></div>
 <div class="card"><h2>Where the money goes</h2><div class="two"><div id="bars"></div><div class="tw table-scroll"><table id="lines"></table></div></div></div>
 </div>
-<div class="blk"><h2 id="t2">Compare vendors</h2><p class="sub">Every vendor at its published price, for your herd and your acres, with the same savings you entered. Your own edits to prices are not included here.</p>
-<div class="tw table-scroll"><table id="vendors"></table></div>
-<p class="note">Towers are set at about 1 per 1,500 acres for every vendor that needs them. Coverage differs by vendor, so ask for a written quote with the tower count before you decide.</p></div>
 <div class="blk"><h2 id="t3">What the research says</h2>
 <ul class="evid"><li><b>Heavier calves are not proven.</b> One 2025 study found 9% less weight gain with collars, yet the example assumes 30 lb more per calf. Set it to 0 to see the result without it.</li><li><b>Labor saved varies a lot.</b> The example starts at 240 hours a year, about 5 hours a week. The University of Arizona Extension counted only 80. Try both.</li><li><b>Count only fence you would really build.</b> Fence you stop maintaining saves what it costs you to upkeep each year.</li><li><b>Better grazing is an estimate.</b> The example assumes collars let your cows use 85% of the forage instead of 75%, which carries 40 more cows. Set both to the same number to leave it out.</li><li><b>Prices change.</b> These are published 2025&ndash;2026 list prices. Collar, tower and fee quotes depend on herd size and terrain.</li></ul></div>
 <button type="button" class="reset" id="toNums2">&larr; Change your numbers</button>
 </div>
 </section>
 <section class="src sec" style="gap:0"><h2>Sources and notes</h2>
-<p class="note">Halter prices: Farm Progress (2025) and Colorado Sun (May 2026). Other vendors: Arizona Extension and Rangelands Gateway vendor comparison (June 2026), rangelandsgateway.org. Fence and labor saved: NMSU B-133 and University of Arizona az2117 (2025). Calf price: USDA AMS, Tulia Livestock Auction, Oct. 1, 2026. Labor: US Dept. of Labor job order for a cattle ranch hand, Agua Dulce, TX, June 2026. Weight effect: Frontiers in Veterinary Science (2025). Yearly cost counts collars, fees, towers, replacement collars and upkeep.</p></section>
+<p class="note">Halter prices: Farm Progress (2025) and Colorado Sun (May 2026). Fence and labor saved: NMSU B-133 and University of Arizona az2117 (2025). Calf price: USDA AMS, Tulia Livestock Auction, Oct. 1, 2026. Labor: US Dept. of Labor job order for a cattle ranch hand, Agua Dulce, TX, June 2026. Weight effect: Frontiers in Veterinary Science (2025). Yearly cost counts collars, fees, towers, replacement collars and upkeep.</p></section>
 </div>
 </main>
 
