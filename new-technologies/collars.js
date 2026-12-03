@@ -10,7 +10,7 @@ var DEFAULTS={cows:300,bulls:0,acres:5000,weaned:88,price:mpGet("mp_steerPrice",
   collarPrice:0,fee:79,towerPrice:4500,towers:null,spare:5,collarLife:7,towerLife:7,
   replN:2,replPrice:10,upkeep:1,
   hours:240,trips:104,tripCost:17.5,buildMiles:15,fenceCost:15600,fenceLife:25,maintMiles:8,maintCost:500,
-  gain:30,hayDays:0,hayCost:1.5,utilNow:75,utilNew:85,margin:300};
+  gain:30,utilNow:75,utilNew:85,margin:300};
 var ACRES_PER_TOWER=1500;
 
 function calc(v){
@@ -34,13 +34,12 @@ function calc(v){
   sav.total=sav.labor+sav.trips+sav.maint+sav.build;
   var unit=calves*v.price/100;                 // $ for each extra pound on every calf
   var wean=v.gain*unit;
-  var hay=v.hayDays*v.cows*v.hayCost;
   var extraCows=v.utilNow>0?v.cows*(v.utilNew/v.utilNow-1):0;   // same forage, used better, carries more cows
   var pasture=extraCows*v.margin;
-  var benefit=sav.total+wean+hay+pasture;
+  var benefit=sav.total+wean+pasture;
   var net=benefit-cost.total;
   var pays=net>=0;
-  return {collars:collars,calves:calves,towers:towers,towersAuto:towersAuto,cost:cost,cash1:cash1,sav:sav,wean:wean,hay:hay,extraCows:extraCows,pasture:pasture,
+  return {collars:collars,calves:calves,towers:towers,towersAuto:towersAuto,cost:cost,cash1:cash1,sav:sav,wean:wean,extraCows:extraCows,pasture:pasture,
     benefit:benefit,net:net,perCow:v.cows>0?net/v.cows:0,pays:pays,
     beFee:collars>0?v.fee+net/collars:0,
     beWeight:pays?0:(unit>0?v.gain-net/unit:0)};

@@ -17,8 +17,6 @@ var F={
  fenceLife:["Fence life","years",1],maintMiles:["Miles of fence you stop maintaining","miles",1],
  maintCost:["Yearly fence upkeep","$/mile per year",1,"What you spend each year to keep a mile of fence up."],
  gain:["Extra weaning weight per calf","lb/calf",1,"Not proven. One 2025 study found 9% LESS gain with collars. Leave at 0 unless you have your own results."],
- hayDays:["Days of hay you would skip","days/year",1,"Better rotation. Leave at 0 unless you expect it."],
- hayCost:["Hay cost avoided","$/cow per day",1,"25 lb of hay at $120 a ton."],
  replN:["Replacement collars","collars/year",1],replPrice:["Cost per replacement collar","$/collar",1],upkeep:["Collar upkeep","$/collar per year",1],
  utilNow:["Share of the forage your cows use today","%",1,"The part of the grass the herd actually eats."],
  utilNew:["Share of the forage they would use with collars","%",1,"Better rotation can leave less grass unused. Leave it equal to today's if you do not expect it."],
@@ -29,7 +27,7 @@ var G={"g-ranch":["cows","bulls","acres","weaned","price","labor"],
  "g-sav":["hours","trips","tripCost","buildMiles","maintMiles"],
  "g-fence":["fenceCost","fenceLife","maintCost"],
  "g-life":["spare","collarLife","towerLife","replN","replPrice","upkeep"],
- "g-extra":["gain","hayDays","hayCost","utilNow","utilNew","margin"]};
+ "g-extra":["gain","utilNow","utilNew","margin"]};
 function build(){
   Object.keys(G).forEach(function(g){var h="";G[g].forEach(function(k){var f=F[k];
     h+='<div class="f"><label for="i-'+k+'">'+f[0]+(f[2]?'<span class="a">Assumption</span>':'')+'</label><div class="row"><input id="i-'+k+'" data-k="'+k+'" inputmode="decimal" autocomplete="off"><span class="u">'+f[1]+'</span></div>'+(f[3]?'<div class="hint">'+f[3]+'</div>':'')+'</div>'});
@@ -69,7 +67,7 @@ $("opts").innerHTML=
   '<div class="mini"><span>Collars <b>'+N(r.collars)+'</b></span><span>Towers <b>'+r.towers+'</b></span></div></div>'+
  '<div class="opt"><header><div><h3>What it saves</h3><p>Per year</p></div><span class="tag">Savings</span></header>'+
   stat("Labor, trips and fence",fmt(s.total),"Your own work and miles you stop driving or fixing","pos")+
-  stat("Extra income (optional)",fmt(r.wean+r.hay+r.pasture),"Heavier calves, better grazing and hay you skip",r.wean+r.hay+r.pasture>0?"pos":"")+
+  stat("Extra income (optional)",fmt(r.wean+r.pasture),"Heavier calves and better grazing",r.wean+r.pasture>0?"pos":"")+
   '<div class="mini"><span>Calves sold <b>'+N(r.calves)+'</b></span></div></div>'+
  '<div class="opt'+(r.pays?" best":"")+'"><header><div><h3>What would make it pay</h3><p>Break-even</p></div><span class="tag">'+(r.pays?"Pays":"Break-even")+'</span></header>'+
   stat("Highest yearly fee that still breaks even",r.beFee>0?fmt(r.beFee,2):"None","per collar. Use it when you negotiate a quote")+
@@ -93,7 +91,6 @@ t+=row("Labor saved",fmt(s.labor),pc(s.labor));
 t+=row("Trips saved",fmt(s.trips),pc(s.trips));
 t+=row("Fence you stop maintaining",fmt(s.maint),pc(s.maint));
 t+=row("Fence you do not build ("+v.fenceLife+"-year life)",fmt(s.build),pc(s.build));
-t+=row("Hay you skip",fmt(r.hay),pc(r.hay));
 t+=row("Extra weaning income",fmt(r.wean),pc(r.wean));
 t+=row("Better grazing ("+N(Math.round(r.extraCows*10)/10)+" more cows)",fmt(r.pasture),pc(r.pasture));
 t+=row("Total savings",fmt(r.benefit),pc(r.benefit),"base");
