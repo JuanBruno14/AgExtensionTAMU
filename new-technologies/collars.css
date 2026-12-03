@@ -129,3 +129,9 @@
 .vf .res{flex:none;width:100%}
 .vf .blk{margin-top:32px}
 .vf .blk .sub{max-width:900px}
+
+.vf .item{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:10px 24px;align-items:start;padding:16px 0;border-bottom:1px solid var(--border)}
+.vf .item h3{font-size:15px;letter-spacing:.06em;margin:0;padding-top:12px}
+.vf .item .fgrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.vf .lab{margin-top:8px}
+@media (max-width:700px){.vf .item{grid-template-columns:1fr;gap:6px}.vf .item h3{padding-top:0}}

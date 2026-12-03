@@ -1,20 +1,20 @@
 /* New Technologies: Virtual Fence Collars (one-year view).
    The model follows the Beef_Cattle_Collars_Texas spreadsheet: cost per year uses the "average cost per year"
-   line (collars, fees, towers spread over their life, replacement collars and upkeep), savings are labor, trips and
+   line (collars, fees, towers spread over their useful life, replacement collars and maintenance), savings are labor, trips and
    fence, and the result is savings plus the extra income (heavier calves, better grazing) minus cost.
    Nothing here looks ahead more than one year. */
 /* Calf price: the shared "Market Prices & Factors" store (steer calf, $/cwt) when the visitor typed one there,
    otherwise the built-in default, which the weekly USDA job keeps current (tools/update_prices.py). */
 function mpGet(key,fallback){try{var d=JSON.parse(localStorage.getItem("tamuDecisionAidsMarketPrices")||"null");if(d&&isFinite(d[key])&&+d[key]>0)return+d[key]}catch(e){}return fallback}
 var DEFAULTS={cows:300,bulls:0,acres:5000,weaned:88,price:mpGet("mp_steerPrice",401.22),labor:15,
-  collarPrice:0,fee:79,towerPrice:4500,towers:null,spare:5,collarLife:7,towerLife:7,
+  collarPrice:0,fee:79,towerPrice:4500,towers:null,collarLife:7,towerLife:7,
   replN:2,replPrice:10,upkeep:1,
   hours:240,trips:104,tripMiles:25,mileCost:0.7,buildMiles:15,fenceCost:15600,fenceLife:25,maintMiles:8,maintCost:500,
   gain:30,utilNow:75,utilNew:85,margin:300};
 var ACRES_PER_TOWER=1500;
 
 function calc(v){
-  var collars=Math.ceil((v.cows+v.bulls)*(100+v.spare)/100-1e-9);
+  var collars=Math.ceil(v.cows+v.bulls-1e-9);   // one per cow and bull; spares are the replacement collars below
   var calves=Math.round(v.cows*v.weaned/100);
   var towersAuto=Math.ceil(v.acres/ACRES_PER_TOWER-1e-9);
   var towers=v.towers==null?towersAuto:v.towers;
@@ -40,14 +40,14 @@ function calc(v){
   var net=benefit-cost.total;
   var pays=net>=0;
   return {collars:collars,calves:calves,towers:towers,towersAuto:towersAuto,cost:cost,cash1:cash1,cash2:collars*v.fee,sav:sav,wean:wean,extraCows:extraCows,pasture:pasture,
-    benefit:benefit,net:net,perCow:v.cows>0?net/v.cows:0,pays:pays,
+    benefit:benefit,net:net,roi:cost.total>0?net/cost.total:0,perCow:v.cows>0?net/v.cows:0,pays:pays,
     beFee:collars>0?v.fee+net/collars:0,
     beWeight:pays?0:(unit>0?v.gain-net/unit:0)};
 }
 if(typeof module!=="undefined")module.exports={calc:calc,DEFAULTS:DEFAULTS};
 
 // Shared by both pages: the numbers live in this browser and travel from "Your numbers" to "Your results".
-var STORE="back40Collars2";
+var STORE="back40Collars3";
 function loadState(){
   var v=JSON.parse(JSON.stringify(DEFAULTS));
   try{var sv=JSON.parse(localStorage.getItem(STORE)||"null");if(sv&&typeof sv==="object"){
