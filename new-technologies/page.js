@@ -7,40 +7,64 @@ var F={
  cows:["Cows","head"],bulls:["Bulls","head"],acres:["Acres","acres"],weaned:["Calves weaned","% of cows"],
  price:["Calf price","$/cwt",0,"Starts at the USDA Texas feeder steer calf price (Data Sources); edit it for your own calves."],
  labor:["Cost of labor","$/hour",1,"Texas ranch hand, $15.67/hour (US Dept. of Labor, 2026). Payroll costs are not added."],
- collarPrice:["Price","$/collar"],collarLife:["Useful life","years",1],
- towers:["Number","towers",1,"Auto: about 1 per 1,500 acres. Type a number to change it."],towerPrice:["Price","$/tower"],towerLife:["Useful life","years",1],
- fee:["Yearly fee","$/collar per year"],
- upkeep:["Maintenance","$/collar per year",1],
- replN:["Collars replaced","collars/year",1],replPrice:["Cost per replacement collar","$/collar",1],
- hours:["Labor hours","hours/year",1,"About 5 hours a week. University of Arizona Extension used only 80."],
- trips:["Truck or ATV trips (field trips)","trips/year",1],tripMiles:["Miles per trip","miles/trip",1],mileCost:["Cost per mile","$/mile",1,"Truck or ATV, fuel and wear."],
- buildMiles:["Miles of cross-fence you will NOT build","miles",1,"Count only fence you would really build."],
- fenceCost:["Cost to build fence","$/mile",1,"5-strand barbed wire in Texas, about $2.95 a foot."],
- fenceLife:["Useful life","years",1],
+ collarPrice:["Collar price","$/collar"],collarLife:["Collar useful life","years",1],
+ towers:["Towers","towers",1],towerPrice:["Tower price","$/tower"],towerLife:["Tower useful life","years",1],
+ fee:["Yearly fee","$/collar/yr"],
+ upkeep:["Collar maintenance","$/collar/yr",1],
+ replN:["Replacement collars","collars/yr",1],replPrice:["Replacement collar price","$/collar",1],
+ hours:["Labor hours","hours/yr",1],
+ trips:["Truck or ATV trips","trips/yr",1],tripMiles:["Miles per trip","miles",1],mileCost:["Cost per mile","$/mile",1],
+ buildMiles:["Miles of cross-fence you will not build","miles",1],
+ fenceCost:["Cost to build fence","$/mile",1],
+ fenceLife:["Fence useful life","years",1],
  maintMiles:["Miles of fence you stop maintaining","miles",1],
- maintCost:["Yearly fence maintenance","$/mile per year",1,"What you spend each year to keep a mile of fence up."],
+ maintCost:["Yearly fence maintenance","$/mile/yr",1],
  gain:["Extra weaning weight per calf","lb/calf",1],
- utilNow:["Pasture utilization","%",1,"The part of the grass the herd actually eats today."],
- utilNew:["Future pasture utilization","%",1,"The part it would eat with collars. Leave it equal to today's if you do not expect a change."],
- margin:["Net margin per extra cow","$/cow per year",1,"What one more cow earns you after her own costs."]
+ utilNow:["Pasture utilization","%",1],
+ utilNew:["Future pasture utilization","%",1],
+ margin:["Net margin per extra cow","$/cow/yr",1]
 };
-// Each section is a list of lines; each line is one item with its own fields (cost and useful life side by side).
-var G={"g-ranch":[[null,["cows","bulls","acres","weaned","price","labor"]]],
- "g-tech":[["Collars",["collarPrice","collarLife"]],["Towers",["towers","towerPrice","towerLife"]],["Yearly fee",["fee"]],["Collar maintenance",["upkeep"]],["Replacement collars (optional)",["replN","replPrice"]]],
- "g-sav":[["Labor",["hours"]],["Truck or ATV trips",["trips","tripMiles","mileCost"]]],
- "g-fence":[["Fence you will not build",["buildMiles","fenceCost","fenceLife"]],["Fence you stop maintaining",["maintMiles","maintCost"]]],
- "g-extra":[["Extra weaning weight",["gain"]],["Better grazing",["utilNow","utilNew","margin"]]]};
+// Same layout as the workbook: one line per item, with Quantity, Price and Useful life in fixed columns.
+// A cell is an input key, "@collars" / "@collarLife" (shown, not typed) or null (empty).
+var G={
+ "g-ranch":{cols:["Value"],rows:[["Cows",["cows"]],["Bulls",["bulls"]],["Acres",["acres"]],["Calves weaned",["weaned"]],["Calf price",["price"],F.price[3]]]},
+ "g-tech":{cols:["Quantity","Price","Useful life"],rows:[
+  ["Collars",["@collars","collarPrice","collarLife"],"One for each cow and bull."],
+  ["Towers",["towers","towerPrice","towerLife"],"Quantity starts at about 1 tower per 1,500 acres. Type a number to change it."],
+  ["Yearly fee",["@collars","fee",null]],
+  ["Collar maintenance",["@collars","upkeep",null]],
+  ["Replacement collars (optional)",["replN","replPrice","@collarLife"]]]},
+ "g-sav":{cols:["Quantity","Price"],rows:[
+  ["Labor hours",["hours","labor"],"About 5 hours a week. Price is the Texas ranch hand, $15.67/hour (US Dept. of Labor, 2026); payroll costs are not added."],
+  ["Truck or ATV trips (field trips)",["trips",null]],
+  ["Miles per trip, cost per mile",["tripMiles","mileCost"],"Truck or ATV, fuel and wear."]]},
+ "g-fence":{cols:["Quantity","Price","Useful life"],rows:[
+  ["Fence you will not build",["buildMiles","fenceCost","fenceLife"],"Count only fence you would really build. About $2.95 a foot for 5-strand barbed wire in Texas."],
+  ["Fence you stop maintaining",["maintMiles","maintCost",null],"Price is what you spend each year to keep a mile of fence up."]]},
+ "g-extra":{cols:["Value"],rows:[
+  ["Extra weaning weight",["gain"]],
+  ["Pasture utilization",["utilNow"],"The part of the grass the herd actually eats today."],
+  ["Future pasture utilization",["utilNew"],"The part it would eat with collars. Leave it equal to today's if you do not expect a change."],
+  ["Net margin per extra cow",["margin"],"What one more cow earns you after her own costs."]]}};
 function build(){
-  Object.keys(G).forEach(function(g){var h="";G[g].forEach(function(it){
-    var fs="";it[1].forEach(function(k){var f=F[k];
-      fs+='<div class="f"><label for="i-'+k+'">'+f[0]+(f[2]?'<span class="a">Assumption</span>':'')+'</label><div class="row"><input id="i-'+k+'" data-k="'+k+'" inputmode="decimal" autocomplete="off"><span class="u">'+f[1]+'</span></div>'+(f[3]?'<div class="hint">'+f[3]+'</div>':'')+'</div>'});
-    h+=it[0]?'<div class="item"><h3>'+it[0]+'</h3><div class="fgrid">'+fs+'</div></div>':'<div class="fgrid">'+fs+'</div>'});
-    $(g).innerHTML=h});
+  Object.keys(G).forEach(function(g){var S=G[g],n=S.cols.length,W=n>1?3:1;
+    var h='<div class="vt" style="--n:'+W+'" role="group" aria-label="'+$(g).getAttribute("data-t")+'"><div class="vh" aria-hidden="true"><span>Item</span>'+S.cols.map(function(c){return'<span>'+c+'</span>'}).join("")+new Array(W-n+1).join("<span></span>")+'</div>';
+    S.rows.forEach(function(rw){
+      var asm=rw[1].some(function(k){return k&&k.charAt(0)!=="@"&&F[k][2]});
+      h+='<div class="vr"><div class="vl"><span class="nm">'+rw[0]+(asm?'<span class="a">Assumption</span>':'')+'</span>'+(rw[2]?'<span class="hint">'+rw[2]+'</span>':'')+'</div>';
+      rw[1].forEach(function(k,i){
+        if(!k){h+='<div class="vc" data-col="'+S.cols[i]+'"></div>';return}
+        if(k.charAt(0)==="@"){h+='<div class="vc" data-col="'+S.cols[i]+'"><span class="auto" data-a="'+k.slice(1)+'"></span></div>';return}
+        var f=F[k];
+        h+='<div class="vc" data-col="'+S.cols[i]+'"><div class="row"><input id="i-'+k+'" data-k="'+k+'" aria-label="'+rw[0]+' &ndash; '+(n>1?S.cols[i]:f[0])+'" inputmode="decimal" autocomplete="off"><span class="u">'+f[1]+'</span></div></div>'});
+      h+=new Array(W-rw[1].length+1).join('<div class="vc"></div>')+'</div>'});
+    $(g).innerHTML=h+'</div>'});
 }
 function sync(){
   var r=calc(v);
   Object.keys(F).forEach(function(k){var e=$("i-"+k);if(!e||document.activeElement===e)return;
     e.value=k==="towers"?(v.towers==null?r.towersAuto:v.towers):v[k]});
+  var au=document.querySelectorAll(".auto");for(var i=0;i<au.length;i++)au[i].textContent=au[i].dataset.a==="collars"?r.collars.toLocaleString("en-US")+" collars":v.collarLife+" years";
 }
 function num(s){var n=parseFloat(String(s).replace(/,/g,""));return isFinite(n)&&n>=0?n:0}
 document.addEventListener("input",function(e){var t=e.target;
