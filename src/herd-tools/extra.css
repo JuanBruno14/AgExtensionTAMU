@@ -53,3 +53,11 @@
 .wq2,.wq3{background:color-mix(in srgb, #b00020 16%, transparent);color:#b00020}
 :root[data-theme="dark"] .wq0{color:#8fd694} :root[data-theme="dark"] .wq1{color:#ffc266} :root[data-theme="dark"] .wq2,:root[data-theme="dark"] .wq3{color:#ff8a8a}
 #w_quality table{margin-top:12px}
+
+  .add-feed{font:inherit;font-size:13.5px;font-weight:700;margin:14px 0 4px;padding:9px 16px;border:1.5px dashed var(--ink-muted);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer;}
+  .add-feed:hover{border-color:var(--ink);} .add-feed:focus-visible{outline:2px solid var(--focus);outline-offset:2px;} .add-feed[disabled]{opacity:.5;cursor:not-allowed;}
+  #r_extra fieldset{margin-top:14px;} .feed-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .feed-head legend{margin:0;} .rm-feed{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--border);background:transparent;color:var(--ink-secondary);padding:4px 10px;border-radius:6px;cursor:pointer;}
+  .rm-feed:focus-visible{outline:2px solid var(--focus);outline-offset:1px;} table.plan tr.off td{color:var(--ink-muted);}
+  #tool-ration select{width:100%;}
+  table.plan .hint{display:block;font-size:11.5px;}

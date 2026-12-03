@@ -33,7 +33,7 @@
 <nav class="tool-tabs" aria-label="Calculators">
   <div class="segmented" role="tablist">
     <button type="button" class="seg-btn active" data-tool="water" role="tab" aria-selected="true">💧 Water</button>
-    <button type="button" class="seg-btn" data-tool="ration" role="tab" aria-selected="false">🌾 Ration Mix</button>
+    <button type="button" class="seg-btn" data-tool="ration" role="tab" aria-selected="false">🌾 Beef Cow Ration Mix</button>
     <button type="button" class="seg-btn" data-tool="gain" role="tab" aria-selected="false">⚖️ Weight Gain</button>
     <button type="button" class="seg-btn" data-tool="herd" role="tab" aria-selected="false">📋 Herd Year</button>
   </div>
@@ -115,9 +115,9 @@
 <section class="tool-panel layout" id="tool-ration" hidden>
   <div class="col-inputs">
     <div class="card">
-      <div class="card-head"><h2>Ration Mix: two feeds to hit a target</h2></div>
+      <div class="card-head"><h2>Beef Cow Ration Mix</h2></div>
       <div class="card-body">
-        <p class="card-note">Enter nutrients on a <strong>dry-matter basis</strong> (from a forage test or the feed tag divided by its dry matter). The tool finds how much of each feed hits your target &mdash; the Pearson square.</p>
+        <p class="card-note">Enter nutrients on a <strong>dry-matter basis</strong> (from a forage test or the feed tag divided by its dry matter). The tool finds how much of each feed hits your target &mdash; the Pearson square. Add as many feeds as you want with the + button: it uses the cheapest two that reach the target. Tons are US tons (2,000 lb).</p>
         <div class="field-grid">
           <div class="field"><label for="r_nut">Balance For</label>
             <select id="r_nut" data-k="r_nut"><option value="cp">Crude protein (CP)</option><option value="tdn">Energy (TDN)</option></select></div>
@@ -125,22 +125,28 @@
         </div>
         <fieldset><legend>Feed 1</legend>
           <div class="field-grid">
+                        <div class="field"><label for="r_aCat">Category</label><select id="r_aCat" data-k="r_aCat"><option value="forage">Forage (hay, pasture, silage)</option><option value="energy">Energy feed (grain, byproducts)</option><option value="protein">Protein feed (cubes, meal)</option></select></div>
+            <div class="field"><label for="r_aState">State</label><select id="r_aState" data-k="r_aState"><option value="dry">Dry (hay, grain, cubes)</option><option value="silage">Silage or haylage</option><option value="wet">Wet byproduct</option><option value="fresh">Fresh green grass</option></select></div>
             <div class="field" style="grid-column:1/-1;"><label for="r_aName">Name</label><input type="text" id="r_aName" data-k="r_aName" maxlength="40"></div>
             <div class="field"><label for="r_aCp">Crude Protein</label><div class="input-wrap has-suffix"><input type="number" id="r_aCp" data-k="r_aCp" min="0" max="60" step="0.5"><span class="suffix">% DM</span></div></div>
             <div class="field"><label for="r_aTdn">TDN</label><div class="input-wrap has-suffix"><input type="number" id="r_aTdn" data-k="r_aTdn" min="20" max="100" step="1"><span class="suffix">% DM</span></div></div>
             <div class="field"><label for="r_aDm">Dry Matter</label><div class="input-wrap has-suffix"><input type="number" id="r_aDm" data-k="r_aDm" min="10" max="100" step="1"><span class="suffix">%</span></div></div>
-            <div class="field"><label for="r_aPrice">Price</label><div class="input-wrap has-prefix has-suffix"><span class="prefix">$</span><input type="number" id="r_aPrice" data-k="r_aPrice" min="0" max="3000" step="5"><span class="suffix">/ton</span></div><span class="hint">as fed, delivered</span></div>
+            <div class="field"><label for="r_aPrice">Price per ton (2,000 lb)</label><div class="input-wrap has-prefix has-suffix"><span class="prefix">$</span><input type="number" id="r_aPrice" data-k="r_aPrice" min="0" max="3000" step="5"><span class="suffix">/ton</span></div><span class="hint">as fed, delivered</span></div>
           </div>
         </fieldset>
         <fieldset><legend>Feed 2</legend>
           <div class="field-grid">
+                        <div class="field"><label for="r_bCat">Category</label><select id="r_bCat" data-k="r_bCat"><option value="forage">Forage (hay, pasture, silage)</option><option value="energy">Energy feed (grain, byproducts)</option><option value="protein">Protein feed (cubes, meal)</option></select></div>
+            <div class="field"><label for="r_bState">State</label><select id="r_bState" data-k="r_bState"><option value="dry">Dry (hay, grain, cubes)</option><option value="silage">Silage or haylage</option><option value="wet">Wet byproduct</option><option value="fresh">Fresh green grass</option></select></div>
             <div class="field" style="grid-column:1/-1;"><label for="r_bName">Name</label><input type="text" id="r_bName" data-k="r_bName" maxlength="40"></div>
             <div class="field"><label for="r_bCp">Crude Protein</label><div class="input-wrap has-suffix"><input type="number" id="r_bCp" data-k="r_bCp" min="0" max="60" step="0.5"><span class="suffix">% DM</span></div></div>
             <div class="field"><label for="r_bTdn">TDN</label><div class="input-wrap has-suffix"><input type="number" id="r_bTdn" data-k="r_bTdn" min="20" max="100" step="1"><span class="suffix">% DM</span></div></div>
             <div class="field"><label for="r_bDm">Dry Matter</label><div class="input-wrap has-suffix"><input type="number" id="r_bDm" data-k="r_bDm" min="10" max="100" step="1"><span class="suffix">%</span></div></div>
-            <div class="field"><label for="r_bPrice">Price</label><div class="input-wrap has-prefix has-suffix"><span class="prefix">$</span><input type="number" id="r_bPrice" data-k="r_bPrice" min="0" max="3000" step="5"><span class="suffix">/ton</span></div><span class="hint">as fed, delivered</span></div>
+            <div class="field"><label for="r_bPrice">Price per ton (2,000 lb)</label><div class="input-wrap has-prefix has-suffix"><span class="prefix">$</span><input type="number" id="r_bPrice" data-k="r_bPrice" min="0" max="3000" step="5"><span class="suffix">/ton</span></div><span class="hint">as fed, delivered</span></div>
           </div>
         </fieldset>
+        <div id="r_extra"></div>
+        <button type="button" class="add-feed" id="r_add" aria-describedby="r_addNote">+ Add a feed</button><span class="hint" id="r_addNote"></span>
         <fieldset><legend>The cattle</legend>
           <div class="field-grid cols-3">
             <div class="field"><label for="r_dmi">Dry Matter Eaten</label><div class="input-wrap has-suffix"><input type="number" id="r_dmi" data-k="r_dmi" min="1" max="60" step="0.5"><span class="suffix">lb/day</span></div><span class="hint">about 2&ndash;2.5% of weight</span></div>
@@ -176,12 +182,12 @@
 <section class="tool-panel layout" id="tool-gain" hidden>
   <div class="col-inputs">
     <div class="card">
-      <div class="card-head"><h2>Weight gain: are they on pace?</h2></div>
+      <div class="card-head"><h2>Weight gain</h2></div>
       <div class="card-body">
         <div class="field-grid">
           <div class="field"><label for="g_start">Starting Weight</label><div class="input-wrap has-suffix"><input type="number" id="g_start" data-k="g_start" min="50" max="2000" step="5"><span class="suffix">lb</span></div></div>
           <div class="field"><label for="g_now">Weight Now</label><div class="input-wrap has-suffix"><input type="number" id="g_now" data-k="g_now" min="50" max="2000" step="5"><span class="suffix">lb</span></div></div>
-          <div class="field"><label for="g_days">Days Between Weighings</label><div class="input-wrap has-suffix"><input type="number" id="g_days" data-k="g_days" min="1" max="730" step="1"><span class="suffix">days</span></div></div>
+          <div class="field"><label for="g_days">Days Between Weights</label><div class="input-wrap has-suffix"><input type="number" id="g_days" data-k="g_days" min="1" max="730" step="1"><span class="suffix">days</span></div></div>
           <div class="field"><label for="g_target">Target Gain</label><div class="input-wrap has-suffix"><input type="number" id="g_target" data-k="g_target" min="0.1" max="5" step="0.05"><span class="suffix">lb/day</span></div></div>
           <div class="field"><label for="g_sale">Sale Weight Goal</label><div class="input-wrap has-suffix"><input type="number" id="g_sale" data-k="g_sale" min="100" max="2000" step="5"><span class="suffix">lb</span></div></div>
           <div class="field"><label for="g_shrink">Shrink at Sale</label><div class="input-wrap has-suffix"><input type="number" id="g_shrink" data-k="g_shrink" min="0" max="15" step="0.5"><span class="suffix">%</span></div><span class="hint">2&ndash;3% gathering, about 3% more for a short haul</span></div>
@@ -203,12 +209,7 @@
           <div class="stat-tile"><span class="label">Value at sale</span><span class="value small" id="g_value">&mdash;</span><span class="sub" id="g_shrinkCost">&mdash;</span></div>
         </div>
         <p class="narrative" id="g_note"></p>
-        <ul class="tips">
-          <li>Behind pace on grass? An ionophore in the supplement or mineral (monensin, lasalocid) raised gain about <strong>10&ndash;12%</strong> in growing cattle on forage without changing how much they ate.</li>
-          <li>A growth implant adds about <strong>12%</strong> more gain on pasture; implant plus monensin together added about <strong>22%</strong> (steers on wheat pasture). Check the label for the animal class.</li>
-          <li>Calves that were held back and then get good feed often gain faster than normal for a while (compensatory gain), but how much they catch up depends on how long and how hard they were held back. Don&rsquo;t count on all of it.</li>
-        </ul>
-        <p class="sources"><strong>Source (gain):</strong> NASEM <em>Nutrient Requirements of Beef Cattle</em>, 8th rev. ed. (2016), Chapter 14 (Bretschneider et al., 2008; Beck et al., 2014) and University of Nebraska&ndash;Lincoln, <a href="https://digitalcommons.unl.edu/animalscinbcr/412/" target="_blank" rel="noopener">Predicting Amount of Compensatory Gain</a> (Klopfenstein et al., 1999 Nebraska Beef Cattle Report): with season-long grazing, cattle made up 19&ndash;88% (mean 53%) of what they had lost, and the share made up is related to how many days they were held back.<br><strong>Source (shrink):</strong> Oklahoma State University Extension, <a href="https://extension.okstate.edu/fact-sheets/managing-shrink-and-weighing-conditions-in-beef-cattle.html" target="_blank" rel="noopener">Managing Shrink and Weighing Conditions in Beef Cattle</a> (AFS-3257): 2&ndash;3% from gathering and sorting, about 3% from loading and a short haul, roughly 1% an hour for the first 3&ndash;4 hours on a truck.</p>
+        <p class="sources"><strong>Source (gain):</strong> average daily gain is the weight gained divided by the days between the two weights; days to the sale weight divide the pounds still to gain by that daily gain.<br><strong>Source (shrink):</strong> Oklahoma State University Extension, <a href="https://extension.okstate.edu/fact-sheets/managing-shrink-and-weighing-conditions-in-beef-cattle.html" target="_blank" rel="noopener">Managing Shrink and Weighing Conditions in Beef Cattle</a> (AFS-3257): 2&ndash;3% from gathering and sorting, about 3% from loading and a short haul, roughly 1% an hour for the first 3&ndash;4 hours on a truck.</p>
       </div>
     </div>
   </div>
@@ -218,7 +219,7 @@
 <section class="tool-panel layout" id="tool-herd" hidden>
   <div class="col-inputs">
     <div class="card">
-      <div class="card-head"><h2>Herd Year: reproduction and head count</h2></div>
+      <div class="card-head"><h2>Herd Year: reproduction</h2></div>
       <div class="card-body">
         <fieldset><legend>Reproduction (one breeding season)</legend>
           <div class="field-grid">
@@ -228,16 +229,6 @@
             <div class="field"><label for="h_preg">Diagnosed Pregnant</label><div class="input-wrap has-suffix"><input type="number" id="h_preg" data-k="h_preg" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
             <div class="field"><label for="h_weaned">Calves Weaned</label><div class="input-wrap has-suffix"><input type="number" id="h_weaned" data-k="h_weaned" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
             <div class="field"><label for="h_wwt">Average Weaning Weight</label><div class="input-wrap has-suffix"><input type="number" id="h_wwt" data-k="h_wwt" min="100" max="1200" step="5"><span class="suffix">lb</span></div></div>
-          </div>
-        </fieldset>
-        <fieldset><legend>Head count check (all cattle)</legend>
-          <div class="field-grid cols-3">
-            <div class="field"><label for="h_begin">Count at Start of Year</label><div class="input-wrap has-suffix"><input type="number" id="h_begin" data-k="h_begin" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
-            <div class="field"><label for="h_born">Calves Born</label><div class="input-wrap has-suffix"><input type="number" id="h_born" data-k="h_born" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
-            <div class="field"><label for="h_bought">Bought / Moved In</label><div class="input-wrap has-suffix"><input type="number" id="h_bought" data-k="h_bought" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
-            <div class="field"><label for="h_sold">Sold / Moved Out</label><div class="input-wrap has-suffix"><input type="number" id="h_sold" data-k="h_sold" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
-            <div class="field"><label for="h_died">Died</label><div class="input-wrap has-suffix"><input type="number" id="h_died" data-k="h_died" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
-            <div class="field"><label for="h_count">Counted Now</label><div class="input-wrap has-suffix"><input type="number" id="h_count" data-k="h_count" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
           </div>
         </fieldset>
       </div>
@@ -253,7 +244,6 @@
           <div class="stat-tile"><span class="label">Pounds weaned per exposed female</span><span class="value" id="h_lbExp">&mdash;</span><span class="sub" id="h_lbAll">&mdash;</span></div>
           <div class="stat-tile"><span class="label">Replacement rate</span><span class="value" id="h_repl">&mdash;</span><span class="sub">heifers among exposed females</span></div>
         </div>
-        <div class="verdict-pill" id="h_pill" style="margin-top:16px;"><span class="dot"></span><span id="h_pillText">&mdash;</span></div>
         <p class="narrative" id="h_note"></p>
         <p class="sources"><strong>Source:</strong> Standardized Performance Analysis (SPA) definitions, as used in the <a href="https://agecoext.tamu.edu/resources/decisionaids/beef/" target="_blank" rel="noopener">beef cattle decision aids</a> (SPA Reproduction: Critical Dates, Data and Calculations). Pregnancy and weaning percentages are based on <em>exposed</em> females, the SPA standard; pounds weaned per exposed female = weaning % &times; average weaning weight.</p>
       </div>

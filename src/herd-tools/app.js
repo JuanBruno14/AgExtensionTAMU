@@ -109,6 +109,21 @@
     return {fa:partsA/tot, fb:partsB/tot, partsA:partsA, partsB:partsB};
   }
 
+  /* Feeds for the ration: category (what it is for) and state (how it is stored or fed, which sets a usual dry matter). */
+  var R_CATS = {forage:'Forage', energy:'Energy feed', protein:'Protein feed'};
+  var R_STATES = {dry:['Dry (hay, grain, cubes)', 90], silage:['Silage or haylage', 40], wet:['Wet byproduct', 35], fresh:['Fresh green grass', 25]};
+  var R_MAX_EXTRA = 4;
+  /* With more than two feeds: the cheapest pair, one on each side of the target, that reaches it (the Pearson square on each pair). */
+  function bestMix(feeds, key, target){
+    var best = null;
+    for(var i = 0; i < feeds.length; i++) for(var j = i + 1; j < feeds.length; j++){
+      var p = pearson(feeds[i][key], feeds[j][key], target); if(!p) continue;
+      var cost = p.fa*feeds[i].dmCost + p.fb*feeds[j].dmCost;
+      if(!best || cost < best.cost - 1e-12) best = {i:i, j:j, fa:p.fa, fb:p.fb, cost:cost};
+    }
+    return best;
+  }
+
   /* Weight gain */
   function gain(o){
     var adg = (o.now - o.start)/o.days;
@@ -121,8 +136,7 @@
   function spa(o){
     return {pregExp:o.exposed > 0 ? o.preg/o.exposed*100 : null, pregTest:o.tested > 0 ? o.preg/o.tested*100 : null,
             wean:o.exposed > 0 ? o.weaned/o.exposed*100 : null, lbExp:o.exposed > 0 ? o.weaned/o.exposed*o.wwt : null,
-            repl:o.exposed > 0 ? o.heifers/o.exposed*100 : null,
-            expected:o.begin + o.born + o.bought - o.sold - o.died};
+            repl:o.exposed > 0 ? o.heifers/o.exposed*100 : null};
   }
 
   /* ================================================================ STATE */
@@ -135,11 +149,10 @@
   var DEF = {
     tool:'water',
     w_class:'lactating', w_lb:1200, w_head:100, w_temp:95, w_tank:3000, w_tds:'', w_no3:'', w_so4:'', w_hard:'', w_as:'', w_f:'', w_ph:'', w_h2s:'', w_coli:'', w_al:'', w_b:'', w_cd:'', w_cr:'', w_co:'', w_cu:'', w_pb:'', w_mn:'', w_hg:'', w_ni:'', w_se:'', w_v:'', w_zn:'', 
-    r_nut:'cp', r_target:10, r_aName:'Grass hay', r_aCp:7, r_aTdn:52, r_aDm:90, r_aPrice:mpGet('mp_hayPrice', 210),
-    r_bName:'Range cubes (22% CP)', r_bCp:22, r_bTdn:78, r_bDm:90, r_bPrice:392, r_dmi:26, r_bw:1200, r_head:100, r_days:90,
+    r_nut:'cp', r_target:10, r_aName:'Grass hay', r_aCat:'forage', r_aState:'dry', r_aCp:7, r_aTdn:52, r_aDm:90, r_aPrice:mpGet('mp_hayPrice', 210),
+    r_bName:'Range cubes (22% CP)', r_bCat:'protein', r_bState:'dry', r_bCp:22, r_bTdn:78, r_bDm:90, r_bPrice:392, r_dmi:26, r_bw:1200, r_head:100, r_days:90, r_more:[],
     g_start:450, g_now:540, g_days:60, g_target:1.75, g_sale:750, g_shrink:3, g_head:100, g_price:mpGet('mp_stocker700Price', 332.75),
-    h_exposed:100, h_heifers:18, h_tested:98, h_preg:90, h_weaned:84, h_wwt:540,
-    h_begin:210, h_born:88, h_bought:4, h_sold:95, h_died:3, h_count:204
+    h_exposed:100, h_heifers:18, h_tested:98, h_preg:90, h_weaned:84, h_wwt:540
   };
   var S = Object.assign({}, DEF);
   try{ var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if(saved && typeof saved === 'object') Object.keys(DEF).forEach(function(k){ if(saved[k] != null) S[k] = saved[k]; }); }catch(e){}
@@ -170,39 +183,102 @@
       q.map(function(x){ return '<tr><td>' + esc(x.item) + ' <span class="wq wq' + x.level + '">' + LV[x.level] + '</span></td><td class="num">' + fmt(x.val, x.dec || 0) + '</td><td>' + esc(x.text) + '</td></tr>'; }).join('') + '</tbody></table>' : '';
   }
 
+  function rFeeds(){
+    var L = [{name:S.r_aName || 'Feed 1', cat:S.r_aCat, state:S.r_aState, cp:S.r_aCp, tdn:S.r_aTdn, dm:S.r_aDm, price:S.r_aPrice},
+             {name:S.r_bName || 'Feed 2', cat:S.r_bCat, state:S.r_bState, cp:S.r_bCp, tdn:S.r_bTdn, dm:S.r_bDm, price:S.r_bPrice}];
+    (S.r_more || []).forEach(function(f, n){ L.push({name:f.name || 'Feed ' + (n + 3), cat:f.cat, state:f.state, cp:f.cp, tdn:f.tdn, dm:f.dm, price:f.price}); });
+    L.forEach(function(f){ f.dmCost = f.dm > 0 ? f.price/2000/(f.dm/100) : 0; });   // dollars per pound of dry matter (US ton = 2,000 lb)
+    return L;
+  }
+
   function renderRation(){
-    var cp = S.r_nut === 'cp', a = cp ? S.r_aCp : S.r_aTdn, b = cp ? S.r_bCp : S.r_bTdn, tgt = S.r_target;
-    var res = pearson(a, b, tgt), nutLbl = cp ? 'crude protein' : 'TDN';
+    var cp = S.r_nut === 'cp', key = cp ? 'cp' : 'tdn', tgt = S.r_target, nutLbl = cp ? 'crude protein' : 'TDN';
+    var feeds = rFeeds(), res = bestMix(feeds, key, tgt);
     var pillEl = $('r_pill');
+    $('r_add').disabled = (S.r_more || []).length >= R_MAX_EXTRA;
+    $('r_addNote').textContent = $('r_add').disabled ? ' Up to ' + (R_MAX_EXTRA + 2) + ' feeds.' : '';
     if(!res){
-      pill(pillEl, 'critical', a === b ? 'The two feeds have the same ' + nutLbl + ' — pick feeds that differ.' : 'The target (' + fmt(tgt, 1) + '%) must be between the two feeds (' + fmt(Math.min(a, b), 1) + '% and ' + fmt(Math.max(a, b), 1) + '%).');
+      var vals = feeds.map(function(f){ return f[key]; }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      pill(pillEl, 'critical', lo === hi ? 'The feeds have the same ' + nutLbl + ' — pick feeds that differ.' : 'The target (' + fmt(tgt, 1) + '%) must be between the lowest and highest ' + nutLbl + ' of your feeds (' + fmt(lo, 1) + '% and ' + fmt(hi, 1) + '%).');
       $('r_out').hidden = true; return;
     }
     $('r_out').hidden = false;
-    var dmA = S.r_dmi*res.fa, dmB = S.r_dmi*res.fb;
-    var afA = dmA/(S.r_aDm/100), afB = dmB/(S.r_bDm/100);
-    var costHead = afA/2000*S.r_aPrice + afB/2000*S.r_bPrice;
-    var other = cp ? res.fa*S.r_aTdn + res.fb*S.r_bTdn : res.fa*S.r_aCp + res.fb*S.r_bCp;
-    pill(pillEl, 'good', fmt(res.fa*100) + '% ' + (S.r_aName || 'Feed 1') + ' + ' + fmt(res.fb*100) + '% ' + (S.r_bName || 'Feed 2') + ' (dry matter)');
-    $('r_bar').innerHTML = '<span class="mb-a" style="width:' + (res.fa*100).toFixed(1) + '%">' + (res.fa > 0.3 ? esc(S.r_aName || 'Feed 1') : '') + '</span><span class="mb-b" style="width:' + (res.fb*100).toFixed(1) + '%">' + (res.fb > 0.3 ? esc(S.r_bName || 'Feed 2') : '') + '</span>';
+    var A = feeds[res.i], B = feeds[res.j];
+    var share = feeds.map(function(f, k){ return k === res.i ? res.fa : k === res.j ? res.fb : 0; });
+    var dm = share.map(function(x){ return S.r_dmi*x; });
+    var af = feeds.map(function(f, k){ return f.dm > 0 ? dm[k]/(f.dm/100) : 0; });
+    var costHead = 0; feeds.forEach(function(f, k){ costHead += af[k]/2000*f.price; });
+    var other = cp ? res.fa*A.tdn + res.fb*B.tdn : res.fa*A.cp + res.fb*B.cp;
+    pill(pillEl, 'good', fmt(res.fa*100) + '% ' + A.name + ' + ' + fmt(res.fb*100) + '% ' + B.name + ' (dry matter)');
+    $('r_bar').innerHTML = '<span class="mb-a" style="width:' + (res.fa*100).toFixed(1) + '%">' + (res.fa > 0.3 ? esc(A.name) : '') + '</span><span class="mb-b" style="width:' + (res.fb*100).toFixed(1) + '%">' + (res.fb > 0.3 ? esc(B.name) : '') + '</span>';
     $('r_table').innerHTML = '<thead><tr><th>Per head per day</th><th class="num">Dry matter</th><th class="num">As fed</th><th class="num">Share</th></tr></thead><tbody>' +
-      '<tr><td>' + esc(S.r_aName || 'Feed 1') + '</td><td class="num">' + fmt(dmA, 1) + ' lb</td><td class="num">' + fmt(afA, 1) + ' lb</td><td class="num">' + fmt(res.fa*100) + '%</td></tr>' +
-      '<tr><td>' + esc(S.r_bName || 'Feed 2') + '</td><td class="num">' + fmt(dmB, 1) + ' lb</td><td class="num">' + fmt(afB, 1) + ' lb</td><td class="num">' + fmt(res.fb*100) + '%</td></tr></tbody>' +
-      '<tfoot><tr><td>Total</td><td class="num">' + fmt(S.r_dmi, 1) + ' lb</td><td class="num">' + fmt(afA + afB, 1) + ' lb</td><td class="num">100%</td></tr></tfoot>';
+      feeds.map(function(f, k){
+        var used = k === res.i || k === res.j;
+        return '<tr' + (used ? '' : ' class="off"') + '><td>' + esc(f.name) + ' <span class="hint">' + esc(R_CATS[f.cat] || '') + ' · ' + esc((R_STATES[f.state] || ['', 0])[0]) + '</span></td><td class="num">' + (used ? fmt(dm[k], 1) + ' lb' : '—') + '</td><td class="num">' + (used ? fmt(af[k], 1) + ' lb' : '—') + '</td><td class="num">' + (used ? fmt(share[k]*100) + '%' : 'not needed') + '</td></tr>';
+      }).join('') + '</tbody>' +
+      '<tfoot><tr><td>Total</td><td class="num">' + fmt(S.r_dmi, 1) + ' lb</td><td class="num">' + fmt(af[res.i] + af[res.j], 1) + ' lb</td><td class="num">100%</td></tr></tfoot>';
     $('r_costHead').textContent = money(costHead, 2);
     $('r_costAll').textContent = money(costHead*S.r_head*S.r_days);
-    $('r_tons').textContent = fmt(afA*S.r_head*S.r_days/2000, 1) + ' t ' + (S.r_aName || 'Feed 1') + ' · ' + fmt(afB*S.r_head*S.r_days/2000, 1) + ' t ' + (S.r_bName || 'Feed 2');
+    $('r_tons').textContent = fmt(af[res.i]*S.r_head*S.r_days/2000, 1) + ' US tons ' + A.name + ' · ' + fmt(af[res.j]*S.r_head*S.r_days/2000, 1) + ' US tons ' + B.name;
     // supplement = the feed richer in energy; check rate against body weight (McCollum, B-6067)
-    var supIsB = S.r_bTdn >= S.r_aTdn, supAf = supIsB ? afB : afA, supName = supIsB ? (S.r_bName || 'Feed 2') : (S.r_aName || 'Feed 1');
+    var supIsB = B.tdn >= A.tdn, supAf = supIsB ? af[res.j] : af[res.i], supName = supIsB ? B.name : A.name;
     var pctBw = S.r_bw > 0 ? supAf/S.r_bw*100 : 0;
     var notes = ['The mix works out to ' + fmt(other, 1) + '% ' + (cp ? 'TDN' : 'crude protein') + ' on a dry-matter basis.'];
-    var supCp = supIsB ? S.r_bCp : S.r_aCp;
+    if(feeds.length > 2) notes.push('You entered ' + feeds.length + ' feeds; the cheapest two that reach the target are used, and the others are left out.');
+    var supCp = supIsB ? B.cp : A.cp;
     if(supCp >= 15 && pctBw > 0.3) notes.push(supName + ' is ' + fmt(pctBw, 2) + '% of body weight a day. It is a protein feed (' + fmt(supCp) + '% crude protein), so it mainly helps cattle eat and digest low-quality forage; cattle eating less forage is a concern with low-protein energy feeds such as corn.');
     else if(pctBw >= 0.7) notes.push(supName + ' is ' + fmt(pctBw, 2) + '% of body weight a day. At 0.7–1% of body weight an energy feed deliberately replaces forage; step cattle up to it over several days.');
     else if(pctBw > 0.3) notes.push(supName + ' is ' + fmt(pctBw, 2) + '% of body weight a day. Above about 0.3% of body weight, energy feeds start to replace some of the forage cattle would eat, so hay use may drop.');
     else notes.push(supName + ' is ' + fmt(pctBw, 2) + '% of body weight a day — at under 0.3% it barely changes how much forage cattle eat.');
-    if(cp && Math.min(S.r_aCp, S.r_bCp) < 7) notes.push('Forage under about 7% crude protein limits how much cattle eat; bringing the ration up in protein usually raises forage intake.');
+    if(cp && Math.min(A.cp, B.cp) < 7) notes.push('Forage under about 7% crude protein limits how much cattle eat; bringing the ration up in protein usually raises forage intake.');
     $('r_note').textContent = notes.join(' ');
+  }
+
+  /* Extra feeds (the + button): built here because there can be up to four more. */
+  function moreHtml(){
+    return (S.r_more || []).map(function(f, n){
+      var id = 'r_x' + n + '_', sel = function(opts, cur){ return Object.keys(opts).map(function(k){ var lab = Array.isArray(opts[k]) ? opts[k][0] : opts[k]; return '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(lab) + '</option>'; }).join(''); };
+      var catOpts = {forage:'Forage (hay, pasture, silage)', energy:'Energy feed (grain, byproducts)', protein:'Protein feed (cubes, meal)'};
+      var numF = function(fld, lab, min, max, step, suf, pre){ return '<div class="field"><label for="' + id + fld + '">' + lab + '</label><div class="input-wrap ' + (pre ? 'has-prefix ' : '') + 'has-suffix">' + (pre ? '<span class="prefix">$</span>' : '') + '<input type="number" id="' + id + fld + '" data-x="' + n + '.' + fld + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + f[fld] + '"><span class="suffix">' + suf + '</span></div></div>'; };
+      return '<fieldset><div class="feed-head"><legend>Feed ' + (n + 3) + '</legend><button type="button" class="rm-feed" data-rm="' + n + '" aria-label="Remove feed ' + (n + 3) + '">Remove</button></div><div class="field-grid">' +
+        '<div class="field"><label for="' + id + 'cat">Category</label><select id="' + id + 'cat" data-x="' + n + '.cat">' + sel(catOpts, f.cat) + '</select></div>' +
+        '<div class="field"><label for="' + id + 'state">State</label><select id="' + id + 'state" data-x="' + n + '.state">' + sel(R_STATES, f.state) + '</select></div>' +
+        '<div class="field" style="grid-column:1/-1;"><label for="' + id + 'name">Name</label><input type="text" id="' + id + 'name" data-x="' + n + '.name" maxlength="40" value="' + esc(f.name) + '"></div>' +
+        numF('cp', 'Crude Protein', 0, 60, 0.5, '% DM') + numF('tdn', 'TDN', 20, 100, 1, '% DM') + numF('dm', 'Dry Matter', 10, 100, 1, '%') + numF('price', 'Price per ton (2,000 lb)', 0, 3000, 5, '/ton', true) +
+        '</div></fieldset>';
+    }).join('');
+  }
+  function drawMore(){ $('r_extra').innerHTML = moreHtml(); }
+  function initMore(){
+    if(!Array.isArray(S.r_more)) S.r_more = [];
+    S.r_more = S.r_more.slice(0, R_MAX_EXTRA).filter(function(f){ return f && typeof f === 'object'; }).map(function(f){
+      var nn = function(v, lo, hi, d){ v = +v; return isFinite(v) && v >= lo && v <= hi ? v : d; };
+      return {name:String(f.name || '').slice(0, 40), cat:R_CATS[f.cat] ? f.cat : 'forage', state:R_STATES[f.state] ? f.state : 'dry', cp:nn(f.cp, 0, 60, 10), tdn:nn(f.tdn, 20, 100, 60), dm:nn(f.dm, 10, 100, 90), price:nn(f.price, 0, 3000, 200)};
+    });
+    drawMore();
+    $('r_add').addEventListener('click', function(){
+      if(S.r_more.length >= R_MAX_EXTRA) return;
+      S.r_more.push({name:'Feed ' + (S.r_more.length + 3), cat:'energy', state:'dry', cp:10, tdn:70, dm:90, price:250});
+      save(); drawMore(); renderAll();
+      var last = $('r_x' + (S.r_more.length - 1) + '_name'); if(last) last.focus();
+    });
+    var box = $('r_extra');
+    box.addEventListener('click', function(e){
+      var rm = e.target.closest ? e.target.closest('[data-rm]') : null; if(!rm) return;
+      S.r_more.splice(+rm.getAttribute('data-rm'), 1); save(); drawMore(); renderAll(); $('r_add').focus();
+    });
+    function onEdit(e){
+      var el = e.target, x = el.getAttribute && el.getAttribute('data-x'); if(!x) return;
+      var p = x.split('.'), f = S.r_more[+p[0]]; if(!f) return;
+      if(el.tagName === 'SELECT'){
+        f[p[1]] = el.value;
+        if(p[1] === 'state'){ f.dm = R_STATES[f.state][1]; drawMoreKeepFocus(el.id); }
+      } else if(el.type === 'number'){ var v = num(el.value); if(v == null || v < +el.min || v > +el.max) return; f[p[1]] = v; }
+      else f[p[1]] = el.value;
+      save(); renderAll();
+    }
+    function drawMoreKeepFocus(id){ drawMore(); var e2 = $(id); if(e2) e2.focus(); }
+    box.addEventListener('input', onEdit); box.addEventListener('change', function(e){ if(e.target.tagName === 'SELECT') onEdit(e); });
   }
 
   function renderGain(){
@@ -224,8 +300,7 @@
   }
 
   function renderHerd(){
-    var o = {exposed:S.h_exposed, heifers:S.h_heifers, tested:S.h_tested, preg:S.h_preg, weaned:S.h_weaned, wwt:S.h_wwt,
-             begin:S.h_begin, born:S.h_born, bought:S.h_bought, sold:S.h_sold, died:S.h_died};
+    var o = {exposed:S.h_exposed, heifers:S.h_heifers, tested:S.h_tested, preg:S.h_preg, weaned:S.h_weaned, wwt:S.h_wwt};
     var r = spa(o);
     $('h_pregExp').textContent = r.pregExp == null ? '—' : fmt(r.pregExp) + '%';
     $('h_pregTest').textContent = r.pregTest == null ? 'of those tested: —' : fmt(r.pregTest) + '% of those tested';
@@ -233,12 +308,9 @@
     $('h_lbExp').textContent = r.lbExp == null ? '—' : fmt(r.lbExp);
     $('h_lbAll').textContent = fmt(S.h_weaned*S.h_wwt) + ' lb weaned in all';
     $('h_repl').textContent = r.repl == null ? '—' : fmt(r.repl) + '%';
-    var diff = S.h_count - r.expected;
-    pill($('h_pill'), diff === 0 ? 'good' : 'critical', diff === 0 ? 'Head count matches the records' : (diff < 0 ? fmt(-diff) + ' head fewer' : fmt(diff) + ' head more') + ' than the records say (' + fmt(r.expected) + ' expected, ' + fmt(S.h_count) + ' counted)');
     var n = [];
     if(S.h_tested > S.h_exposed || S.h_preg > S.h_tested) n.push('Check the numbers: pregnant can’t exceed tested, and tested can’t exceed exposed.');
     if(r.pregExp != null && r.wean != null && r.pregExp - r.wean > 0) n.push(fmt(r.pregExp - r.wean) + ' calves per 100 exposed females were lost between pregnancy check and weaning (abortions, calving and calf deaths).');
-    if(diff !== 0) n.push('A count that doesn’t match usually means a sale, death or birth that wasn’t written down — or cattle that aren’t where they should be.');
     $('h_note').textContent = n.join(' ');
   }
 
@@ -273,17 +345,19 @@
         if(isNum && optional && el.value.trim() === '') S[k] = '';
         else if(isNum){ var v = num(el.value); if(v == null || v < +el.min || v > +el.max) return; S[k] = v; }
         else S[k] = el.value;
+        var ms = /^r_([ab])State$/.exec(k); if(ms){ S['r_' + ms[1] + 'Dm'] = R_STATES[S[k]][1]; $('r_' + ms[1] + 'Dm').value = S['r_' + ms[1] + 'Dm']; }
         if(k === 'r_nut'){ S.r_target = S.r_nut === 'cp' ? 10 : 55; $('r_target').value = S.r_target; }
         save(); renderAll();
       });
       if(isNum) el.addEventListener('blur', function(){ el.value = S[k]; });
     });
+    initMore();
     document.querySelectorAll('.tool-tabs .seg-btn').forEach(function(b){ b.addEventListener('click', function(){ showTool(b.getAttribute('data-tool'), true); }); });
     var h = (location.hash || '').replace('#', '');
     showTool(RENDER[h] ? h : S.tool, false);
     window.addEventListener('hashchange', function(){ var t = (location.hash || '').replace('#', ''); if(RENDER[t]) showTool(t, false); });
     renderAll();
   }
-  window.HerdTools = {water:water, waterQuality:waterQuality, pearson:pearson, gain:gain, spa:spa, state:function(){ return S; }};
+  window.HerdTools = {water:water, waterQuality:waterQuality, pearson:pearson, bestMix:bestMix, gain:gain, spa:spa, state:function(){ return S; }};
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
