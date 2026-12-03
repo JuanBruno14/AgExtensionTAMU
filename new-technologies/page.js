@@ -11,12 +11,12 @@ var F={
  towers:["Towers","towers",1,"Auto: about 1 per 1,500 acres. Type a number to change it."],towerPrice:["Price per tower","$/tower"],
  spare:["Spare collars","% extra",1,"About 5% more collars than cows and bulls."],collarLife:["Collar life","years",1],towerLife:["Tower life","years",1],
  hours:["Labor hours saved (checking, moving, gathering)","hours/year",1,"About 5 hours a week. University of Arizona Extension used only 80."],
- trips:["Truck or ATV trips saved","trips/year",1],tripCost:["Cost per trip","$/trip",1,"25 miles at $0.70 a mile."],
+ trips:["Truck or ATV trips saved","trips/year",1],tripMiles:["Miles per trip","miles/trip",1],mileCost:["Cost per mile","$/mile",1,"Truck or ATV, fuel and wear."],
  buildMiles:["Miles of cross-fence you will NOT build","miles",1,"Count only fence you would really build."],
  fenceCost:["Cost to build fence","$/mile",1,"5-strand barbed wire in Texas, about $2.95 a foot."],
  fenceLife:["Fence life","years",1],maintMiles:["Miles of fence you stop maintaining","miles",1],
  maintCost:["Yearly fence upkeep","$/mile per year",1,"What you spend each year to keep a mile of fence up."],
- gain:["Extra weaning weight per calf","lb/calf",1,"Not proven. One 2025 study found 9% LESS gain with collars. Leave at 0 unless you have your own results."],
+ gain:["Extra weaning weight per calf","lb/calf",1,"Not proven. One 2025 study found 9% LESS gain with collars. The example uses 30 lb; set 0 to leave it out."],
  replN:["Replacement collars","collars/year",1],replPrice:["Cost per replacement collar","$/collar",1],upkeep:["Collar upkeep","$/collar per year",1],
  utilNow:["Share of the forage your cows use today","%",1,"The part of the grass the herd actually eats."],
  utilNew:["Share of the forage they would use with collars","%",1,"Better rotation can leave less grass unused. Leave it equal to today's if you do not expect it."],
@@ -24,7 +24,7 @@ var F={
 };
 var G={"g-ranch":["cows","bulls","acres","weaned","price","labor"],
  "g-tech":["collarPrice","fee","towers","towerPrice"],
- "g-sav":["hours","trips","tripCost","buildMiles","maintMiles"],
+ "g-sav":["hours","trips","tripMiles","mileCost","buildMiles","maintMiles"],
  "g-fence":["fenceCost","fenceLife","maintCost"],
  "g-life":["spare","collarLife","towerLife","replN","replPrice","upkeep"],
  "g-extra":["gain","utilNow","utilNew","margin"]};
@@ -64,7 +64,7 @@ $("opts").innerHTML=
  '<div class="opt"><header><div><h3>What it costs</h3><p>Per year</p></div><span class="tag">Cost</span></header>'+
   stat("Yearly cost",fmt(c.total),"Collars, fees, towers, replacements and upkeep")+
   stat("Cash out in year 1",fmt(r.cash1),"Collars, towers and the first yearly fee")+
-  '<div class="mini"><span>Collars <b>'+N(r.collars)+'</b></span><span>Towers <b>'+r.towers+'</b></span></div></div>'+
+  '<div class="mini"><span>Collars <b>'+N(r.collars)+'</b></span><span>Towers <b>'+r.towers+'</b></span><span>Later years <b>'+fmt(r.cash2)+'</b></span></div></div>'+
  '<div class="opt"><header><div><h3>What it saves</h3><p>Per year</p></div><span class="tag">Savings</span></header>'+
   stat("Labor, trips and fence",fmt(s.total),"Your own work and miles you stop driving or fixing","pos")+
   stat("Extra income (optional)",fmt(r.wean+r.pasture),"Heavier calves and better grazing",r.wean+r.pasture>0?"pos":"")+
