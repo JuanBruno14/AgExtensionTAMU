@@ -40,7 +40,7 @@ function calc(v){
   var net=benefit-cost.total;
   var pays=net>=0;
   return {collars:collars,calves:calves,towers:towers,towersAuto:towersAuto,cost:cost,cash1:cash1,cash2:collars*v.fee,sav:sav,wean:wean,extraCows:extraCows,pasture:pasture,
-    benefit:benefit,net:net,roi:cost.total>0?net/cost.total:0,perCow:v.cows>0?net/v.cows:0,pays:pays,
+    benefit:benefit,net:net,roi:cost.total>0?benefit/cost.total:0,perCow:v.cows>0?net/v.cows:0,pays:pays,
     beFee:collars>0?v.fee+net/collars:0,
     beWeight:pays?0:(unit>0?v.gain-net/unit:0)};
 }

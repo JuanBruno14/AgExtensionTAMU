@@ -109,6 +109,7 @@ t+=row("Extra weaning income",fmt(r.wean),pc(r.wean));
 t+=row("Better grazing ("+N(Math.round(r.extraCows*10)/10)+" more cows)",fmt(r.pasture),pc(r.pasture));
 t+=row("Total yearly benefits",fmt(r.benefit),pc(r.benefit),"base");
 t+=row("Net per year",'<span class="'+cl(r.net)+'">'+sgn(r.net)+'</span>','<span class="'+cl(r.net)+'">'+sgn(r.perCow,2)+'</span>',"tot");
+t+=row("Return on investment (ROI)",'<span class="'+cl(r.net)+'">'+(r.roi>0?r.roi.toFixed(2):"\u2013")+'</span>',"","tot");
 $("lines").innerHTML=t+"</tbody>";
 
 

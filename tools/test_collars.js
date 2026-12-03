@@ -50,8 +50,8 @@ check('cost only: highest fee', r.beFee, 79 - 26574.285714285714 / 300, 1e-6);
 r = calc(Object.assign({}, empty, { gain: 26574.285714285714 / (264 * 400 / 100) }));
 check('extra weaning weight at break-even brings the net to zero', r.net, 0, 1e-6);
 
-// ROI = net / total yearly cost.
-check('ROI', calc(WB).roi, 35885.71428571429 / 26574.285714285714, 1e-9);
+// ROI = total yearly benefits / total yearly cost.
+check('ROI', calc(WB).roi, 62460 / 26574.285714285714, 1e-9);
 
 // Towers follow the acres (about 1 per 1,500) unless typed; typing 0 means no towers.
 r = calc(Object.assign({}, empty, { acres: 3000 }));
