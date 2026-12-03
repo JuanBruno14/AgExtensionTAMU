@@ -51,8 +51,7 @@ function render(){
 var r=calc(v),c=r.cost,s=r.sav;
 var N=function(x){return x.toLocaleString("en-US")};
 $("summary").innerHTML=N(v.cows)+" cows"+(v.bulls?", "+N(v.bulls)+" bulls":"")+" &middot; "+N(v.acres)+" acres &middot; calves at "+fmt(v.price)+"/cwt";
-function pct(x){return(x<-0.0005?"\u2212":"")+Math.abs(Math.round(x*100)).toLocaleString("en-US")+"%"}
-$("sbTxt").textContent="Net per year \u00b7 "+sgn(r.net);$("sbSub").textContent=sgn(r.perCow,2)+" per cow \u00b7 ROI "+pct(r.roi);
+$("sbTxt").textContent="Net per year \u00b7 "+sgn(r.net);$("sbSub").textContent=sgn(r.perCow,2)+" per cow";
 
 function stat(l,val,sub,cls){return'<div class="stat"><div class="l">'+l+'</div><div class="v '+(cls||"")+'">'+val+'</div><div class="s">'+sub+'</div></div>'}
 $("opts").innerHTML=
@@ -86,7 +85,6 @@ t+=row("Extra weaning income",fmt(r.wean),pc(r.wean));
 t+=row("Better grazing ("+N(Math.round(r.extraCows*10)/10)+" more cows)",fmt(r.pasture),pc(r.pasture));
 t+=row("Total yearly benefits",fmt(r.benefit),pc(r.benefit),"base");
 t+=row("Net per year",'<span class="'+cl(r.net)+'">'+sgn(r.net)+'</span>','<span class="'+cl(r.net)+'">'+sgn(r.perCow,2)+'</span>',"tot");
-t+=row("Return on investment (ROI)",'<span class="'+cl(r.net)+'">'+pct(r.roi)+'</span>',"\u2013","tot");
 $("lines").innerHTML=t+"</tbody>";
 
 
