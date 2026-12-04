@@ -79,7 +79,7 @@ function render(){
 var r=calc(v),c=r.cost,s=r.sav;
 var N=function(x){return x.toLocaleString("en-US")};
 $("summary").innerHTML=N(v.cows)+" cows"+(v.bulls?", "+N(v.bulls)+" bulls":"")+" &middot; "+N(v.acres)+" acres &middot; calves at "+fmt(v.price)+"/cwt";
-$("sbTxt").textContent="Net per year \u00b7 "+sgn(r.net);$("sbSub").textContent=sgn(r.perCow,2)+" per cow";
+$("sbTxt").textContent="Net return per year \u00b7 "+sgn(r.net);$("sbSub").textContent=sgn(r.perCow,2)+" per cow";
 
 function stat(l,val,sub,cls){return'<div class="stat"><div class="l">'+l+'</div><div class="v '+(cls||"")+'">'+val+'</div><div class="s">'+sub+'</div></div>'}
 $("opts").innerHTML=
@@ -90,7 +90,7 @@ $("opts").innerHTML=
  '<div class="opt"><header><div><h3>Yearly benefits</h3><p>Per year</p></div><span class="tag">Benefits</span></header>'+
   stat("Labor, trips and fence savings",fmt(s.total),"Your own work and miles you stop driving or fixing","pos")+
   stat("Extra income",fmt(r.wean+r.pasture+r.mort),"Heavier calves, better grazing and fewer calf deaths",r.wean+r.pasture+r.mort>0?"pos":"")+
-  '<div class="mini"><span>Calves sold <b>'+N(r.calves)+'</b></span><span>Net per year <b class="'+cl(r.net)+'">'+sgn(r.net)+'</b></span></div></div>';
+  '<div class="mini"><span>Calves sold <b>'+N(r.calves)+'</b></span><span>Net return per year <b class="'+cl(r.net)+'">'+sgn(r.net)+'</b></span></div></div>';
 
 var mx=Math.max(r.benefit,c.total)||1;
 function bar(l,val,cls){return'<div class="bl"><span>'+l+'</span><div><i class="'+cls+'" style="width:'+(val/mx*100).toFixed(1)+'%"></i></div><span>'+fmt(val)+'</span></div>'}
@@ -113,7 +113,7 @@ t+=row("Extra weaning income",fmt(r.wean),pc(r.wean));
 t+=row("Fewer calf deaths ("+N(Math.round(r.calvesSaved*10)/10)+" calves saved)",fmt(r.mort),pc(r.mort));
 t+=row("Better grazing ("+N(Math.round(r.extraCows*10)/10)+" more cows)",fmt(r.pasture),pc(r.pasture));
 t+=row("Total yearly benefits",fmt(r.benefit),pc(r.benefit),"base");
-t+=row("Net per year",'<span class="'+cl(r.net)+'">'+sgn(r.net)+'</span>','<span class="'+cl(r.net)+'">'+sgn(r.perCow,2)+'</span>',"tot");
+t+=row("Net return per year",'<span class="'+cl(r.net)+'">'+sgn(r.net)+'</span>','<span class="'+cl(r.net)+'">'+sgn(r.perCow,2)+'</span>',"tot");
 t+=row("Return on investment (ROI)",'<span class="'+cl(r.net)+'">'+(r.roi>0?r.roi.toFixed(2):"\u2013")+'</span>',"","tot");
 $("lines").innerHTML=t+"</tbody>";
 
@@ -132,3 +132,6 @@ $("toNums2").addEventListener("click",function(){show(1)});
 })();
 build();sync();render();
 })();
+
+/* Enter in a number field must not submit/reload the form (inline onsubmit is blocked by the site CSP) */
+(function(){var f=document.getElementById("form");if(f)f.addEventListener("submit",function(e){e.preventDefault();});})();

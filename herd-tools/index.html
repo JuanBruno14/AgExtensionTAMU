@@ -434,16 +434,16 @@
 </header>
 <main id="main">
 
-<section class="intro">
+<section class="intro bg-feedlot-bunk">
   <div class="intro-inner">
     <div>
       <h1>Quick answers for everyday herd decisions.</h1>
-      <p>Four small calculators for the questions that come up every week: how much water the herd needs, how to mix hay and supplement, how fast calves are gaining, and how the herd did this year. Every number comes from a public extension source or the NASEM beef requirements, listed under each tool.</p>
+      <p>A collection of calculators designed to help with everyday cattle management decisions. Use them to estimate water requirements, plan feeding programs, monitor calf performance, and measure herd productivity. Sources are provided with each tool.</p>
     </div>
     <div class="intro-meta">
-      <div><strong>US Units</strong>lb, gallons, &deg;F</div>
+      <div><strong>Units</strong>lb, gallons, &deg;F</div>
       <div><strong>Private</strong>your numbers stay in this browser</div>
-      <div><strong>Works On</strong>phone, tablet, computer</div>
+      <div><strong>Works On</strong>Phone, tablet, computer</div>
     </div>
   </div>
   <div class="fence-line"></div>
@@ -605,7 +605,7 @@
       <div class="card-body">
         <div class="field-grid">
           <div class="field"><label for="g_start">Starting Weight</label><div class="input-wrap has-suffix"><input type="number" id="g_start" data-k="g_start" min="50" max="2000" step="5"><span class="suffix">lb</span></div></div>
-          <div class="field"><label for="g_now">Weight Now</label><div class="input-wrap has-suffix"><input type="number" id="g_now" data-k="g_now" min="50" max="2000" step="5"><span class="suffix">lb</span></div></div>
+          <div class="field"><label for="g_now">Current Weight</label><div class="input-wrap has-suffix"><input type="number" id="g_now" data-k="g_now" min="50" max="2000" step="5"><span class="suffix">lb</span></div></div>
           <div class="field"><label for="g_days">Days Between Weights</label><div class="input-wrap has-suffix"><input type="number" id="g_days" data-k="g_days" min="1" max="730" step="1"><span class="suffix">days</span></div></div>
           <div class="field"><label for="g_target">Target Gain</label><div class="input-wrap has-suffix"><input type="number" id="g_target" data-k="g_target" min="0.1" max="5" step="0.05"><span class="suffix">lb/day</span></div></div>
           <div class="field"><label for="g_sale">Sale Weight Goal</label><div class="input-wrap has-suffix"><input type="number" id="g_sale" data-k="g_sale" min="100" max="2000" step="5"><span class="suffix">lb</span></div></div>
@@ -645,7 +645,7 @@
             <div class="field"><label for="h_exposed">Females Exposed</label><div class="input-wrap has-suffix"><input type="number" id="h_exposed" data-k="h_exposed" min="1" max="100000" step="1"><span class="suffix">head</span></div><span class="hint">to bulls or AI, after adjusting for sales and purchases</span></div>
             <div class="field"><label for="h_heifers">Of Them, Replacement Heifers</label><div class="input-wrap has-suffix"><input type="number" id="h_heifers" data-k="h_heifers" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
             <div class="field"><label for="h_tested">Pregnancy Tested</label><div class="input-wrap has-suffix"><input type="number" id="h_tested" data-k="h_tested" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
-            <div class="field"><label for="h_preg">Diagnosed Pregnant</label><div class="input-wrap has-suffix"><input type="number" id="h_preg" data-k="h_preg" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
+            <div class="field"><label for="h_preg">Cows Confirmed Bred</label><div class="input-wrap has-suffix"><input type="number" id="h_preg" data-k="h_preg" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
             <div class="field"><label for="h_weaned">Calves Weaned</label><div class="input-wrap has-suffix"><input type="number" id="h_weaned" data-k="h_weaned" min="0" max="100000" step="1"><span class="suffix">head</span></div></div>
             <div class="field"><label for="h_wwt">Average Weaning Weight</label><div class="input-wrap has-suffix"><input type="number" id="h_wwt" data-k="h_wwt" min="100" max="1200" step="5"><span class="suffix">lb</span></div></div>
           </div>
@@ -664,7 +664,7 @@
           <div class="stat-tile"><span class="label">Replacement rate</span><span class="value" id="h_repl">&mdash;</span><span class="sub">heifers among exposed females</span></div>
         </div>
         <p class="narrative" id="h_note"></p>
-        <p class="sources"><strong>Source:</strong> Standardized Performance Analysis (SPA) definitions, as used in the <a href="https://agecoext.tamu.edu/resources/decisionaids/beef/" target="_blank" rel="noopener">beef cattle decision aids</a> (SPA Reproduction: Critical Dates, Data and Calculations). Pregnancy and weaning percentages are based on <em>exposed</em> females, the SPA standard; pounds weaned per exposed female = weaning % &times; average weaning weight.</p>
+        <p class="sources"><strong>Source:</strong> Standardized Performance Analysis (SPA) definitions, as used in the <a href="https://agecoext.tamu.edu/resources/decisionaids/beef/" target="_blank" rel="noopener">Beef Cattle Decision Aids</a> (SPA Reproduction: Critical Dates, Data and Calculations). Pregnancy and weaning percentages are based on <em>exposed</em> females, the SPA standard; pounds weaned per exposed female = weaning % &times; average weaning weight.</p>
       </div>
     </div>
   </div>
@@ -673,7 +673,7 @@
 </main>
 <footer>
   These calculators give planning estimates from published extension tables and product labels; they are not a veterinary or nutrition prescription. Check with your county Extension agent, nutritionist or veterinarian before changing a feeding or health program.
-<!-- required-links:start (tools/secure_pages.py) --><style>.required-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--border,#d1d1d1);list-style:none;font-size:12px;line-height:1.6}.required-links a{color:inherit;text-decoration:underline}</style><ul class="required-links" aria-label="Site links"><li><a href="../privacy.html">Privacy &amp; Data</a></li><li><a href="../data-sources.html">Where the Prices Come From</a></li></ul><!-- required-links:end -->
+<!-- required-links:start (tools/secure_pages.py) --><style>.required-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--border,#d1d1d1);list-style:none;font-size:12px;line-height:1.6}.required-links a{color:inherit;text-decoration:underline}</style><p class="foot-aeop" style="margin:14px 0 0;font-size:13.5px;line-height:1.6">Created by <a href="https://agrilife.org/agecon/" target="_blank" rel="noopener noreferrer">Ag Economics on the Plains</a></p><ul class="required-links" aria-label="Site links"><li><a href="../privacy.html">Privacy &amp; Data</a></li><li><a href="../data-sources.html">Where the Prices Come From</a></li></ul><!-- required-links:end -->
 </footer>
 <script>
 (function(){

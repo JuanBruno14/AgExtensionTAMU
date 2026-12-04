@@ -41,6 +41,9 @@ CSS = ('<style>.required-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:1
        'border-top:1px solid var(--border,#d1d1d1);list-style:none;font-size:12px;line-height:1.6}'
        '.required-links a{color:inherit;text-decoration:underline}</style>')
 
+AEOP = ('<p class="foot-aeop" style="margin:14px 0 0;font-size:13.5px;line-height:1.6">Created by '
+        '<a href="https://agrilife.org/agecon/" target="_blank" rel="noopener noreferrer">Ag Economics on the Plains</a></p>')
+
 INLINE_SCRIPT = re.compile(r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>', re.S | re.I)
 
 
@@ -57,7 +60,7 @@ def pages():
 def links_block(rel, footer_has_eeo=False):
     root = '../' * rel.count('/')
     items = ''.join('<li><a href="%s">%s</a></li>' % (href.format(root=root), label) for label, href in REQUIRED_LINKS)
-    return LINKS_START + CSS + '<ul class="required-links" aria-label="Site links">' + items + '</ul>' + LINKS_END
+    return LINKS_START + CSS + AEOP + '<ul class="required-links" aria-label="Site links">' + items + '</ul>' + LINKS_END
 
 
 def csp_for(html):

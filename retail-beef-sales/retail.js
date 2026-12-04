@@ -128,3 +128,6 @@ if(s==='light'||s==='dark')document.documentElement.setAttribute('data-theme',s)
 function cur(){var a=document.documentElement.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
 function paint(){var d=cur()==='dark';t.textContent=d?'\u2600\uFE0F':'\uD83C\uDF19';t.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');t.title=t.getAttribute('aria-label')}
 t.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem(KEY,n)}catch(e){}paint()});paint()})();
+
+/* Enter in a number field must not submit/reload the form (inline onsubmit is blocked by the site CSP) */
+(function(){var f=document.getElementById("form");if(f)f.addEventListener("submit",function(e){e.preventDefault();});})();

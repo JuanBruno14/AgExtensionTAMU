@@ -413,6 +413,13 @@ main:focus{outline:none;}
   background:linear-gradient(rgba(0,0,0,0.66),rgba(0,0,0,0.76)), url("photos/hero-herd.jpg") center 45%/cover no-repeat, var(--w-band) !important;
   border-bottom:10px solid var(--w-header);color:#FFFFFF;
 }
+/* each tool page gets its own photo behind the title band (home and About keep the front-page one) */
+.intro.bg-feedlot-bunk{background-image:linear-gradient(rgba(0,0,0,0.66),rgba(0,0,0,0.76)), url("photos/feedlot-bunk.jpg") !important;background-position:center 60% !important;}
+.intro.bg-cow-fence{background-image:linear-gradient(rgba(0,0,0,0.66),rgba(0,0,0,0.76)), url("photos/cow-fence.jpg") !important;background-position:center 40% !important;}
+.intro.bg-herd-walking{background-image:linear-gradient(rgba(0,0,0,0.66),rgba(0,0,0,0.76)), url("photos/herd-walking.jpg") !important;background-position:center 50% !important;}
+.intro.bg-cow-collar{background-image:linear-gradient(rgba(0,0,0,0.66),rgba(0,0,0,0.76)), url("photos/cow-collar.jpg") !important;background-position:center 40% !important;}
+.intro.bg-beef-cutting{background-image:linear-gradient(rgba(0,0,0,0.66),rgba(0,0,0,0.76)), url("photos/beef-cutting.jpg") !important;background-position:center 55% !important;}
+.intro.bg-calf-feedlot{background-image:linear-gradient(rgba(0,0,0,0.66),rgba(0,0,0,0.76)), url("photos/calf-feedlot.jpg") !important;background-position:center 40% !important;}
 .intro h1, .intro p, .intro-meta div, .intro-meta strong, .intro a{color:#FFFFFF !important;}
 .intro p{color:#ECE7E7 !important;}
 .intro .fence-line{display:none;}
