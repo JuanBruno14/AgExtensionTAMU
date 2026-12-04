@@ -277,6 +277,23 @@ footer p{margin:0 0 8px;}
 .contact-card strong{font-family:var(--font-head);font-weight:600;font-size:21px;color:var(--ink);margin-bottom:4px;letter-spacing:0.02em;}
 .contact-card a{color:var(--accent);font-weight:700;}
 
+/* Created by Ag Economics on the Plains (Home and About) */
+.created-by{display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px;padding:28px 32px;border:1px solid var(--border);background:var(--surface);}
+.created-by .cb-logo{flex:0 0 auto;display:block;width:150px;}
+.created-by .cb-logo img{display:block;width:100%;height:auto;}
+.created-by .cb-logo img.on-dark{display:none;}
+:root[data-theme="dark"] .created-by .cb-logo img.on-light{display:none;}
+:root[data-theme="dark"] .created-by .cb-logo img.on-dark{display:block;}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .created-by .cb-logo img.on-light{display:none;}
+  :root:not([data-theme="light"]) .created-by .cb-logo img.on-dark{display:block;}
+}
+.created-by > div{flex:1 1 320px;}
+.created-by h2{margin:0 0 8px;}
+.created-by p{margin:0 0 14px;max-width:60ch;font-size:17px;line-height:1.6;color:var(--ink-secondary);}
+.created-by .cb-link{color:var(--accent);font-weight:700;}
+.created-by a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+
 /* ==========================================================================
    Phones. Loaded last on every page, so it only adds; desktop is untouched.
    - Form fields are 16px so iPhone Safari does not zoom the page on focus
