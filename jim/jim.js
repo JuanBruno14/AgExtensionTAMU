@@ -317,7 +317,12 @@
   }
   if (phone) { if (phone.addEventListener) phone.addEventListener("change", syncModal); else if (phone.addListener) phone.addListener(syncModal); }
 
+  var warmed = false;
+  function warmUp() { if (warmed) return; warmed = true; try { fetch(endpoint, { method: "GET", mode: "cors", credentials: "omit" }).catch(function () {}); } catch (e) {} }
+  launch.addEventListener("pointerenter", warmUp, { once: true });
+  launch.addEventListener("focus", warmUp, { once: true });
   function openPanel(focus) {
+    warmUp();
     state.open = true; persist();
     panel.hidden = false; launch.hidden = true;
     syncModal();

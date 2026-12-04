@@ -20,7 +20,7 @@
 
 const DEFAULTS = {
   ALLOWED_ORIGINS: "https://back40agtools.com,https://www.back40agtools.com,https://juanbruno14.github.io",
-  KB_URL: "https://juanbruno14.github.io/AgExtensionTAMU/jim/kb.json",
+  KB_URL: "https://back40agtools.com/jim/kb.json",
   MODEL: "claude-sonnet-5",
 };
 const MAX_TOKENS = 2500;
@@ -325,7 +325,11 @@ export default {
     const cors = corsHeaders(origin, env);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors.headers });
-    if (request.method === "GET") return json({ ok: true, name: "Jim" }, 200, cors.headers);
+    if (request.method === "GET") {
+      // the chat panel pings this when it opens: load and index the knowledge base now, so the first question is not slowed by it
+      if (ctx && ctx.waitUntil) ctx.waitUntil(loadKB(env).catch(() => {}));
+      return json({ ok: true, name: "Jim" }, 200, cors.headers);
+    }
     if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, cors.headers);
     if (!cors.ok) return json({ error: "This site is not allowed to use Jim." }, 403, cors.headers);
     if (!/^application\/json\b/i.test(request.headers.get("Content-Type") || "")) return json({ error: "Unsupported request." }, 415, cors.headers);
