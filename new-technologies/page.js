@@ -18,9 +18,7 @@ var F={
  fenceCost:["Cost to build fence","$/mile",1],
  fenceLife:["Fence useful life","years",1],
  calfWt:["Calf weight","lb"],
- cowLossNow:["Cow death loss today","%",1],cowLossNew:["Cow death loss with collars","%",1],
- cowValue:["Value of a cow","$/head",1],
- calfLossNow:["Calf death loss today","%",1],calfLossNew:["Calf death loss with collars","%",1],
+  calfLossNow:["Calf death loss today","%",1],calfLossNew:["Calf death loss with collars","%",1],
  maintMiles:["Miles of fence you stop maintaining","miles",1],
  maintCost:["Yearly fence maintenance","$/mile/yr",1],
  gain:["Extra weaning weight per calf","lb/calf",1],
@@ -45,9 +43,8 @@ var G={
  "g-fence":{cols:["Quantity","Price","Useful life"],rows:[
   ["Fence you will not build",["buildMiles","fenceCost","fenceLife"],"Count only fence you would really build. About $2.95 a foot for 5-strand barbed wire in Texas."],
   ["Fence you stop maintaining",["maintMiles","maintCost",null],"Price is what you spend each year to keep a mile of fence up."]]},
- "g-mort":{cols:["Today","With collars","Value"],rows:[
-  ["Cow death loss",["cowLossNow","cowLossNew","cowValue"],"Percent of your cows lost each year. Leave both equal if you do not expect a change. Value of a cow starts at the bred-cow price on Data Sources."],
-  ["Calf death loss",["calfLossNow","calfLossNew",null],"Percent of your cows' calves lost from birth to weaning each year. A calf is valued at its weight times the calf price."]]},
+ "g-mort":{cols:["Today","With collars"],rows:[
+  ["Calf death loss",["calfLossNow","calfLossNew"],"Percent of your cows' calves lost from birth to weaning each year. Leave both equal if you do not expect a change. A calf is valued at its weight times the calf price."]]},
  "g-extra":{cols:["Value"],rows:[
   ["Extra weaning weight",["gain"]],
   ["Pasture utilization",["utilNow"],"The part of the grass the herd actually eats today."],
@@ -92,7 +89,7 @@ $("opts").innerHTML=
   '<div class="mini"><span>Collars <b>'+N(r.collars)+'</b></span><span>Towers <b>'+r.towers+'</b></span><span>Later years <b>'+fmt(r.cash2)+'</b></span></div></div>'+
  '<div class="opt"><header><div><h3>Yearly benefits</h3><p>Per year</p></div><span class="tag">Benefits</span></header>'+
   stat("Labor, trips and fence savings",fmt(s.total),"Your own work and miles you stop driving or fixing","pos")+
-  stat("Extra income",fmt(r.wean+r.pasture+r.mort),"Heavier calves, better grazing and fewer deaths",r.wean+r.pasture+r.mort>0?"pos":"")+
+  stat("Extra income",fmt(r.wean+r.pasture+r.mort),"Heavier calves, better grazing and fewer calf deaths",r.wean+r.pasture+r.mort>0?"pos":"")+
   '<div class="mini"><span>Calves sold <b>'+N(r.calves)+'</b></span><span>Net per year <b class="'+cl(r.net)+'">'+sgn(r.net)+'</b></span></div></div>';
 
 var mx=Math.max(r.benefit,c.total)||1;
@@ -113,7 +110,7 @@ t+=row("Trips saved",fmt(s.trips),pc(s.trips));
 t+=row("Fence you stop maintaining",fmt(s.maint),pc(s.maint));
 t+=row("Fence you do not build ("+v.fenceLife+"-year useful life)",fmt(s.build),pc(s.build));
 t+=row("Extra weaning income",fmt(r.wean),pc(r.wean));
-t+=row("Fewer deaths ("+N(Math.round(r.cowsSaved*10)/10)+" cows, "+N(Math.round(r.calvesSaved*10)/10)+" calves saved)",fmt(r.mort),pc(r.mort));
+t+=row("Fewer calf deaths ("+N(Math.round(r.calvesSaved*10)/10)+" calves saved)",fmt(r.mort),pc(r.mort));
 t+=row("Better grazing ("+N(Math.round(r.extraCows*10)/10)+" more cows)",fmt(r.pasture),pc(r.pasture));
 t+=row("Total yearly benefits",fmt(r.benefit),pc(r.benefit),"base");
 t+=row("Net per year",'<span class="'+cl(r.net)+'">'+sgn(r.net)+'</span>','<span class="'+cl(r.net)+'">'+sgn(r.perCow,2)+'</span>',"tot");
