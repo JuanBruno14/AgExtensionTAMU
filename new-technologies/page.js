@@ -18,9 +18,9 @@ var F={
  fenceCost:["Cost to build fence","$/mile",1],
  fenceLife:["Fence useful life","years",1],
  calfWt:["Calf weight","lb"],
- cowLossNow:["Cow death loss today","% of cows/yr",1],cowLossNew:["Cow death loss with collars","% of cows/yr",1],
+ cowLossNow:["Cow death loss today","%",1],cowLossNew:["Cow death loss with collars","%",1],
  cowValue:["Value of a cow","$/head",1],
- calfLossNow:["Calf death loss today","% of calves/yr",1],calfLossNew:["Calf death loss with collars","% of calves/yr",1],
+ calfLossNow:["Calf death loss today","%",1],calfLossNew:["Calf death loss with collars","%",1],
  maintMiles:["Miles of fence you stop maintaining","miles",1],
  maintCost:["Yearly fence maintenance","$/mile/yr",1],
  gain:["Extra weaning weight per calf","lb/calf",1],
@@ -46,8 +46,8 @@ var G={
   ["Fence you will not build",["buildMiles","fenceCost","fenceLife"],"Count only fence you would really build. About $2.95 a foot for 5-strand barbed wire in Texas."],
   ["Fence you stop maintaining",["maintMiles","maintCost",null],"Price is what you spend each year to keep a mile of fence up."]]},
  "g-mort":{cols:["Today","With collars","Value"],rows:[
-  ["Cow death loss",["cowLossNow","cowLossNew","cowValue"],"Leave both equal if you do not expect a change. Value of a cow starts at the bred-cow price on Data Sources."],
-  ["Calf death loss",["calfLossNow","calfLossNew",null],"Calves lost from birth to weaning, as a share of your cows. A calf is valued at its weight times the calf price."]]},
+  ["Cow death loss",["cowLossNow","cowLossNew","cowValue"],"Percent of your cows lost each year. Leave both equal if you do not expect a change. Value of a cow starts at the bred-cow price on Data Sources."],
+  ["Calf death loss",["calfLossNow","calfLossNew",null],"Percent of your cows' calves lost from birth to weaning each year. A calf is valued at its weight times the calf price."]]},
  "g-extra":{cols:["Value"],rows:[
   ["Extra weaning weight",["gain"]],
   ["Pasture utilization",["utilNow"],"The part of the grass the herd actually eats today."],
