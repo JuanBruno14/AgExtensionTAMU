@@ -50,6 +50,13 @@ check('cost only: highest fee', r.beFee, 79 - 26574.285714285714 / 300, 1e-6);
 r = calc(Object.assign({}, empty, { gain: 26574.285714285714 / (264 * 400 / 100) }));
 check('extra weaning weight at break-even brings the net to zero', r.net, 0, 1e-6);
 
+// Death loss: same calculation as the universal workbook. Equal today and with collars = no effect.
+check('no change in death loss adds nothing', calc(WB).mort, 0);
+var M = Object.assign({}, WB, {cowLossNew:1.5, calfLossNew:3, cowValue:1800});
+check('cows saved', calc(M).cowsSaved, 1.5, 1e-9);
+check('calves saved', calc(M).calvesSaved, 3, 1e-9);
+check('death loss value = 1.5 x 1,800 + 3 x 500 lb x $4.00', calc(M).mort, 2700 + 6000, 1e-9);
+check('net includes death loss', calc(M).net, 35885.71428571429 + 8700, 1e-6);
 // ROI = total yearly benefits / total yearly cost.
 check('ROI', calc(WB).roi, 62460 / 26574.285714285714, 1e-9);
 

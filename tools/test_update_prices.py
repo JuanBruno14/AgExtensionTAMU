@@ -202,7 +202,8 @@ try:
     up.fetch(data, payloads, TODAY)
     files = up.apply(data, repo=tmp)
     check('apply edits the four tools and data-sources', sorted(files) == sorted(
-        ['cow-decisions/index.html', 'cow-calf/index.html', 'retained-ownership/index.html', 'replacement-heifer/index.html', 'data-sources.html', 'jim/kb.json']))
+        ['cow-decisions/index.html', 'cow-calf/index.html', 'retained-ownership/index.html', 'replacement-heifer/index.html', 'data-sources.html', 'jim/kb.json', 'new-technologies/collars.js']))
+    check('collars value of a cow follows the bred cow price', 'mpGet("mp_bredCowPrice",2975' in open(os.path.join(tmp, 'new-technologies/collars.js')).read())
     check('"Prices:" chip follows the data date', all(('>Prices: %s<' % ('%s %d, %d' % (dt.date.fromisoformat(data['updated']).strftime('%b'), dt.date.fromisoformat(data['updated']).day, dt.date.fromisoformat(data['updated']).year))) in open(os.path.join(tmp, f)).read() for f in up.CHIP_PAGES))
     cc = open(os.path.join(tmp, 'cow-calf/index.html')).read()
     check('A1 input and default updated', 'id="bidPrice" value="2975"' in cc and 'bidPrice:2975.00' in cc and '2828.62,' not in cc)

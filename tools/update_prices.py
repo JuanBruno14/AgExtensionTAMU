@@ -531,6 +531,7 @@ def kb_chunk(data):
 # Spots that hold a price as a code fallback, not as a default key or input value.
 FALLBACK = {'bull': [(FEEDUI, r"(g\('mp_bullCost',\s*)[0-9]+(?:\.[0-9]+)?")],
             'steer': [('new-technologies/collars.js', r'(mpGet\("mp_steerPrice",\s*)[0-9]+(?:\.[0-9]+)?')],
+            'bred_cow': [('new-technologies/collars.js', r'(mpGet\("mp_bredCowPrice",\s*)[0-9]+(?:\.[0-9]+)?')],
             'stocker_700': [(HERDAPP, r"(mpGet\('mp_stocker700Price',\s*)[0-9]+(?:\.[0-9]+)?")]}
 
 CHIP_PAGES = ['cow-calf/index.html', 'replacement-heifer/index.html', 'retained-ownership/index.html']
