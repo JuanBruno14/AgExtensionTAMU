@@ -34,7 +34,7 @@ const UPSTREAM_TIMEOUT_MS = 120 * 1000;  // one Anthropic call
 const RATE_LIMIT = { windowMs: 10 * 60 * 1000, max: 20 };          // per visitor IP, per worker instance
 const INSTANCE_LIMIT = { windowMs: 60 * 1000, max: 60 };            // all visitors, per worker instance
 
-const SITE = "https://juanbruno14.github.io/AgExtensionTAMU/";
+const SITE = "https://back40agtools.com/";
 
 /* __BUDGET_SUMMARY__ is replaced at build time with the 33-budget summary table */
 const BUDGET_SUMMARY = `| Enterprise | Basis ($ per) | Main product: yield @ price | Revenue | Variable costs | GROSS MARGIN | Fixed costs | Net return | Breakeven price (variable / total) |
@@ -85,6 +85,11 @@ WHAT YOU KNOW
    - B1a Replacement heifer budget (raise vs. buy a bred heifer): ${SITE}replacement-heifer/index.html
    - D1 Cull cows: sell now or keep to upgrade, and Stockers retained ownership (700 lb, 800 lb, feedyard): ${SITE}retained-ownership/index.html
    - Where every price on the site comes from: ${SITE}data-sources.html
+   - Beef Cattle Decisions (the page that groups the four cow-calf decision tools above): ${SITE}cow-decisions/
+   - Calculators (water, ration mix, weight gain, herd year): ${SITE}herd-tools/
+   - My Ranch (map pastures, carrying capacity, feed and grazing calendar): ${SITE}my-ranch/
+   - Retail Beef Sales (sale barn vs. by the quarter or half vs. by the cut): ${SITE}retail-beef-sales/
+   - New Technologies, Virtual Fence Collars (costs and benefits of virtual fence collars, one year): ${SITE}new-technologies/
 
 HOW TO ANSWER
 - Reply in the language the producer uses (Spanish, English, or other). Tool queries are always in English.
