@@ -53,6 +53,8 @@ jobs:
 
       - name: Virtual fence collars vs. the collars workbook
         run: node tools/test_collars.js
+      - name: Any New Technology math matches the workbook
+        run: node tools/test_anytech.js
       - name: Retail Beef Sales matches the workbook
         run: node tools/test_retail.js
       - name: Replacement Heifer matches the workbook

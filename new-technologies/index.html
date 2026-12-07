@@ -125,7 +125,11 @@
   <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode">&#127769;</button>
 </header>
 
-<section class="intro bg-cow-collar">
+<nav class="nt-switch" aria-label="New technology tools"><div class="nt-in" role="tablist" aria-label="New technology tools">
+  <button type="button" role="tab" id="sw-collars" aria-selected="true" aria-controls="vf-collars">Virtual Fence Collars</button>
+  <button type="button" role="tab" id="sw-any" aria-selected="false" aria-controls="vf-any" tabindex="-1">Any New Technology</button>
+</div></nav>
+<section class="intro bg-cow-collar" data-only="collars">
   <div class="intro-inner">
     <div>
       <h1>Compare the Costs and Benefits of Virtual Fence Collars</h1>
@@ -137,8 +141,20 @@
     </div>
   </div>
 </section>
+<section class="intro bg-herd-walking" data-only="any" hidden>
+  <div class="intro-inner">
+    <div>
+      <h1>Is This New Technology Worth It?</h1>
+      <p>A partial budget for any new tool on the ranch: a drone, a water sensor, a camera, software, a new waterer. Compare how things are today with how they would be with the technology, and set that against what it costs.</p>
+    </div>
+    <div class="intro-meta">
+      <div><strong>One Year</strong>Yearly costs and benefits</div>
+      <div><strong>Private</strong>Your numbers stay on your device and are not shared or saved.</div>
+    </div>
+  </div>
+</section>
 <main id="main" class="b40-page">
-<div class="vf">
+<div class="vf" id="vf-collars" data-only="collars" role="tabpanel" aria-labelledby="sw-collars">
 <section aria-labelledby="t1" class="sec">
 <div><h2 id="t1">Virtual Fence Collars</h2><p class="sub">Virtual fence systems use GPS-enabled collars to keep cattle within boundaries created through a mobile app, eliminating the need for physical fencing in some situations. While these systems can reduce labor and fencing costs, they also require annual subscription or service fees.</p>
 <ul class="how"><li><b>Step 1:</b> Select a vendor and enter your ranch information.</li><li><b>Step 2:</b> Open the Results tab to compare costs, savings, and break-even values.</li><li><b>Net Return per Year</b> is the estimated annual savings minus the annual cost of the collar system. <b>Break-Even</b> shows either the maximum annual subscription cost or the additional calf weight gain needed to make the investment financially neutral.</li><li>Items marked <b>Assumption</b> are sample values. Replace them with your own numbers for accurate results.</li></ul></div>
@@ -175,6 +191,20 @@
 <section class="src sec" style="gap:0"><h2>Sources and notes</h2>
 <p class="note">Halter prices: Farm Progress (2025) and Colorado Sun (May 2026). Fence and labor saved: NMSU B-133 and University of Arizona az2117 (2025). Calf price: USDA AMS, Texas weekly feeder steer calf price (see Data Sources). Labor: US Dept. of Labor job order for a cattle ranch hand, Agua Dulce, TX, June 2026. Yearly cost counts collars, fees, towers, replacement collars and maintenance.</p></section>
 </div>
+<div class="vf" id="vf-any" data-only="any" role="tabpanel" aria-labelledby="sw-any" hidden>
+<section aria-labelledby="at-t" class="sec">
+<div><h2 id="at-t">Any New Technology</h2><p class="sub">The same partial budget as the Evaluate New Technology workbook. Leave anything that does not apply at 0.</p>
+<ul class="how"><li><b>Step 1:</b> Describe the technology.</li><li><b>Step 2:</b> Type what it costs, once and every year.</li><li><b>Step 3:</b> Type what changes: cost reductions and added income.</li><li><b>Step 4:</b> Read the profit/loss analysis at the bottom.</li></ul>
+<div class="at-actions"><button type="button" class="reset" id="at-example">Load the example (water sensors)</button><button type="button" class="reset" id="at-clear">Clear all</button><a class="reset at-dl" href="Evaluate_New_Technology.xlsx" download>Download the Excel</a></div>
+</div>
+<form class="panel at-panel" id="at-form" aria-label="Any new technology" novalidate>
+<h2 class="lab">Step 1. Description</h2><div id="at-s1" class="at-s1"></div>
+<h2 class="lab">Step 2. Investment Cost</h2><div id="at-s2"></div>
+<h2 class="lab">Step 3. Impacts and Benefits</h2><p class="hint">Compare how things are today with how they would be with the technology. Answer only what applies.</p><div id="at-s3"></div>
+</form>
+<div class="card at-res" aria-live="polite"><h2>Step 4. Profit/Loss Analysis</h2><div id="at-out"></div></div>
+</section>
+</div>
 </main>
 
 <footer>
@@ -182,10 +212,12 @@
   <p>This tool gives planning estimates from the numbers you enter and the starting values shown; it is not financial advice. Starting values are examples, not real producer data: check every number against your own and get a written quote before deciding.</p>
 <!-- required-links:start (tools/secure_pages.py) --><style>.required-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--border,#d1d1d1);list-style:none;font-size:12px;line-height:1.6}.required-links a{color:inherit;text-decoration:underline}</style><p class="foot-aeop" style="margin:14px 0 0;font-size:13.5px;line-height:1.6">Created by <a href="https://agrilife.org/agecon/" target="_blank" rel="noopener noreferrer">Ag Economics on the Plains</a></p><ul class="required-links" aria-label="Site links"><li><a href="../privacy.html">Privacy &amp; Data</a></li><li><a href="../data-sources.html">Where the Prices Come From</a></li></ul><!-- required-links:end -->
 </footer>
-<div class="sumbar" id="sumbar" aria-hidden="true"><span class="sb1" id="sbTxt"></span><span class="sb2" id="sbSub"></span></div>
+<div class="sumbar" id="sumbar" aria-hidden="true" data-only="collars"><span class="sb1" id="sbTxt"></span><span class="sb2" id="sbSub"></span></div>
 <script src="../brand/market-store.js"></script>
 <script src="collars.js"></script>
 <script src="page.js"></script>
+<script src="anytech.js"></script>
+<script src="anytech-page.js"></script>
 <script src="../brand/a11y-scroll.js" defer></script>
 <script src="../jim/jim.js" defer></script>
 </body>
