@@ -114,7 +114,7 @@ t+=row("Fewer calf deaths ("+N(Math.round(r.calvesSaved*10)/10)+" calves saved)"
 t+=row("Better grazing ("+N(Math.round(r.extraCows*10)/10)+" more cows)",fmt(r.pasture),pc(r.pasture));
 t+=row("Total yearly benefits",fmt(r.benefit),pc(r.benefit),"base");
 t+=row("Net return per year",'<span class="'+cl(r.net)+'">'+sgn(r.net)+'</span>','<span class="'+cl(r.net)+'">'+sgn(r.perCow,2)+'</span>',"tot");
-t+=row("Return on investment (ROI)",'<span class="'+cl(r.net)+'">'+(r.roi>0?r.roi.toFixed(2):"\u2013")+'</span>',"","tot");
+t+=row("Return on investment (ROI)",'<span class="'+cl(r.net)+'">'+(r.cost&&r.cost.total>0?Math.round(r.roi*100)+"%":"\u2013")+'</span>',"","tot");
 $("lines").innerHTML=t+"</tbody>";
 
 

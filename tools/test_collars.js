@@ -56,8 +56,8 @@ var M = Object.assign({}, WB, {calfLossNew:3});
 check('calves saved', calc(M).calvesSaved, 3, 1e-9);
 check('calf death loss value = 3 x 500 lb x $4.00', calc(M).mort, 6000, 1e-9);
 check('net includes calf death loss', calc(M).net, 35885.71428571429 + 6000, 1e-6);
-// ROI = total yearly benefits / total yearly cost.
-check('ROI', calc(WB).roi, 62460 / 26574.285714285714, 1e-9);
+// ROI = (total yearly benefits - total yearly cost) / total yearly cost.
+check('ROI', calc(WB).roi, (62460 - 26574.285714285714) / 26574.285714285714, 1e-9);
 
 // Towers follow the acres (about 1 per 1,500) unless typed; typing 0 means no towers.
 r = calc(Object.assign({}, empty, { acres: 3000 }));
