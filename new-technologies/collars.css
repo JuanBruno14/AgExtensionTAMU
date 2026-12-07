@@ -192,3 +192,61 @@
  .vf .at-o{grid-column:1/-1;flex-direction:row;justify-content:space-between}
 }
 .vf .at-stats .stat:first-of-type{margin-top:0}
+.vf .at-printhead{display:none}
+
+/* Print or save as PDF: only the Any New Technology budget */
+@media print{
+  @page{size:letter;margin:12mm}
+  body{background:#fff !important}
+  .topbar,.b40-top,header,.nt-switch,.skip-link,.intro,footer,.sumbar,.jim-root,.jim-launch,
+  #vf-collars,#vf-any .sec>div:first-child,.vf .at-actions,.vf .how{display:none !important}
+  main,.vf,.vf .sec,.vf .at-panel,.vf .at-res{max-width:none !important;width:100% !important;margin:0 !important;padding:0 !important;border:0 !important;box-shadow:none !important;background:#fff !important}
+  .vf .at-printhead{display:flex !important;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:6px;font-size:11px;color:#000}
+  .vf .at-printhead b{font-size:15px}
+  .vf, .vf *{color:#000 !important;font-size:10.5px}
+  .vf .at-panel h2.lab,.vf .at-res h2{font-size:12px !important;margin:10px 0 4px !important}
+  .vf .at-grp{font-size:12px !important;margin:6px 0 0 !important}
+  .vf .hint{display:none}
+  .vf input,.vf textarea,.vf .at-s1 input,.vf .at-s1 textarea{border:0 !important;border-bottom:1px solid #999 !important;height:auto !important;padding:2px 4px !important;background:transparent !important;resize:none}
+  .vf input::placeholder,.vf textarea::placeholder{color:transparent !important}
+  .vf .row .u{border:0 !important;background:transparent !important}
+  .vf .vr,.vf .at-c{padding:2px 0 !important;min-height:0 !important}
+  .vf .at-r.at-empty{display:none !important}
+  .vf .at-line{background:#eee !important;padding:4px 8px !important;margin:4px 0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .vf .at-res{break-inside:avoid;margin-top:8px !important}
+  .vf .at-res .at-stats{grid-template-columns:repeat(6,1fr) !important;gap:0 10px !important}
+  .vf .at-res .stat .s{display:none !important}
+  .vf .at-res .stat .v{font-size:16px !important}
+  .vf .at-res .stat .s{font-size:9px !important}
+  .vf .at-blk-empty{display:none !important}
+  .vf .vt{display:block !important}
+  .vf .vt .vr{display:grid !important;grid-template-columns:1fr 160px !important;gap:10px;align-items:center;border-bottom:0 !important}
+  .vf .vt .vl .nm{font-size:10.5px !important}
+  .vf .vt .vc::before{display:none !important}
+  .vf .at-t{grid-template-columns:minmax(150px,1.7fr) repeat(4,minmax(70px,1fr)) minmax(80px,1fr) !important;column-gap:8px}
+  .vf .at-h{display:contents !important}.vf .at-r{display:contents !important}
+  .vf .at-h span{font-size:8px !important;padding:4px 0 2px !important}
+  .vf .at-c{flex-direction:row !important;align-items:center !important;border-bottom:1px solid #ccc !important}
+  .vf .at-c::before{display:none !important}
+  .vf .at-c.at-e{display:flex !important}
+  .vf .at-c input{border:0 !important}
+  .vf .at-o{grid-column:auto !important;justify-content:flex-end !important}
+  .vf .at-sub2{margin:6px 0 0 !important;font-size:11px !important}
+  .vf .at-s1{gap:4px !important}
+  .vf .at-s1 .f label{font-size:9px !important;font-weight:700}
+  .vf .at-c,.vf .at-c.at-d{grid-column:auto !important}
+  .vf input,.vf textarea{font-size:10.5px !important;line-height:1.3 !important}
+  .vf .vl,.vf .vc{padding:1px 0 !important;border-bottom:0 !important}
+  .vf .vt .vr{grid-template-columns:1fr 130px !important}
+  .vf .at-sub .nm{font-size:8.5px !important}
+  .vf .at-res .stat{padding-top:4px !important;margin-top:4px !important}
+  .vf .at-panel h2.lab,.vf .at-res h2{margin:8px 0 2px !important;padding:0 0 2px !important}
+  .vf .at-s1 .f{margin:0 !important}
+  .vf .at-line.big{break-before:avoid;page-break-before:avoid}
+  .vf .at-res{margin-top:2px !important}
+  .vf .sec,.vf .at-panel,.vf .at-res{gap:4px !important}
+  .vf .vt .vr:has(.at-sub){display:none !important}
+  .vf .at-res .stat .l{font-size:9px !important}
+  .vf .at-res .stat{margin-top:0 !important}
+  .vf .at-s1 textarea{height:auto !important;min-height:0 !important}
+}

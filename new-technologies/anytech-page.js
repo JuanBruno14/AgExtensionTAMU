@@ -91,6 +91,11 @@ function render(){
   $("at-cost").textContent=fmt(r.cost);
   Object.keys(r.rows).forEach(function(k){r.rows[k].forEach(function(x,i){var e=$("at-o-"+k+i);e.textContent=x?sgn(x):"–";e.className=cl(x)})});
   ["costRed","added","benefit"].forEach(function(k){$("at-"+k).textContent=fmt(r[k])});
+  /* rows left empty are left out of the printout */
+  Object.keys(AT_ROWS).forEach(function(k){s[k].forEach(function(x,i){var row=$("at-o-"+k+i).closest(".at-r");
+    row.classList.toggle("at-empty",!x.d&&!x.u&&!atN(x.now)&&!atN(x.fut)&&!atN(x.x)&&!atN(x.p))});
+    var t=$("at-o-"+k+"0").closest(".at-t"),none=!t.querySelector(".at-r:not(.at-empty)");
+    t.classList.toggle("at-blk-empty",none);t.previousElementSibling.classList.toggle("at-blk-empty",none)});
   var yrs=r.payback==null?"–":(r.payback<1?Math.max(1,Math.round(r.payback*12))+" months":r.payback.toFixed(1)+" years");
   $("at-out").innerHTML=
     '<div class="at-stats">'+
@@ -113,5 +118,10 @@ document.addEventListener("input",function(e){var t=e.target;if(!t.closest||!t.c
 $("at-example").addEventListener("click",function(){s=atExample();save();sync();render()});
 $("at-clear").addEventListener("click",function(){s=atBlank();try{localStorage.removeItem(STORE_AT)}catch(e){}sync();render()});
 $("at-form").addEventListener("submit",function(e){e.preventDefault()});
+$("at-print").addEventListener("click",function(){
+  var d=new Date();$("at-pdate").textContent="Printed "+d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+" from back40agtools.com/new-technologies";
+  var old=document.title;document.title="Back40 Partial Budget"+(s.name?" - "+s.name.replace(/[\\/:*?"<>|]/g,"").slice(0,60):"");
+  window.addEventListener("afterprint",function f(){document.title=old;window.removeEventListener("afterprint",f)});
+  setTimeout(function(){window.print()},50)});
 sync();render();
 })();
