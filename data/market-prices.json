@@ -1,116 +1,116 @@
 {
   "_about": "Prices on this site that come from public USDA AMS Market News reports. Updated weekly by .github/workflows/update-prices.yml (tools/update_prices.py). Edit by hand only if you also run `python3 tools/update_prices.py apply`.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-08",
   "prices": {
     "bred_cow": {
       "label": "Bred cow purchase price",
-      "value": 3334.76,
+      "value": 3319.91,
       "unit": "$/hd",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "BRED COWS, Medium & Large 1 and 1-2, young (2-4 yr), 2nd-3rd stage; head-weighted average of matching lines over the last 4 weekly reports",
-      "report_date": "2026-11-20",
-      "as_of_label": "Nov 20, 2026",
-      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"BRED COWS, Medium &amp; Large 1 and 1&ndash;2\", young (2&ndash;4&nbsp;yr), 2nd&ndash;3rd stage (11 lines, head-weighted average): 69&nbsp;hd, 775&ndash;1,590&nbsp;lb, $1,925&ndash;$4,200/hd, average $3,334.76/hd &mdash; 4 weekly reports, Oct 30, 2026 to Nov 20, 2026"
+      "report_date": "2026-12-04",
+      "as_of_label": "Dec 4, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"BRED COWS, Medium &amp; Large 1 and 1&ndash;2\", young (2&ndash;4&nbsp;yr), 2nd&ndash;3rd stage (8 lines, head-weighted average): 96&nbsp;hd, 720&ndash;1,590&nbsp;lb, $2,000&ndash;$3,800/hd, average $3,319.91/hd &mdash; 3 weekly reports, Nov 13, 2026 to Dec 4, 2026"
     },
     "fed_cattle": {
       "label": "Fed/finished cattle sale price",
-      "value": 221.31,
+      "value": 218.22,
       "unit": "$/cwt",
       "report_slug": "2477",
       "report_name": "5 Area Weekly Weighted Average Direct Slaughter Cattle (LM_CT150)",
       "rule": "Live FOB steers, Over 80% Choice, weighted average",
-      "report_date": "2026-11-30",
-      "as_of_label": "report dated Nov 30, 2026",
-      "detail_html": "USDA AMS \"5&nbsp;Area Weekly Weighted Average Direct Slaughter Cattle\" (<code>ams_2477.pdf</code>) &mdash; live FOB steers, Over 80% Choice, $220&ndash;$224/cwt, 11,755&nbsp;hd, 1,400&ndash;1,750&nbsp;lb, weighted avg $221.31/cwt"
+      "report_date": "2026-12-07",
+      "as_of_label": "report dated Dec 7, 2026",
+      "detail_html": "USDA AMS \"5&nbsp;Area Weekly Weighted Average Direct Slaughter Cattle\" (<code>ams_2477.pdf</code>) &mdash; live FOB steers, Over 80% Choice, $212&ndash;$222/cwt, 20,014&nbsp;hd, 1,350&ndash;1,785&nbsp;lb, weighted avg $218.22/cwt"
     },
     "bred_heifer": {
       "label": "Bred heifer sale price",
-      "value": 3364.04,
+      "value": 3254.54,
       "unit": "$/hd",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "BRED HEIFERS, Medium & Large 1 (not 1-2), any age/stage; head-weighted average of matching lines over the last 4 weekly reports",
-      "report_date": "2026-11-20",
-      "as_of_label": "Nov 20, 2026",
-      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"BRED HEIFERS, Medium &amp; Large 1\" (6 lines, head-weighted average): 134&nbsp;hd, 812&ndash;1,330&nbsp;lb, $2,600&ndash;$3,700/hd, average $3,364.04/hd &mdash; 3 weekly reports, Oct 30, 2026 to Nov 20, 2026"
+      "report_date": "2026-12-04",
+      "as_of_label": "Dec 4, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"BRED HEIFERS, Medium &amp; Large 1\" (6 lines, head-weighted average): 133&nbsp;hd, 773&ndash;1,323&nbsp;lb, $2,325&ndash;$3,500/hd, average $3,254.54/hd &mdash; 3 weekly reports, Nov 13, 2026 to Dec 4, 2026"
     },
     "steer": {
       "label": "Steer price, 516.4 lb reference",
-      "value": 401.22,
+      "value": 434.21,
       "unit": "$/cwt",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "FEEDER STEERS, Medium & Large 1, 500-549 lb, plain lots; head-weighted average of matching lines over the last 4 weekly reports",
-      "report_date": "2026-11-06",
-      "as_of_label": "Nov 6, 2026",
-      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"FEEDER STEERS, Medium &amp; Large 1, 500&ndash;549&nbsp;lb\", plain lots only (3 lines, head-weighted average): 412&nbsp;hd, 500&ndash;549&nbsp;lb, $350.00&ndash;$450.00/cwt, average $401.22/cwt &mdash; 3 weekly reports, Oct 23, 2026 to Nov 6, 2026"
+      "report_date": "2026-12-04",
+      "as_of_label": "Dec 4, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"FEEDER STEERS, Medium &amp; Large 1, 500&ndash;549&nbsp;lb\", plain lots only (1 line): 154&nbsp;hd, 500&ndash;545&nbsp;lb, $385.00&ndash;$462.00/cwt, average $434.21/cwt"
     },
     "heifer": {
       "label": "Heifer price, 531.3 lb reference",
-      "value": 365.76,
+      "value": 365.87,
       "unit": "$/cwt",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "FEEDER HEIFERS, Medium & Large 1, 500-549 lb, plain lots; head-weighted average of matching lines over the last 4 weekly reports",
-      "report_date": "2026-11-06",
-      "as_of_label": "Nov 6, 2026",
-      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"FEEDER HEIFERS, Medium &amp; Large 1, 500&ndash;549&nbsp;lb\", plain lots only (3 lines, head-weighted average): 277&nbsp;hd, 500&ndash;545&nbsp;lb, $320.00&ndash;$410.00/cwt, average $365.76/cwt &mdash; 3 weekly reports, Oct 23, 2026 to Nov 6, 2026"
+      "report_date": "2026-12-04",
+      "as_of_label": "Dec 4, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"FEEDER HEIFERS, Medium &amp; Large 1, 500&ndash;549&nbsp;lb\", plain lots only (1 line): 127&nbsp;hd, 500&ndash;545&nbsp;lb, $352.50&ndash;$400.00/cwt, average $365.87/cwt"
     },
     "stocker_700": {
       "label": "Stocker sale price, 700 lb path",
-      "value": 332.75,
+      "value": 348.09,
       "unit": "$/cwt",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "FEEDER STEERS, Medium & Large 1, 700-749 lb, plain lots; head-weighted average of matching lines over the last 4 weekly reports",
-      "report_date": "2026-11-06",
-      "as_of_label": "Nov 6, 2026",
-      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"FEEDER STEERS, Medium &amp; Large 1, 700&ndash;749&nbsp;lb\", plain lots only (3 lines, head-weighted average): 179&nbsp;hd, 700&ndash;745&nbsp;lb, $285.00&ndash;$365.00/cwt, average $332.75/cwt &mdash; 3 weekly reports, Oct 23, 2026 to Nov 6, 2026"
+      "report_date": "2026-12-04",
+      "as_of_label": "Dec 4, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"FEEDER STEERS, Medium &amp; Large 1, 700&ndash;749&nbsp;lb\", plain lots only (1 line): 150&nbsp;hd, 700&ndash;747&nbsp;lb, $330.00&ndash;$362.00/cwt, average $348.09/cwt"
     },
     "stocker_800": {
       "label": "Stocker sale price, 800 lb path",
-      "value": 338.56,
+      "value": 336.17,
       "unit": "$/cwt",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "FEEDER STEERS, Medium & Large 1, 800-849 lb, plain lots; head-weighted average of matching lines over the last 4 weekly reports",
-      "report_date": "2026-11-06",
-      "as_of_label": "Nov 6, 2026",
-      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"FEEDER STEERS, Medium &amp; Large 1, 800&ndash;849&nbsp;lb\", plain lots only (3 lines, head-weighted average): 480&nbsp;hd, 806&ndash;844&nbsp;lb, $290.00&ndash;$354.00/cwt, average $338.56/cwt &mdash; 3 weekly reports, Oct 23, 2026 to Nov 6, 2026"
+      "report_date": "2026-12-04",
+      "as_of_label": "Dec 4, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"FEEDER STEERS, Medium &amp; Large 1, 800&ndash;849&nbsp;lb\", plain lots only (1 line): 104&nbsp;hd, 800&ndash;806&nbsp;lb, $305.00&ndash;$337.50/cwt, average $336.17/cwt"
     },
     "cull_cow": {
       "label": "Cull cow price, 1,279.4 lb Boner reference",
-      "value": 125.06,
+      "value": 115.69,
       "unit": "$/cwt",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "SLAUGHTER COWS, Boner 80-85%, average dressing (not light weight); head-weighted average of matching lines over the last 4 weekly reports",
-      "report_date": "2026-11-06",
-      "as_of_label": "Nov 6, 2026",
-      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"SLAUGHTER COWS, Boner 80&ndash;85%, average dressing\", plain lots only (3 lines, head-weighted average): 229&nbsp;hd, 120&ndash;1,462&nbsp;lb, $114.00&ndash;$147.50/cwt, average $125.06/cwt &mdash; 3 weekly reports, Oct 23, 2026 to Nov 6, 2026"
+      "report_date": "2026-12-04",
+      "as_of_label": "Dec 4, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"SLAUGHTER COWS, Boner 80&ndash;85%, average dressing\", plain lots only (1 line): 111&nbsp;hd, 1,005&ndash;1,625&nbsp;lb, $105.00&ndash;$133.00/cwt, average $115.69/cwt"
     },
     "cull_bull": {
       "label": "Cull bull price",
-      "value": 162.9,
+      "value": 167.91,
       "unit": "$/cwt",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "SLAUGHTER BULLS, 1-2, average dressing (not light weight); head-weighted average of matching lines over the last 4 weekly reports",
-      "report_date": "2026-11-06",
-      "as_of_label": "Nov 6, 2026",
-      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"SLAUGHTER BULLS, 1&ndash;2, average dressing\", plain lots only (3 lines, head-weighted average): 52&nbsp;hd, 1,045&ndash;2,265&nbsp;lb, $145.00&ndash;$176.00/cwt, average $162.90/cwt &mdash; 3 weekly reports, Oct 23, 2026 to Nov 6, 2026"
+      "report_date": "2026-12-04",
+      "as_of_label": "Dec 4, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"SLAUGHTER BULLS, 1&ndash;2, average dressing\", plain lots only (2 lines, head-weighted average): 27&nbsp;hd, 1,075&ndash;1,930&nbsp;lb, $148.00&ndash;$280.00/cwt, average $167.91/cwt"
     },
     "bull": {
       "label": "Herd bull purchase price",
-      "value": 3885.81,
+      "value": 3368.02,
       "unit": "$/hd",
       "report_slug": "1955",
       "report_name": "Texas Weekly Cattle Auction Summary",
       "rule": "BULLS, Medium & Large 1 and 1-2, replacement cattle, per head, no lot notes; head-weighted average of matching lines over the last 4 weekly reports (at least 10 head)",
-      "report_date": "2026-11-20",
-      "as_of_label": "Nov 20, 2026",
-      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"BULLS, Medium &amp; Large 1 and 1&ndash;2\" (replacement/breeding bulls sold at auction, all ages; 6 lines, head-weighted average): 12&nbsp;hd, 1,080&ndash;1,695&nbsp;lb, $2,400&ndash;$6,200/hd, average $3,885.81/hd &mdash; 3 weekly reports, Nov 6, 2026 to Nov 20, 2026"
+      "report_date": "2026-12-04",
+      "as_of_label": "Dec 4, 2026",
+      "detail_html": "USDA AMS \"Texas Weekly Cattle Auction Summary\" (<code>ams_1955.pdf</code>) &mdash; \"BULLS, Medium &amp; Large 1 and 1&ndash;2\" (replacement/breeding bulls sold at auction, all ages; 4 lines, head-weighted average): 12&nbsp;hd, 1,000&ndash;1,695&nbsp;lb, $2,400&ndash;$4,200/hd, average $3,368.02/hd &mdash; 3 weekly reports, Nov 13, 2026 to Dec 4, 2026"
     }
   },
   "history": [
@@ -359,6 +359,66 @@
       "value": 221.31,
       "report_date": "2026-11-30",
       "applied": "2026-12-01"
+    },
+    {
+      "key": "bred_cow",
+      "value": 3319.91,
+      "report_date": "2026-12-04",
+      "applied": "2026-12-08"
+    },
+    {
+      "key": "fed_cattle",
+      "value": 218.22,
+      "report_date": "2026-12-07",
+      "applied": "2026-12-08"
+    },
+    {
+      "key": "bred_heifer",
+      "value": 3254.54,
+      "report_date": "2026-12-04",
+      "applied": "2026-12-08"
+    },
+    {
+      "key": "steer",
+      "value": 434.21,
+      "report_date": "2026-12-04",
+      "applied": "2026-12-08"
+    },
+    {
+      "key": "heifer",
+      "value": 365.87,
+      "report_date": "2026-12-04",
+      "applied": "2026-12-08"
+    },
+    {
+      "key": "stocker_700",
+      "value": 348.09,
+      "report_date": "2026-12-04",
+      "applied": "2026-12-08"
+    },
+    {
+      "key": "stocker_800",
+      "value": 336.17,
+      "report_date": "2026-12-04",
+      "applied": "2026-12-08"
+    },
+    {
+      "key": "cull_cow",
+      "value": 115.69,
+      "report_date": "2026-12-04",
+      "applied": "2026-12-08"
+    },
+    {
+      "key": "cull_bull",
+      "value": 167.91,
+      "report_date": "2026-12-04",
+      "applied": "2026-12-08"
+    },
+    {
+      "key": "bull",
+      "value": 3368.02,
+      "report_date": "2026-12-04",
+      "applied": "2026-12-08"
     }
   ]
 }

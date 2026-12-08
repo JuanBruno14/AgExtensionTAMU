@@ -4,7 +4,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vTgtJSE1HMLXOeOdzwxdh7EY2iAJnDue5LluXENUBnI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org; connect-src 'self' https://jim.j-bautista-bruno.workers.dev https://sdmdataaccess.sc.egov.usda.gov https://elevation.nationalmap.gov https://services9.arcgis.com https://nominatim.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/PTPV2ERzhi97Bjjj3T0GLc8Jy0FhkCzDaV3tSww3tk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org; connect-src 'self' https://jim.j-bautista-bruno.workers.dev https://sdmdataaccess.sc.egov.usda.gov https://elevation.nationalmap.gov https://services9.arcgis.com https://nominatim.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cow Bid Price · Back40</title>
@@ -488,7 +488,7 @@
   <p class="tool-title" id="toolTitle">Cow Bid Price</p>
   <div class="header-right">
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
-    <a href="../data-sources.html" class="phase-chip" style="text-decoration:none;cursor:pointer;" title="See where every market price on this page comes from, and how current it is">Prices: Dec 1, 2026</a>
+    <a href="../data-sources.html" class="phase-chip" style="text-decoration:none;cursor:pointer;" title="See where every market price on this page comes from, and how current it is">Prices: Dec 8, 2026</a>
   </div>
 </header>
 <main id="main">
@@ -531,7 +531,7 @@
           <label for="bidPrice">Cow Bid Price ($/head)</label>
           <div class="hero-row">
             <input type="range" id="bidPriceRange" min="400" max="7000" step="10" value="1300" aria-label="Cow bid price ($/head) — drag to adjust">
-            <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="bidPrice" value="3334.76" min="0" step="10" title="Pre-filled once from the shared &quot;Market Prices &amp; Factors&quot; calculator on the home page. Edit freely — it won't change on its own after that."></div>
+            <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="bidPrice" value="3319.91" min="0" step="10" title="Pre-filled once from the shared &quot;Market Prices &amp; Factors&quot; calculator on the home page. Edit freely — it won't change on its own after that."></div>
           </div>
           <span style="display:block;font-size:11px;color:var(--ink-muted);margin-top:6px;">Pre-filled from <a href="../cow-decisions/index.html#market-prices-calculator" style="color:inherit;">Market Prices &amp; Factors</a> — edit freely, this field won't update on its own</span>
         </div>
@@ -775,7 +775,7 @@
           </div>
           <div class="field">
             <label for="a2_steerPrice">Steer Price</label>
-            <div class="input-wrap has-suffix auto"><input type="number" id="a2_steerPrice" value="401.22" min="0"><span class="suffix">$/cwt</span></div>
+            <div class="input-wrap has-suffix auto"><input type="number" id="a2_steerPrice" value="434.21" min="0"><span class="suffix">$/cwt</span></div>
           </div>
           <div class="field"></div>
           <div class="field">
@@ -785,7 +785,7 @@
           </div>
           <div class="field">
             <label for="a2_heiferPrice">Heifer Price</label>
-            <div class="input-wrap has-suffix auto"><input type="number" id="a2_heiferPrice" value="365.76" min="0"><span class="suffix">$/cwt</span></div>
+            <div class="input-wrap has-suffix auto"><input type="number" id="a2_heiferPrice" value="365.87" min="0"><span class="suffix">$/cwt</span></div>
           </div>
           <div class="field"></div>
         </div>
@@ -837,11 +837,11 @@
         <fieldset style="margin-bottom:16px;">
           <legend>Breeding cows</legend>
           <div class="field-grid cols-3">
-            <div class="field"><label for="a2_cowCost">Cost/head</label><span class="hint">Pre-filled from Market Prices &amp; Factors</span><div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="a2_cowCost" value="3334.76" min="0" title="Pre-filled once from the shared &quot;Market Prices &amp; Factors&quot; calculator on the home page. Edit freely — it won't change on its own after that."></div></div>
+            <div class="field"><label for="a2_cowCost">Cost/head</label><span class="hint">Pre-filled from Market Prices &amp; Factors</span><div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="a2_cowCost" value="3319.91" min="0" title="Pre-filled once from the shared &quot;Market Prices &amp; Factors&quot; calculator on the home page. Edit freely — it won't change on its own after that."></div></div>
             <div class="field"><label for="a2_cowLife">Productive Life</label><div class="input-wrap has-suffix"><input type="number" id="a2_cowLife" value="7" min="1"><span class="suffix">yrs</span></div></div>
             <div class="field"><label for="a2_cowDeathLoss">Death Loss</label><div class="input-wrap has-suffix"><input type="number" id="a2_cowDeathLoss" value="1" min="0" max="100"><span class="suffix">%</span></div></div>
             <div class="field"><label for="a2_cullCowWt">Cull Weight</label><div class="input-wrap has-suffix"><input type="number" id="a2_cullCowWt" value="1279.4" min="0"><span class="suffix">lb</span></div><input type="range" id="a2_cullCowWtRange" class="weight-slide" min="1100" max="1550" step="50" value="1279.4" aria-label="Cull cow weight — drag to auto-fill the matching auction price"></div>
-            <div class="field"><label for="a2_cullCowPrice">Cull Price</label><div class="input-wrap has-suffix auto"><input type="number" id="a2_cullCowPrice" value="125.06" min="0"><span class="suffix">$/cwt</span></div></div>
+            <div class="field"><label for="a2_cullCowPrice">Cull Price</label><div class="input-wrap has-suffix auto"><input type="number" id="a2_cullCowPrice" value="115.69" min="0"><span class="suffix">$/cwt</span></div></div>
             <div class="field"></div>
           </div>
         </fieldset>
@@ -853,7 +853,7 @@
             <div class="field"><span class="hint" style="margin-top:0;">Productive life</span><strong id="a2Bull_life">0 yrs</strong></div>
             <div class="field"><span class="hint" style="margin-top:0;">Death loss</span><strong id="a2Bull_deathLoss">0%</strong></div>
             <div class="field"><label for="a2_cullBullWt">Cull Weight</label><div class="input-wrap has-suffix"><input type="number" id="a2_cullBullWt" value="1650.7" min="0"><span class="suffix">lb</span></div><input type="range" id="a2_cullBullWtRange" class="weight-slide" min="1300" max="2000" step="50" value="1650.7" aria-label="Bull weight — auto-fills the cull bull price (only one grade reported, so the price stays constant)"></div>
-            <div class="field"><label for="a2_cullBullPrice">Cull Price</label><div class="input-wrap has-suffix auto"><input type="number" id="a2_cullBullPrice" value="162.9" min="0"><span class="suffix">$/cwt</span></div></div>
+            <div class="field"><label for="a2_cullBullPrice">Cull Price</label><div class="input-wrap has-suffix auto"><input type="number" id="a2_cullBullPrice" value="167.91" min="0"><span class="suffix">$/cwt</span></div></div>
             <div class="field"><span class="hint" style="margin-top:0;">Cows per bull</span><strong id="a2Bull_perBull">0</strong></div>
           </div>
         </fieldset>
@@ -1364,7 +1364,7 @@
      average $2,828.62/hd, week of 2026-09-03. Not fabricated - sourced and
      disclosed; a2_cowCost below uses the same figure. */
   var DEFAULTS = {
-    bidPrice:3334.76, steerWeight:516.4, heiferWeight:531.3, cullWeight:1279.4,
+    bidPrice:3319.91, steerWeight:516.4, heiferWeight:531.3, cullWeight:1279.4,
     discountRate:5, calvingYears:7, startYear:2026,
     equityPct:20, loanTerm:5, interestRate:5,
     priceTrend:-5
@@ -1373,9 +1373,9 @@
      declaration and the Reset button can never drift apart (they used to be
      two separate hardcoded copies - see 2026-09-11 project notes). */
   var CALFCROP_DEFAULT   = [95,88,88,88,88,88,88];
-  var STEER_PRICE_DEFAULT  = [401.22,401.22,401.22,401.22,401.22,401.22,401.22];
-  var HEIFER_PRICE_DEFAULT = [365.76,365.76,365.76,365.76,365.76,365.76,365.76];
-  var CULL_PRICE_DEFAULT   = [125.06,125.06,125.06,125.06,125.06,125.06,125.06];
+  var STEER_PRICE_DEFAULT  = [434.21,434.21,434.21,434.21,434.21,434.21,434.21];
+  var HEIFER_PRICE_DEFAULT = [365.87,365.87,365.87,365.87,365.87,365.87,365.87];
+  var CULL_PRICE_DEFAULT   = [115.69,115.69,115.69,115.69,115.69,115.69,115.69];
   var OPCOST_DEFAULT       = [690,700,710,720,730,740,750];
 
   /* Texas Auction Data price slide (Local Texas Auction Data, Sept 4, 2026 -
@@ -1471,8 +1471,8 @@
      own price at its reference weight) -- see rescaleSlide(). */
   var MP_STORAGE_KEY = 'tamuDecisionAidsMarketPrices';
   var MP_FALLBACK = {
-    mp_steerPrice:401.22, mp_heiferPrice:365.76, mp_cullCowPrice:125.06, mp_cullBullPrice:162.90,
-    mp_bredCowPrice:3334.76, mp_bullCost:3885.81, mp_bullLife:4, mp_bullSalvageWeight:1650.7, mp_bullDeathLoss:2, mp_perBull:25
+    mp_steerPrice:434.21, mp_heiferPrice:365.87, mp_cullCowPrice:115.69, mp_cullBullPrice:167.91,
+    mp_bredCowPrice:3319.91, mp_bullCost:3368.02, mp_bullLife:4, mp_bullSalvageWeight:1650.7, mp_bullDeathLoss:2, mp_perBull:25
   };
   function getMarketPrices(){
     try {
@@ -2087,15 +2087,15 @@
 
   /* ---------------- A2 defaults ---------------- */
   var A2_DEFAULTS = {
-    a2_bcu:400, a2_weanPct:85, a2_premium:80, a2_steerWt:516.4, a2_steerPrice:401.22, a2_heiferWt:531.3, a2_heiferPrice:365.76,
+    a2_bcu:400, a2_weanPct:85, a2_premium:80, a2_steerWt:516.4, a2_steerPrice:434.21, a2_heiferWt:531.3, a2_heiferPrice:365.87,
     a2_leasedAcresPerBCU:20, a2_leasedRatePerAcre:12,
     a2_landInvestAcresPerBCU:12, a2_landMarketValuePerAcre:850,
     a2_hayRolls:0, a2_hayPrice:0, a2_proteinQty:5, a2_proteinPrice:20, a2_saltLbs:30, a2_saltPrice:0.45,
     a2_otherFeed1Qty:0, a2_otherFeed1Price:0,
     a2_hiredLabor:50, a2_ownerLabor:150, a2_vetMed:35, a2_vaccination:40, a2_otherDirect:0,
     a2_fuelLube:35, a2_utilities:10, a2_adminGA:25, a2_otherIndirect1:0,
-    a2_cowCost:3334.76, a2_cowLife:7, a2_cowDeathLoss:1, a2_cullCowWt:1279.4, a2_cullCowPrice:125.06, // sourced bred-cow price, see DEFAULTS.bidPrice comment above
-    a2_cullBullWt:1650.7, a2_cullBullPrice:162.90,
+    a2_cowCost:3319.91, a2_cowLife:7, a2_cowDeathLoss:1, a2_cullCowWt:1279.4, a2_cullCowPrice:115.69, // sourced bred-cow price, see DEFAULTS.bidPrice comment above
+    a2_cullBullWt:1650.7, a2_cullBullPrice:167.91,
     // a2_bullCost/a2_bullLife/a2_bullDeathLoss/a2_cowsPerBull removed 2026-09-21: these now
     // come from the shared "Market Prices & Factors" store (see refreshPriceSlides() /
     // getMarketPrices() above) instead of being their own editable copy here.

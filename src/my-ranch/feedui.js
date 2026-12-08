@@ -8,7 +8,7 @@
   // Defaults used when the visitor has no saved shared prices. Written by tools/update_prices.py apply
   // from data/market-prices.json (USDA AMS Texas weekly auction). The slide anchors above (530 / 460)
   // are the curves' own points and must stay as they are.
-  var MP_DEFAULT = {mp_steerPrice:401.22, mp_heiferPrice:365.76, mp_cullCowPrice:125.06, mp_cullBullPrice:162.90};
+  var MP_DEFAULT = {mp_steerPrice:434.21, mp_heiferPrice:365.87, mp_cullCowPrice:115.69, mp_cullBullPrice:167.91};
   function cullPrice(mult){
     var v = MP_DEFAULT.mp_cullCowPrice;
     try{ var mp = JSON.parse(localStorage.getItem('tamuDecisionAidsMarketPrices') || 'null'); if(mp && +mp.mp_cullCowPrice > 0) v = +mp.mp_cullCowPrice; }catch(e){}
@@ -925,7 +925,7 @@
   // bull depreciation per bull a year, the same way the home page's BCU sheet does it (cost minus salvage after death loss, over its life)
   function bullDeprPerBull(){
     var mp = mpStore(), g = function(k, d){ return +mp[k] > 0 || mp[k] === 0 ? +mp[k] : d; };
-    var cost = g('mp_bullCost', 3885.81), life = Math.max(1, g('mp_bullLife', 4)), lb = g('mp_bullSalvageWeight', 1650.7), pr = g('mp_cullBullPrice', MP_DEFAULT.mp_cullBullPrice), dl = g('mp_bullDeathLoss', 2);
+    var cost = g('mp_bullCost', 3368.02), life = Math.max(1, g('mp_bullLife', 4)), lb = g('mp_bullSalvageWeight', 1650.7), pr = g('mp_cullBullPrice', MP_DEFAULT.mp_cullBullPrice), dl = g('mp_bullDeathLoss', 2);
     return (cost - lb*pr/100*(100 - dl)/100)/life;
   }
   function otherCosts(){
